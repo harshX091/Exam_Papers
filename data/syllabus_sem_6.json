@@ -14,6 +14,19 @@
             "description": ""
           }
         ]
+      },
+      {
+        "unit": 0,
+        "category": "",
+        "title": "Major 2 - Unit 3",
+        "courseType": "Major",
+        "materials": [
+          {
+            "title": "Document from Aesha Pandya-1",
+            "file": "pdfs/Sem_6/Physics/Major/Notes/Major_2_-_Unit_3/Document from Aesha Pandya-1.PDF",
+            "description": ""
+          }
+        ]
       }
     ]
   }
