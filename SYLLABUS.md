@@ -1,7 +1,7 @@
 Syllabus data format
 --------------------
 
-Place syllabus files in the `data/` folder named `syllabus_sem_1.json` .. `syllabus_sem_6.json`.
+Place syllabus files in the `data/` folder named `syllabus_sem_1.json` .. `syllabus_sem_8.json`.
 
 File structure:
 

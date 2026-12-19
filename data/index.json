@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-10-12T15:09:43.663Z",
+  "generatedAt": "2026-12-19T00:38:09.071Z",
   "siteBase": "https://harshx091.github.io/Exam_Papers",
   "dataFiles": [
     {
@@ -66,6 +66,12 @@
       "path": "data/syllabus_sem_5.json",
       "url": "https://harshx091.github.io/Exam_Papers/data/syllabus_sem_5.json",
       "sem": "5",
+      "type": "syllabus"
+    },
+    {
+      "path": "data/syllabus_sem_6.json",
+      "url": "https://harshx091.github.io/Exam_Papers/data/syllabus_sem_6.json",
+      "sem": "6",
       "type": "syllabus"
     }
   ],
@@ -787,6 +793,50 @@
     },
     {
       "sem": "5",
+      "subject": "Botany",
+      "unit": 0,
+      "unitTitle": "Major 1",
+      "courseType": "Major",
+      "materialTitle": "501 assignment compressed",
+      "file": "pdfs/Sem_5/Botany/Major/Notes/Major_1/501 assignment _compressed.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1/501%20assignment%20_compressed.pdf",
+      "description": null
+    },
+    {
+      "sem": "5",
+      "subject": "Botany",
+      "unit": 0,
+      "unitTitle": "Major 1",
+      "courseType": "Major",
+      "materialTitle": "practical botany",
+      "file": "pdfs/Sem_5/Botany/Major/Notes/Major_1/practical botany .pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1/practical%20botany%20.pdf",
+      "description": null
+    },
+    {
+      "sem": "5",
+      "subject": "Botany",
+      "unit": 0,
+      "unitTitle": "Major 1 - Unit 2",
+      "courseType": "Major",
+      "materialTitle": "unit 2 compressed",
+      "file": "pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_2/unit 2 _compressed.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_2/unit%202%20_compressed.pdf",
+      "description": null
+    },
+    {
+      "sem": "5",
+      "subject": "Botany",
+      "unit": 0,
+      "unitTitle": "Major 1 - Unit 3",
+      "courseType": "Major",
+      "materialTitle": "Xerophytes Hydrophytes Amphibious compressed",
+      "file": "pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_3/Xerophytes Hydrophytes Amphibious _compressed.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_3/Xerophytes%20Hydrophytes%20Amphibious%20_compressed.pdf",
+      "description": null
+    },
+    {
+      "sem": "5",
       "subject": "Chemistry",
       "unit": 0,
       "unitTitle": "Major 1 - Unit 1",
@@ -794,6 +844,17 @@
       "materialTitle": "B Sc Sem - 5 EMFCHN503 Theory",
       "file": "pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/B.Sc._Sem_-_5_EMFCHN503_Theory.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/B.Sc._Sem_-_5_EMFCHN503_Theory.pdf",
+      "description": null
+    },
+    {
+      "sem": "5",
+      "subject": "Chemistry",
+      "unit": 0,
+      "unitTitle": "Major 1 - Unit 1",
+      "courseType": "Major",
+      "materialTitle": "chemistry 506 medicine",
+      "file": "pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/chemistry 506 medicine .pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/chemistry%20506%20medicine%20.pdf",
       "description": null
     },
     {
@@ -857,9 +918,42 @@
       "unit": 0,
       "unitTitle": "Unit 4",
       "courseType": "Minor",
-      "materialTitle": "unit 4 Aug 29 2026",
-      "file": "pdfs/Sem_5/Chemistry/Minor/Notes/Unit_4/unit_4_Aug_29_2026.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Notes/Unit_4/unit_4_Aug_29_2026.pdf",
+      "materialTitle": "Che 502 U4",
+      "file": "pdfs/Sem_5/Chemistry/Minor/Notes/Unit_4/Che 502 U4.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Notes/Unit_4/Che%20502%20U4.pdf",
+      "description": null
+    },
+    {
+      "sem": "5",
+      "subject": "Iks",
+      "unit": 0,
+      "unitTitle": "Botany • IKS — Major 2",
+      "courseType": "Botany",
+      "materialTitle": "Assignment IKS 3",
+      "file": "pdfs/Sem_5/Iks/Botany/Notes/Major_2/Assignment IKS 3.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Botany/Notes/Major_2/Assignment%20IKS%203.pdf",
+      "description": null
+    },
+    {
+      "sem": "5",
+      "subject": "Iks",
+      "unit": 0,
+      "unitTitle": "Botany • IKS — Major 2",
+      "courseType": "Botany",
+      "materialTitle": "Hetal.501A iks compressed",
+      "file": "pdfs/Sem_5/Iks/Botany/Notes/Major_2/Hetal.501A iks _compressed.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Botany/Notes/Major_2/Hetal.501A%20iks%20_compressed.pdf",
+      "description": null
+    },
+    {
+      "sem": "5",
+      "subject": "Iks",
+      "unit": 0,
+      "unitTitle": "Botany • IKS — Major 2 - Unit 2",
+      "courseType": "Botany",
+      "materialTitle": "botany major 2 iks compressed",
+      "file": "pdfs/Sem_5/Iks/Botany/Notes/Major_2_-_Unit_2/botany major 2_iks_compressed.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Botany/Notes/Major_2_-_Unit_2/botany%20major%202_iks_compressed.pdf",
       "description": null
     },
     {
@@ -965,6 +1059,17 @@
       "sem": "5",
       "subject": "Physics",
       "unit": 0,
+      "unitTitle": "Major 1 - Unit 2",
+      "courseType": "Major",
+      "materialTitle": "TY Drudes Model F D",
+      "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/TY Drudes Model F.D..pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/TY%20Drudes%20Model%20F.D..pdf",
+      "description": null
+    },
+    {
+      "sem": "5",
+      "subject": "Physics",
+      "unit": 0,
       "unitTitle": "Major 1 - Unit 3",
       "courseType": "Major",
       "materialTitle": "sem 5 Unit-3b plasma",
@@ -1014,6 +1119,61 @@
       "materialTitle": "SEC Physics 506 Syllabus",
       "file": "pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
+      "description": null
+    },
+    {
+      "sem": "5",
+      "subject": "Sec",
+      "unit": 0,
+      "unitTitle": "Physics • SEC — Unit 1",
+      "courseType": "Physics",
+      "materialTitle": "SEC PHY 506 Michelson Babinet",
+      "file": "pdfs/Sem_5/Sec/Physics/Notes/Unit_1/SEC PHY 506 Michelson... Babinet....pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Notes/Unit_1/SEC%20PHY%20506%20Michelson...%20Babinet....pdf",
+      "description": null
+    },
+    {
+      "sem": "5",
+      "subject": "Sec",
+      "unit": 0,
+      "unitTitle": "Physics • SEC — Unit 2",
+      "courseType": "Physics",
+      "materialTitle": "CRO GM Counter",
+      "file": "pdfs/Sem_5/Sec/Physics/Notes/Unit_2/CRO GM Counter.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Notes/Unit_2/CRO%20GM%20Counter.pdf",
+      "description": null
+    },
+    {
+      "sem": "6",
+      "subject": "Physics",
+      "unit": 0,
+      "unitTitle": "Major Syllabus",
+      "courseType": "Major",
+      "materialTitle": "Physics 601 Syllabus",
+      "file": "pdfs/Sem_6/Physics/Major/Syllabus/Physics_601_Syllabus.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Syllabus/Physics_601_Syllabus.pdf",
+      "description": null
+    },
+    {
+      "sem": "6",
+      "subject": "Physics",
+      "unit": 0,
+      "unitTitle": "Major 1 - Unit 1",
+      "courseType": "Major",
+      "materialTitle": "Mathematical physics-Unit1-referencebook",
+      "file": "pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical physics-Unit1-referencebook.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical%20physics-Unit1-referencebook.pdf",
+      "description": null
+    },
+    {
+      "sem": "6",
+      "subject": "Physics",
+      "unit": 0,
+      "unitTitle": "Major 2 - Unit 3",
+      "courseType": "Major",
+      "materialTitle": "Document from Aesha Pandya-1",
+      "file": "pdfs/Sem_6/Physics/Major/Notes/Major_2_-_Unit_3/Document from Aesha Pandya-1.PDF",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/Major_2_-_Unit_3/Document%20from%20Aesha%20Pandya-1.PDF",
       "description": null
     }
   ],
@@ -1176,22 +1336,22 @@
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "Major 1 - Unit 1 Thermodynamics — Thermodynamics Unit1 Revision",
+      "title": "Major 1 - Unit 1 Thermodynamics — thermodynamics sem 3",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
+      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf",
       "description": null
     },
     {
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "Major 1 - Unit 1 Thermodynamics — thermodynamics sem 3",
+      "title": "Major 1 - Unit 1 Thermodynamics — Thermodynamics Unit1 Revision",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf",
+      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
       "description": null
     },
     {
@@ -1308,22 +1468,22 @@
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "Major 2 - Unit 4 Electronics — Transistor Biasing and Stabilization",
+      "title": "Major 2 - Unit 4 Electronics — part 1 electronics",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
+      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/part_1_electronics.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/part_1_electronics.pdf",
       "description": null
     },
     {
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "Major 2 - Unit 4 Electronics — part 1 electronics",
+      "title": "Major 2 - Unit 4 Electronics — Transistor Biasing and Stabilization",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/part_1_electronics.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/part_1_electronics.pdf",
+      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
       "description": null
     },
     {
@@ -1671,22 +1831,22 @@
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "Major 2 - Unit 3 — SY Solidstate Devices- UJT SCR",
+      "title": "Major 2 - Unit 3 — h-Parameters sem 4 Electronbics",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf",
+      "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/h-Parameters_sem_4_Electronbics.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/h-Parameters_sem_4_Electronbics.pdf",
       "description": null
     },
     {
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "Major 2 - Unit 3 — h-Parameters sem 4 Electronbics",
+      "title": "Major 2 - Unit 3 — SY Solidstate Devices- UJT SCR",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/h-Parameters_sem_4_Electronbics.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/h-Parameters_sem_4_Electronbics.pdf",
+      "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf",
       "description": null
     },
     {
@@ -1735,6 +1895,50 @@
     },
     {
       "sem": null,
+      "subject": "Botany",
+      "year": null,
+      "title": "Major 1 — 501 assignment compressed",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Botany/Major/Notes/Major_1/501 assignment _compressed.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1/501%20assignment%20_compressed.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Botany",
+      "year": null,
+      "title": "Major 1 — practical botany",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Botany/Major/Notes/Major_1/practical botany .pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1/practical%20botany%20.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Botany",
+      "year": null,
+      "title": "Major 1 - Unit 2 — unit 2 compressed",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_2/unit 2 _compressed.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_2/unit%202%20_compressed.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Botany",
+      "year": null,
+      "title": "Major 1 - Unit 3 — Xerophytes Hydrophytes Amphibious compressed",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_3/Xerophytes Hydrophytes Amphibious _compressed.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_3/Xerophytes%20Hydrophytes%20Amphibious%20_compressed.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
       "subject": "Chemistry",
       "year": null,
       "title": "Major 1 - Unit 1 — B Sc Sem - 5 EMFCHN503 Theory",
@@ -1742,6 +1946,17 @@
       "unitType": null,
       "file": "pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/B.Sc._Sem_-_5_EMFCHN503_Theory.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/B.Sc._Sem_-_5_EMFCHN503_Theory.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Chemistry",
+      "year": null,
+      "title": "Major 1 - Unit 1 — chemistry 506 medicine",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/chemistry 506 medicine .pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/chemistry%20506%20medicine%20.pdf",
       "description": null
     },
     {
@@ -1792,11 +2007,11 @@
       "sem": null,
       "subject": "Chemistry",
       "year": null,
-      "title": "Minor • Unit 4 — unit 4 Aug 29 2026",
+      "title": "Minor • Unit 4 — Che 502 U4",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_5/Chemistry/Minor/Notes/Unit_4/unit_4_Aug_29_2026.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Notes/Unit_4/unit_4_Aug_29_2026.pdf",
+      "file": "pdfs/Sem_5/Chemistry/Minor/Notes/Unit_4/Che 502 U4.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Notes/Unit_4/Che%20502%20U4.pdf",
       "description": null
     },
     {
@@ -1808,6 +2023,39 @@
       "unitType": null,
       "file": "pdfs/Sem_5/Chemistry/Minor/Syllabus/Chemistry_502_Syllabus.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Syllabus/Chemistry_502_Syllabus.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Iks",
+      "year": null,
+      "title": "Botany • IKS • Unit Major 2 — Assignment IKS 3",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Iks/Botany/Notes/Major_2/Assignment IKS 3.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Botany/Notes/Major_2/Assignment%20IKS%203.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Iks",
+      "year": null,
+      "title": "Botany • IKS • Unit Major 2 — Hetal.501A iks compressed",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Iks/Botany/Notes/Major_2/Hetal.501A iks _compressed.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Botany/Notes/Major_2/Hetal.501A%20iks%20_compressed.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Iks",
+      "year": null,
+      "title": "Botany • IKS • Unit Major 2 - Unit 2 — botany major 2 iks compressed",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Iks/Botany/Notes/Major_2_-_Unit_2/botany major 2_iks_compressed.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Botany/Notes/Major_2_-_Unit_2/botany%20major%202_iks_compressed.pdf",
       "description": null
     },
     {
@@ -1902,6 +2150,28 @@
       "sem": null,
       "subject": "Physics",
       "year": null,
+      "title": "Major 1 - Unit 2 — TY Drudes Model F D",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/TY Drudes Model F.D..pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/TY%20Drudes%20Model%20F.D..pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Physics",
+      "year": null,
+      "title": "Major 1 - Unit 3 — sem 5 Unit-3b plasma",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Physics",
+      "year": null,
       "title": "Major 1 - Unit 3 — Statistical Mechanics a Microscopic Macroscopic States",
       "courseType": null,
       "unitType": null,
@@ -1918,17 +2188,6 @@
       "unitType": null,
       "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/Statistical_Mechanics_b_Statistical_Ensemble.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/Statistical_Mechanics_b_Statistical_Ensemble.pdf",
-      "description": null
-    },
-    {
-      "sem": null,
-      "subject": "Physics",
-      "year": null,
-      "title": "Major 1 - Unit 3 — sem 5 Unit-3b plasma",
-      "courseType": null,
-      "unitType": null,
-      "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf",
       "description": null
     },
     {
@@ -1957,6 +2216,28 @@
       "sem": null,
       "subject": "Sec",
       "year": null,
+      "title": "Physics • SEC • Unit 1 — SEC PHY 506 Michelson Babinet",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Sec/Physics/Notes/Unit_1/SEC PHY 506 Michelson... Babinet....pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Notes/Unit_1/SEC%20PHY%20506%20Michelson...%20Babinet....pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Sec",
+      "year": null,
+      "title": "Physics • SEC • Unit 2 — CRO GM Counter",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Sec/Physics/Notes/Unit_2/CRO GM Counter.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Notes/Unit_2/CRO%20GM%20Counter.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Sec",
+      "year": null,
       "title": "Physics • SEC — SEC Physics 506 Syllabus",
       "courseType": null,
       "unitType": null,
@@ -1966,6 +2247,39 @@
     },
     {
       "sem": null,
+      "subject": "Physics",
+      "year": null,
+      "title": "Major 1 - Unit 1 — Mathematical physics-Unit1-referencebook",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical physics-Unit1-referencebook.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical%20physics-Unit1-referencebook.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Physics",
+      "year": null,
+      "title": "Major 2 - Unit 3 — Document from Aesha Pandya-1",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_6/Physics/Major/Notes/Major_2_-_Unit_3/Document from Aesha Pandya-1.PDF",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/Major_2_-_Unit_3/Document%20from%20Aesha%20Pandya-1.PDF",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Physics",
+      "year": null,
+      "title": "Major — Physics 601 Syllabus",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_6/Physics/Major/Syllabus/Physics_601_Syllabus.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Syllabus/Physics_601_Syllabus.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
       "subject": "Chemistry",
       "year": null,
       "title": "Minor — Chemistry 102 External 2024",
@@ -2617,6 +2931,17 @@
       "sem": null,
       "subject": "Sec",
       "year": null,
+      "title": "Physics • SEC — SEC Physics 506 External 2026",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Sec/Physics/Papers/External/SEC_Physics_506_External_2026.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Papers/External/SEC_Physics_506_External_2026.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Sec",
+      "year": null,
       "title": "Physics • SEC — SEC Physics 506 Internal 2025",
       "courseType": null,
       "unitType": null,
@@ -2638,7 +2963,7 @@
     {
       "sem": "1",
       "subject": "English Aec",
-      "year": null,
+      "year": 2024,
       "title": "General — English AEC 104 External 2024",
       "courseType": "General",
       "unitType": null,
@@ -2649,12 +2974,111 @@
     {
       "sem": "1",
       "subject": "English Aec",
-      "year": null,
+      "year": 2024,
       "title": "General — English AEC 104 Internal 2024",
       "courseType": "General",
       "unitType": null,
       "file": "pdfs/Sem_1/English_Aec/General/Papers/Internal/English_AEC_104_Internal_2024.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/English_Aec/General/Papers/Internal/English_AEC_104_Internal_2024.pdf",
+      "description": "Internal"
+    },
+    {
+      "sem": "1",
+      "subject": "Physics",
+      "year": 2024,
+      "title": "Major — Physics 101 External 2024",
+      "courseType": "Major",
+      "unitType": null,
+      "file": "pdfs/Sem_1/Physics/Major/Papers/External/Physics_101_External_2024.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Physics/Major/Papers/External/Physics_101_External_2024.pdf",
+      "description": "External"
+    },
+    {
+      "sem": "1",
+      "subject": "Physics",
+      "year": 2024,
+      "title": "Major — Physics 101 Internal 2024",
+      "courseType": "Major",
+      "unitType": null,
+      "file": "pdfs/Sem_1/Physics/Major/Papers/Internal/Physics_101_Internal_2024.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Physics/Major/Papers/Internal/Physics_101_Internal_2024.pdf",
+      "description": "Internal"
+    },
+    {
+      "sem": "1",
+      "subject": "Chemistry",
+      "year": 2024,
+      "title": "Minor — Chemistry 102 External 2024",
+      "courseType": "Minor",
+      "unitType": null,
+      "file": "pdfs/Sem_1/Chemistry/Minor/Papers/External/Chemistry_102_External_2024.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Chemistry/Minor/Papers/External/Chemistry_102_External_2024.pdf",
+      "description": "External"
+    },
+    {
+      "sem": "1",
+      "subject": "Chemistry",
+      "year": 2024,
+      "title": "Minor — Chemistry 102 Internal 2024",
+      "courseType": "Minor",
+      "unitType": null,
+      "file": "pdfs/Sem_1/Chemistry/Minor/Papers/Internal/Chemistry_102_Internal_2024.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Chemistry/Minor/Papers/Internal/Chemistry_102_Internal_2024.pdf",
+      "description": "Internal"
+    },
+    {
+      "sem": "1",
+      "subject": "Zoology",
+      "year": 2024,
+      "title": "Multi — Zoology 103 Internal 2024",
+      "courseType": "Multi",
+      "unitType": null,
+      "file": "pdfs/Sem_1/Zoology/Multi/Papers/Internal/Zoology_103_Internal_2024.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Zoology/Multi/Papers/Internal/Zoology_103_Internal_2024.pdf",
+      "description": "Internal"
+    },
+    {
+      "sem": "1",
+      "subject": "Iks",
+      "year": 2024,
+      "title": "Physics • IKS — IKS Physics 105 External 2024",
+      "courseType": "Physics",
+      "unitType": "IKS",
+      "file": "pdfs/Sem_1/Iks/Physics/Papers/External/IKS_Physics_105_External_2024.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Iks/Physics/Papers/External/IKS_Physics_105_External_2024.pdf",
+      "description": "External"
+    },
+    {
+      "sem": "1",
+      "subject": "Iks",
+      "year": 2024,
+      "title": "Physics • IKS — IKS Physics 105 Internal 2024",
+      "courseType": "Physics",
+      "unitType": "IKS",
+      "file": "pdfs/Sem_1/Iks/Physics/Papers/Internal/IKS_Physics_105_Internal_2024.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Iks/Physics/Papers/Internal/IKS_Physics_105_Internal_2024.pdf",
+      "description": "Internal"
+    },
+    {
+      "sem": "1",
+      "subject": "Sec",
+      "year": 2024,
+      "title": "Physics • SEC — SEC Physics 106 External 2024",
+      "courseType": "Physics",
+      "unitType": "SEC",
+      "file": "pdfs/Sem_1/Sec/Physics/Papers/External/SEC_Physics_106_External_2024.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Sec/Physics/Papers/External/SEC_Physics_106_External_2024.pdf",
+      "description": "External"
+    },
+    {
+      "sem": "1",
+      "subject": "Sec",
+      "year": 2024,
+      "title": "Physics • SEC — SEC Physics 106 Internal 2024",
+      "courseType": "Physics",
+      "unitType": "SEC",
+      "file": "pdfs/Sem_1/Sec/Physics/Papers/Internal/SEC_Physics_106_Internal_2024.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Sec/Physics/Papers/Internal/SEC_Physics_106_Internal_2024.pdf",
       "description": "Internal"
     },
     {
@@ -2667,50 +3091,6 @@
       "file": "pdfs/Sem_1/Computer_Science/Major/Papers/External/ComputerScience_101_External.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Computer_Science/Major/Papers/External/ComputerScience_101_External.pdf",
       "description": "External"
-    },
-    {
-      "sem": "1",
-      "subject": "Physics",
-      "year": null,
-      "title": "Major — Physics 101 External 2024",
-      "courseType": "Major",
-      "unitType": null,
-      "file": "pdfs/Sem_1/Physics/Major/Papers/External/Physics_101_External_2024.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Physics/Major/Papers/External/Physics_101_External_2024.pdf",
-      "description": "External"
-    },
-    {
-      "sem": "1",
-      "subject": "Physics",
-      "year": null,
-      "title": "Major — Physics 101 Internal 2024",
-      "courseType": "Major",
-      "unitType": null,
-      "file": "pdfs/Sem_1/Physics/Major/Papers/Internal/Physics_101_Internal_2024.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Physics/Major/Papers/Internal/Physics_101_Internal_2024.pdf",
-      "description": "Internal"
-    },
-    {
-      "sem": "1",
-      "subject": "Chemistry",
-      "year": null,
-      "title": "Minor — Chemistry 102 External 2024",
-      "courseType": "Minor",
-      "unitType": null,
-      "file": "pdfs/Sem_1/Chemistry/Minor/Papers/External/Chemistry_102_External_2024.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Chemistry/Minor/Papers/External/Chemistry_102_External_2024.pdf",
-      "description": "External"
-    },
-    {
-      "sem": "1",
-      "subject": "Chemistry",
-      "year": null,
-      "title": "Minor — Chemistry 102 Internal 2024",
-      "courseType": "Minor",
-      "unitType": null,
-      "file": "pdfs/Sem_1/Chemistry/Minor/Papers/Internal/Chemistry_102_Internal_2024.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Chemistry/Minor/Papers/Internal/Chemistry_102_Internal_2024.pdf",
-      "description": "Internal"
     },
     {
       "sem": "1",
@@ -2735,64 +3115,20 @@
       "description": "External"
     },
     {
-      "sem": "1",
-      "subject": "Zoology",
-      "year": null,
-      "title": "Multi — Zoology 103 Internal 2024",
-      "courseType": "Multi",
+      "sem": "2",
+      "subject": "Physics",
+      "year": 2026,
+      "title": "Major — Physics 201 External 2026",
+      "courseType": "Major",
       "unitType": null,
-      "file": "pdfs/Sem_1/Zoology/Multi/Papers/Internal/Zoology_103_Internal_2024.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Zoology/Multi/Papers/Internal/Zoology_103_Internal_2024.pdf",
-      "description": "Internal"
-    },
-    {
-      "sem": "1",
-      "subject": "Iks",
-      "year": null,
-      "title": "Physics • IKS — IKS Physics 105 External 2024",
-      "courseType": "Physics",
-      "unitType": "IKS",
-      "file": "pdfs/Sem_1/Iks/Physics/Papers/External/IKS_Physics_105_External_2024.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Iks/Physics/Papers/External/IKS_Physics_105_External_2024.pdf",
+      "file": "pdfs/Sem_2/Physics/Major/Papers/External/Physics_201_External_2026.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_2/Physics/Major/Papers/External/Physics_201_External_2026.pdf",
       "description": "External"
-    },
-    {
-      "sem": "1",
-      "subject": "Iks",
-      "year": null,
-      "title": "Physics • IKS — IKS Physics 105 Internal 2024",
-      "courseType": "Physics",
-      "unitType": "IKS",
-      "file": "pdfs/Sem_1/Iks/Physics/Papers/Internal/IKS_Physics_105_Internal_2024.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Iks/Physics/Papers/Internal/IKS_Physics_105_Internal_2024.pdf",
-      "description": "Internal"
-    },
-    {
-      "sem": "1",
-      "subject": "Sec",
-      "year": null,
-      "title": "Physics • SEC — SEC Physics 106 External 2024",
-      "courseType": "Physics",
-      "unitType": "SEC",
-      "file": "pdfs/Sem_1/Sec/Physics/Papers/External/SEC_Physics_106_External_2024.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Sec/Physics/Papers/External/SEC_Physics_106_External_2024.pdf",
-      "description": "External"
-    },
-    {
-      "sem": "1",
-      "subject": "Sec",
-      "year": null,
-      "title": "Physics • SEC — SEC Physics 106 Internal 2024",
-      "courseType": "Physics",
-      "unitType": "SEC",
-      "file": "pdfs/Sem_1/Sec/Physics/Papers/Internal/SEC_Physics_106_Internal_2024.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Sec/Physics/Papers/Internal/SEC_Physics_106_Internal_2024.pdf",
-      "description": "Internal"
     },
     {
       "sem": "2",
       "subject": "English Aec",
-      "year": null,
+      "year": 2025,
       "title": "General — English AEC 204 External 2025",
       "courseType": "General",
       "unitType": null,
@@ -2803,7 +3139,7 @@
     {
       "sem": "2",
       "subject": "English Aec",
-      "year": null,
+      "year": 2025,
       "title": "General — English AEC 204 Internal 2025",
       "courseType": "General",
       "unitType": null,
@@ -2814,7 +3150,7 @@
     {
       "sem": "2",
       "subject": "Physics",
-      "year": null,
+      "year": 2025,
       "title": "Major — Physics 201 External 2025",
       "courseType": "Major",
       "unitType": null,
@@ -2825,18 +3161,7 @@
     {
       "sem": "2",
       "subject": "Physics",
-      "year": null,
-      "title": "Major — Physics 201 External 2026",
-      "courseType": "Major",
-      "unitType": null,
-      "file": "pdfs/Sem_2/Physics/Major/Papers/External/Physics_201_External_2026.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_2/Physics/Major/Papers/External/Physics_201_External_2026.pdf",
-      "description": "External"
-    },
-    {
-      "sem": "2",
-      "subject": "Physics",
-      "year": null,
+      "year": 2025,
       "title": "Major — Physics 201 Internal 2025",
       "courseType": "Major",
       "unitType": null,
@@ -2847,7 +3172,7 @@
     {
       "sem": "2",
       "subject": "Chemistry",
-      "year": null,
+      "year": 2025,
       "title": "Minor — Chemistry 202 External 2025",
       "courseType": "Minor",
       "unitType": null,
@@ -2858,7 +3183,7 @@
     {
       "sem": "2",
       "subject": "Chemistry",
-      "year": null,
+      "year": 2025,
       "title": "Minor — Chemistry 202 Internal 2025",
       "courseType": "Minor",
       "unitType": null,
@@ -2869,7 +3194,7 @@
     {
       "sem": "2",
       "subject": "Zoology",
-      "year": null,
+      "year": 2025,
       "title": "Multi — Zoology 203 External 2025",
       "courseType": "Multi",
       "unitType": null,
@@ -2880,7 +3205,7 @@
     {
       "sem": "2",
       "subject": "Zoology",
-      "year": null,
+      "year": 2025,
       "title": "Multi — Zoology 203 Internal 2025",
       "courseType": "Multi",
       "unitType": null,
@@ -2891,7 +3216,7 @@
     {
       "sem": "2",
       "subject": "Iks",
-      "year": null,
+      "year": 2025,
       "title": "Physics • IKS — IKS Physics 205 Internal 2025",
       "courseType": "Physics",
       "unitType": "IKS",
@@ -2902,7 +3227,7 @@
     {
       "sem": "2",
       "subject": "Sec",
-      "year": null,
+      "year": 2025,
       "title": "Physics • SEC — SEC Physics 206 External 2025",
       "courseType": "Physics",
       "unitType": "SEC",
@@ -2913,7 +3238,7 @@
     {
       "sem": "2",
       "subject": "Sec",
-      "year": null,
+      "year": 2025,
       "title": "Physics • SEC — SEC Physics 206 Internal 2025",
       "courseType": "Physics",
       "unitType": "SEC",
@@ -2924,7 +3249,7 @@
     {
       "sem": "2",
       "subject": "Vac",
-      "year": null,
+      "year": 2025,
       "title": "Physics • VAC — VAC Physics 205 Internal 2025",
       "courseType": "Physics",
       "unitType": "VAC",
@@ -2935,7 +3260,7 @@
     {
       "sem": "3",
       "subject": "English Aec",
-      "year": null,
+      "year": 2025,
       "title": "General — English AEC 304 External 2025",
       "courseType": "General",
       "unitType": null,
@@ -2946,7 +3271,7 @@
     {
       "sem": "3",
       "subject": "English Aec",
-      "year": null,
+      "year": 2025,
       "title": "General — English AEC 304 Internal 2025",
       "courseType": "General",
       "unitType": null,
@@ -2957,7 +3282,7 @@
     {
       "sem": "3",
       "subject": "English Aec",
-      "year": null,
+      "year": 2025,
       "title": "General — EnglishAEC 304 External 2025",
       "courseType": "General",
       "unitType": null,
@@ -2968,7 +3293,7 @@
     {
       "sem": "3",
       "subject": "Physics",
-      "year": null,
+      "year": 2025,
       "title": "Major — Physics 301 External 2025",
       "courseType": "Major",
       "unitType": null,
@@ -2979,7 +3304,7 @@
     {
       "sem": "3",
       "subject": "Physics",
-      "year": null,
+      "year": 2025,
       "title": "Major — Physics 301 Internal 2025",
       "courseType": "Major",
       "unitType": null,
@@ -2990,7 +3315,7 @@
     {
       "sem": "3",
       "subject": "Physics",
-      "year": null,
+      "year": 2025,
       "title": "Major — Physics 301A External 2025",
       "courseType": "Major",
       "unitType": null,
@@ -3001,7 +3326,7 @@
     {
       "sem": "3",
       "subject": "Physics",
-      "year": null,
+      "year": 2025,
       "title": "Major — Physics 301A Internal 2025",
       "courseType": "Major",
       "unitType": null,
@@ -3012,7 +3337,7 @@
     {
       "sem": "3",
       "subject": "Zoology",
-      "year": null,
+      "year": 2025,
       "title": "Multi — Zoology 303 External 2025",
       "courseType": "Multi",
       "unitType": null,
@@ -3023,7 +3348,7 @@
     {
       "sem": "3",
       "subject": "Zoology",
-      "year": null,
+      "year": 2025,
       "title": "Multi — Zoology 303 Internal 2025",
       "courseType": "Multi",
       "unitType": null,
@@ -3034,7 +3359,7 @@
     {
       "sem": "3",
       "subject": "Iks",
-      "year": null,
+      "year": 2025,
       "title": "Physics • IKS — IKS Physics 305 External 2025",
       "courseType": "Physics",
       "unitType": "IKS",
@@ -3045,7 +3370,7 @@
     {
       "sem": "3",
       "subject": "Iks",
-      "year": null,
+      "year": 2025,
       "title": "Physics • IKS — IKS Physics 305 Internal 2025",
       "courseType": "Physics",
       "unitType": "IKS",
@@ -3056,7 +3381,7 @@
     {
       "sem": "3",
       "subject": "Sec",
-      "year": null,
+      "year": 2025,
       "title": "Physics • SEC — SEC Physics 306A External 2025",
       "courseType": "Physics",
       "unitType": "SEC",
@@ -3067,7 +3392,7 @@
     {
       "sem": "3",
       "subject": "Sec",
-      "year": null,
+      "year": 2025,
       "title": "Physics • SEC — SEC Physics 306A Internal 2025",
       "courseType": "Physics",
       "unitType": "SEC",
@@ -3078,18 +3403,7 @@
     {
       "sem": "4",
       "subject": "English Aec",
-      "year": null,
-      "title": "General — English AEC 404 External 2025",
-      "courseType": "General",
-      "unitType": null,
-      "file": "pdfs/Sem_4/English_Aec/General/Papers/External/English_AEC_404_External_2025.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/English_Aec/General/Papers/External/English_AEC_404_External_2025.pdf",
-      "description": "External"
-    },
-    {
-      "sem": "4",
-      "subject": "English Aec",
-      "year": null,
+      "year": 2026,
       "title": "General — English AEC 404 External 2026",
       "courseType": "General",
       "unitType": null,
@@ -3100,7 +3414,7 @@
     {
       "sem": "4",
       "subject": "English Aec",
-      "year": null,
+      "year": 2026,
       "title": "General — English AEC 404 Internal 2026",
       "courseType": "General",
       "unitType": null,
@@ -3111,7 +3425,7 @@
     {
       "sem": "4",
       "subject": "Physics",
-      "year": null,
+      "year": 2026,
       "title": "Major — Physics 401 External 2026",
       "courseType": "Major",
       "unitType": null,
@@ -3122,7 +3436,7 @@
     {
       "sem": "4",
       "subject": "Physics",
-      "year": null,
+      "year": 2026,
       "title": "Major — Physics 401 Internal 2026",
       "courseType": "Major",
       "unitType": null,
@@ -3133,18 +3447,7 @@
     {
       "sem": "4",
       "subject": "Physics",
-      "year": null,
-      "title": "Major — Physics 401A External 2025",
-      "courseType": "Major",
-      "unitType": null,
-      "file": "pdfs/Sem_4/Physics/Major/Papers/External/Physics_401A_External_2025.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Papers/External/Physics_401A_External_2025.pdf",
-      "description": "External"
-    },
-    {
-      "sem": "4",
-      "subject": "Physics",
-      "year": null,
+      "year": 2026,
       "title": "Major — Physics 401A Internal 2026",
       "courseType": "Major",
       "unitType": null,
@@ -3155,7 +3458,7 @@
     {
       "sem": "4",
       "subject": "Chemistry",
-      "year": null,
+      "year": 2026,
       "title": "Minor — Chemistry 402 External 2026",
       "courseType": "Minor",
       "unitType": null,
@@ -3166,7 +3469,7 @@
     {
       "sem": "4",
       "subject": "Chemistry",
-      "year": null,
+      "year": 2026,
       "title": "Minor — Chemistry 402 Internal 2026",
       "courseType": "Minor",
       "unitType": null,
@@ -3177,7 +3480,7 @@
     {
       "sem": "4",
       "subject": "Sec",
-      "year": null,
+      "year": 2026,
       "title": "Physics • SEC — SEC Physics 406 External 2026",
       "courseType": "Physics",
       "unitType": "SEC",
@@ -3188,7 +3491,7 @@
     {
       "sem": "4",
       "subject": "Sec",
-      "year": null,
+      "year": 2026,
       "title": "Physics • SEC — SEC Physics 406 Internal 2026",
       "courseType": "Physics",
       "unitType": "SEC",
@@ -3199,7 +3502,7 @@
     {
       "sem": "4",
       "subject": "Vac",
-      "year": null,
+      "year": 2026,
       "title": "Physics • VAC — VAC Physics 405 External 2026",
       "courseType": "Physics",
       "unitType": "VAC",
@@ -3210,7 +3513,7 @@
     {
       "sem": "4",
       "subject": "Vac",
-      "year": null,
+      "year": 2026,
       "title": "Physics • VAC — VAC Physics 405 Internal 2026",
       "courseType": "Physics",
       "unitType": "VAC",
@@ -3219,20 +3522,31 @@
       "description": "Internal"
     },
     {
-      "sem": "5",
+      "sem": "4",
+      "subject": "English Aec",
+      "year": 2025,
+      "title": "General — English AEC 404 External 2025",
+      "courseType": "General",
+      "unitType": null,
+      "file": "pdfs/Sem_4/English_Aec/General/Papers/External/English_AEC_404_External_2025.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/English_Aec/General/Papers/External/English_AEC_404_External_2025.pdf",
+      "description": "External"
+    },
+    {
+      "sem": "4",
       "subject": "Physics",
-      "year": null,
-      "title": "Major — Physics 501 External 2025",
+      "year": 2025,
+      "title": "Major — Physics 401A External 2025",
       "courseType": "Major",
       "unitType": null,
-      "file": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501_External_2025.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Papers/External/Physics_501_External_2025.pdf",
+      "file": "pdfs/Sem_4/Physics/Major/Papers/External/Physics_401A_External_2025.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Papers/External/Physics_401A_External_2025.pdf",
       "description": "External"
     },
     {
       "sem": "5",
       "subject": "Physics",
-      "year": null,
+      "year": 2026,
       "title": "Major — Physics 501 Internal 2026",
       "courseType": "Major",
       "unitType": null,
@@ -3243,7 +3557,7 @@
     {
       "sem": "5",
       "subject": "Physics",
-      "year": null,
+      "year": 2026,
       "title": "Major — Physics 501A Internal 2026",
       "courseType": "Major",
       "unitType": null,
@@ -3254,29 +3568,7 @@
     {
       "sem": "5",
       "subject": "Chemistry",
-      "year": null,
-      "title": "Minor — Chemistry 502 External 2025",
-      "courseType": "Minor",
-      "unitType": null,
-      "file": "pdfs/Sem_5/Chemistry/Minor/Papers/External/Chemistry_502_External_2025.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Papers/External/Chemistry_502_External_2025.pdf",
-      "description": "External"
-    },
-    {
-      "sem": "5",
-      "subject": "Chemistry",
-      "year": null,
-      "title": "Minor — Chemistry 502 Internal 2025",
-      "courseType": "Minor",
-      "unitType": null,
-      "file": "pdfs/Sem_5/Chemistry/Minor/Papers/Internal/Chemistry_502_Internal_2025.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Papers/Internal/Chemistry_502_Internal_2025.pdf",
-      "description": "Internal"
-    },
-    {
-      "sem": "5",
-      "subject": "Chemistry",
-      "year": null,
+      "year": 2026,
       "title": "Minor — Chemistry 502 Internal 2026",
       "courseType": "Minor",
       "unitType": null,
@@ -3287,23 +3579,67 @@
     {
       "sem": "5",
       "subject": "Sec",
-      "year": null,
-      "title": "Physics • SEC — SEC Physics 506 Internal 2025",
+      "year": 2026,
+      "title": "Physics • SEC — SEC Physics 506 External 2026",
       "courseType": "Physics",
       "unitType": "SEC",
-      "file": "pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2025.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2025.pdf",
-      "description": "Internal"
+      "file": "pdfs/Sem_5/Sec/Physics/Papers/External/SEC_Physics_506_External_2026.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Papers/External/SEC_Physics_506_External_2026.pdf",
+      "description": "External"
     },
     {
       "sem": "5",
       "subject": "Sec",
-      "year": null,
+      "year": 2026,
       "title": "Physics • SEC — SEC Physics 506 Internal 2026",
       "courseType": "Physics",
       "unitType": "SEC",
       "file": "pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2026.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2026.pdf",
+      "description": "Internal"
+    },
+    {
+      "sem": "5",
+      "subject": "Physics",
+      "year": 2025,
+      "title": "Major — Physics 501 External 2025",
+      "courseType": "Major",
+      "unitType": null,
+      "file": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501_External_2025.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Papers/External/Physics_501_External_2025.pdf",
+      "description": "External"
+    },
+    {
+      "sem": "5",
+      "subject": "Chemistry",
+      "year": 2025,
+      "title": "Minor — Chemistry 502 External 2025",
+      "courseType": "Minor",
+      "unitType": null,
+      "file": "pdfs/Sem_5/Chemistry/Minor/Papers/External/Chemistry_502_External_2025.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Papers/External/Chemistry_502_External_2025.pdf",
+      "description": "External"
+    },
+    {
+      "sem": "5",
+      "subject": "Chemistry",
+      "year": 2025,
+      "title": "Minor — Chemistry 502 Internal 2025",
+      "courseType": "Minor",
+      "unitType": null,
+      "file": "pdfs/Sem_5/Chemistry/Minor/Papers/Internal/Chemistry_502_Internal_2025.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Papers/Internal/Chemistry_502_Internal_2025.pdf",
+      "description": "Internal"
+    },
+    {
+      "sem": "5",
+      "subject": "Sec",
+      "year": 2025,
+      "title": "Physics • SEC — SEC Physics 506 Internal 2025",
+      "courseType": "Physics",
+      "unitType": "SEC",
+      "file": "pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2025.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2025.pdf",
       "description": "Internal"
     }
   ],
@@ -3497,12 +3833,12 @@
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Iks/Physics/Papers/Internal/IKS_Physics_305_Internal_2025.pdf"
     },
     {
-      "path": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
-      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf"
-    },
-    {
       "path": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf"
+    },
+    {
+      "path": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf"
     },
     {
       "path": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_2_Modern_Physics/Modern_Physics.pdf",
@@ -3549,12 +3885,12 @@
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_3_Farmat_Principle/Sem3_Major_Physics_301A_Unit3_Fermat_Polarization.pdf"
     },
     {
-      "path": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
-      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf"
-    },
-    {
       "path": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/part_1_electronics.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/part_1_electronics.pdf"
+    },
+    {
+      "path": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf"
     },
     {
       "path": "pdfs/Sem_3/Physics/Major/Papers/External/Physics_301A_External_2025.pdf",
@@ -3733,12 +4069,12 @@
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/FET.pdf"
     },
     {
-      "path": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf",
-      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf"
-    },
-    {
       "path": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/h-Parameters_sem_4_Electronbics.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/h-Parameters_sem_4_Electronbics.pdf"
+    },
+    {
+      "path": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf"
     },
     {
       "path": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_4/Digital_Electronics_MJ401A_U4.pdf",
@@ -3789,8 +4125,28 @@
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Vac/Physics/Papers/Internal/VAC_Physics_405_Internal_2026.pdf"
     },
     {
+      "path": "pdfs/Sem_5/Botany/Major/Notes/Major_1/501 assignment _compressed.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1/501%20assignment%20_compressed.pdf"
+    },
+    {
+      "path": "pdfs/Sem_5/Botany/Major/Notes/Major_1/practical botany .pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1/practical%20botany%20.pdf"
+    },
+    {
+      "path": "pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_2/unit 2 _compressed.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_2/unit%202%20_compressed.pdf"
+    },
+    {
+      "path": "pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_3/Xerophytes Hydrophytes Amphibious _compressed.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_3/Xerophytes%20Hydrophytes%20Amphibious%20_compressed.pdf"
+    },
+    {
       "path": "pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/B.Sc._Sem_-_5_EMFCHN503_Theory.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/B.Sc._Sem_-_5_EMFCHN503_Theory.pdf"
+    },
+    {
+      "path": "pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/chemistry 506 medicine .pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/chemistry%20506%20medicine%20.pdf"
     },
     {
       "path": "pdfs/Sem_5/Chemistry/Major/Notes/Major_2_-_Unit_1/sem_v_chemistry_symmetry_compressed.pdf",
@@ -3809,6 +4165,10 @@
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Notes/Unit_3/The_nernst_distribution_law_Press_copy.pdf"
     },
     {
+      "path": "pdfs/Sem_5/Chemistry/Minor/Notes/Unit_4/Che 502 U4.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Notes/Unit_4/Che%20502%20U4.pdf"
+    },
+    {
       "path": "pdfs/Sem_5/Chemistry/Minor/Papers/External/Chemistry_502_External_2025.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Papers/External/Chemistry_502_External_2025.pdf"
     },
@@ -3823,6 +4183,18 @@
     {
       "path": "pdfs/Sem_5/Chemistry/Minor/Syllabus/Chemistry_502_Syllabus.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Syllabus/Chemistry_502_Syllabus.pdf"
+    },
+    {
+      "path": "pdfs/Sem_5/Iks/Botany/Notes/Major_2/Assignment IKS 3.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Botany/Notes/Major_2/Assignment%20IKS%203.pdf"
+    },
+    {
+      "path": "pdfs/Sem_5/Iks/Botany/Notes/Major_2/Hetal.501A iks _compressed.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Botany/Notes/Major_2/Hetal.501A%20iks%20_compressed.pdf"
+    },
+    {
+      "path": "pdfs/Sem_5/Iks/Botany/Notes/Major_2_-_Unit_2/botany major 2_iks_compressed.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Botany/Notes/Major_2_-_Unit_2/botany%20major%202_iks_compressed.pdf"
     },
     {
       "path": "pdfs/Sem_5/Iks/Physics/Notes/Unit_1/Astronomy_Unit_1_C_D.pdf",
@@ -3857,16 +4229,20 @@
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/Text-Book-of-Quantum-Mechanics-M-Mathews-Venkatesan-U3-General_formalism_of_Wave_Mechanics.pdf"
     },
     {
+      "path": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/TY Drudes Model F.D..pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/TY%20Drudes%20Model%20F.D..pdf"
+    },
+    {
+      "path": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf"
+    },
+    {
       "path": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/Statistical_Mechanics_a_Microscopic_Macroscopic_States.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/Statistical_Mechanics_a_Microscopic_Macroscopic_States.pdf"
     },
     {
       "path": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/Statistical_Mechanics_b_Statistical_Ensemble.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/Statistical_Mechanics_b_Statistical_Ensemble.pdf"
-    },
-    {
-      "path": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf",
-      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf"
     },
     {
       "path": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_4/Basic_Transistor_Amplifiers_Multistages.pdf",
@@ -3889,6 +4265,18 @@
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Syllabus/Physics_501_Syllabus.pdf"
     },
     {
+      "path": "pdfs/Sem_5/Sec/Physics/Notes/Unit_1/SEC PHY 506 Michelson... Babinet....pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Notes/Unit_1/SEC%20PHY%20506%20Michelson...%20Babinet....pdf"
+    },
+    {
+      "path": "pdfs/Sem_5/Sec/Physics/Notes/Unit_2/CRO GM Counter.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Notes/Unit_2/CRO%20GM%20Counter.pdf"
+    },
+    {
+      "path": "pdfs/Sem_5/Sec/Physics/Papers/External/SEC_Physics_506_External_2026.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Papers/External/SEC_Physics_506_External_2026.pdf"
+    },
+    {
       "path": "pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2025.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2025.pdf"
     },
@@ -3899,6 +4287,18 @@
     {
       "path": "pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf"
+    },
+    {
+      "path": "pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical physics-Unit1-referencebook.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical%20physics-Unit1-referencebook.pdf"
+    },
+    {
+      "path": "pdfs/Sem_6/Physics/Major/Notes/Major_2_-_Unit_3/Document from Aesha Pandya-1.PDF",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/Major_2_-_Unit_3/Document%20from%20Aesha%20Pandya-1.PDF"
+    },
+    {
+      "path": "pdfs/Sem_6/Physics/Major/Syllabus/Physics_601_Syllabus.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Syllabus/Physics_601_Syllabus.pdf"
     }
   ]
 }

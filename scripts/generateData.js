@@ -50,6 +50,11 @@ function readSidecar(pdfFull) {
   try { return JSON.parse(fs.readFileSync(j, 'utf8')); } catch { return null; }
 }
 
+function extractYear(filename) {
+  const m = String(filename || '').match(/(?:^|[^0-9])((?:19|20)\d{2})(?:[^0-9]|$)/);
+  return m ? Number(m[1]) : null;
+}
+
 const files = walk(pdfRoot);
 const globalSearchIndex = [];
 
@@ -319,8 +324,7 @@ function generatePapers() {
     }
 
     const filename = path.basename(full);
-    const yearMatch = filename.match(/\b(19|20)\d{2}\b/);
-    const year = yearMatch ? Number(yearMatch[0]) : null;
+    const year = extractYear(filename);
     const titleGuess = cleanTitle(filename);
     const side = readSidecar(full);
     
@@ -396,8 +400,7 @@ function generatePapers() {
 
 function processLegacyPaper(full, rel, semKey, subject, grouped) {
     const filename = path.basename(full);
-    const yearMatch = filename.match(/\b(19|20)\d{2}\b/);
-    const year = yearMatch ? Number(yearMatch[0]) : null;
+    const year = extractYear(filename);
     const titleGuess = cleanTitle(filename);
     const side = readSidecar(full);
 

@@ -1,19 +1,10 @@
 [
   {
     "subject": "English Aec",
-    "title": "General — English AEC 404 External 2025",
-    "courseType": "General",
-    "unitType": null,
-    "year": null,
-    "file": "pdfs/Sem_4/English_Aec/General/Papers/External/English_AEC_404_External_2025.pdf",
-    "description": "External"
-  },
-  {
-    "subject": "English Aec",
     "title": "General — English AEC 404 External 2026",
     "courseType": "General",
     "unitType": null,
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_4/English_Aec/General/Papers/External/English_AEC_404_External_2026.pdf",
     "description": "External"
   },
@@ -22,7 +13,7 @@
     "title": "General — English AEC 404 Internal 2026",
     "courseType": "General",
     "unitType": null,
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_4/English_Aec/General/Papers/Internal/English_AEC_404_Internal_2026.pdf",
     "description": "Internal"
   },
@@ -31,7 +22,7 @@
     "title": "Major — Physics 401 External 2026",
     "courseType": "Major",
     "unitType": null,
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_4/Physics/Major/Papers/External/Physics_401_External_2026.pdf",
     "description": "External"
   },
@@ -40,25 +31,16 @@
     "title": "Major — Physics 401 Internal 2026",
     "courseType": "Major",
     "unitType": null,
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_4/Physics/Major/Papers/Internal/Physics_401_Internal_2026.pdf",
     "description": "Internal"
-  },
-  {
-    "subject": "Physics",
-    "title": "Major — Physics 401A External 2025",
-    "courseType": "Major",
-    "unitType": null,
-    "year": null,
-    "file": "pdfs/Sem_4/Physics/Major/Papers/External/Physics_401A_External_2025.pdf",
-    "description": "External"
   },
   {
     "subject": "Physics",
     "title": "Major — Physics 401A Internal 2026",
     "courseType": "Major",
     "unitType": null,
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_4/Physics/Major/Papers/Internal/Physics_401A_Internal_2026.pdf",
     "description": "Internal"
   },
@@ -67,7 +49,7 @@
     "title": "Minor — Chemistry 402 External 2026",
     "courseType": "Minor",
     "unitType": null,
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_4/Chemistry/Minor/Papers/External/Chemistry_402_External_2026.pdf",
     "description": "External"
   },
@@ -76,7 +58,7 @@
     "title": "Minor — Chemistry 402 Internal 2026",
     "courseType": "Minor",
     "unitType": null,
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_4/Chemistry/Minor/Papers/Internal/Chemistry_402_Internal_2026.pdf",
     "description": "Internal"
   },
@@ -85,7 +67,7 @@
     "title": "Physics • SEC — SEC Physics 406 External 2026",
     "courseType": "Physics",
     "unitType": "SEC",
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_4/Sec/Physics/Papers/External/SEC_Physics_406_External_2026.pdf",
     "description": "External"
   },
@@ -94,7 +76,7 @@
     "title": "Physics • SEC — SEC Physics 406 Internal 2026",
     "courseType": "Physics",
     "unitType": "SEC",
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_4/Sec/Physics/Papers/Internal/SEC_Physics_406_Internal_2026.pdf",
     "description": "Internal"
   },
@@ -103,7 +85,7 @@
     "title": "Physics • VAC — VAC Physics 405 External 2026",
     "courseType": "Physics",
     "unitType": "VAC",
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_4/Vac/Physics/Papers/External/VAC_Physics_405_External_2026.pdf",
     "description": "External"
   },
@@ -112,8 +94,26 @@
     "title": "Physics • VAC — VAC Physics 405 Internal 2026",
     "courseType": "Physics",
     "unitType": "VAC",
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_4/Vac/Physics/Papers/Internal/VAC_Physics_405_Internal_2026.pdf",
     "description": "Internal"
+  },
+  {
+    "subject": "English Aec",
+    "title": "General — English AEC 404 External 2025",
+    "courseType": "General",
+    "unitType": null,
+    "year": 2025,
+    "file": "pdfs/Sem_4/English_Aec/General/Papers/External/English_AEC_404_External_2025.pdf",
+    "description": "External"
+  },
+  {
+    "subject": "Physics",
+    "title": "Major — Physics 401A External 2025",
+    "courseType": "Major",
+    "unitType": null,
+    "year": 2025,
+    "file": "pdfs/Sem_4/Physics/Major/Papers/External/Physics_401A_External_2025.pdf",
+    "description": "External"
   }
 ]

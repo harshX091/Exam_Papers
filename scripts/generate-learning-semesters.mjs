@@ -8,10 +8,13 @@ const rootDir = path.resolve(__dirname, '..');
 const contentDir = path.join(rootDir, 'learning_src', 'content');
 const subjectsFile = path.join(rootDir, 'scripts', 'subjects.js');
 
-// 1. Load subjects from scripts/subjects.js
+// 1. Load semesters and subjects from scripts/subjects.js
 const subjectsCode = fs.readFileSync(subjectsFile, 'utf8');
+const semestersMatch = subjectsCode.match(/const\s+SEMESTERS\s*=\s*\[([\s\S]*?)\];/);
 const commonSubjectsMatch = subjectsCode.match(/const\s+COMMON_SUBJECTS\s*=\s*\[([\s\S]*?)\];/);
 const generalSubjectsMatch = subjectsCode.match(/const\s+GENERAL_SUBJECTS\s*=\s*\[([\s\S]*?)\];/);
+
+let SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 let COMMON_SUBJECTS = [
   "Physics", "Chemistry", "Mathematics", "Zoology",
@@ -23,11 +26,14 @@ let GENERAL_SUBJECTS = [
   "English_AEC", "SEC", "IKS", "VAC"
 ];
 
+if (semestersMatch) {
+  try { SEMESTERS = eval(`[${semestersMatch[1]}]`); } catch (e) { }
+}
 if (commonSubjectsMatch) {
-  try { COMMON_SUBJECTS = eval(`[${commonSubjectsMatch[1]}]`); } catch (e) {}
+  try { COMMON_SUBJECTS = eval(`[${commonSubjectsMatch[1]}]`); } catch (e) { }
 }
 if (generalSubjectsMatch) {
-  try { GENERAL_SUBJECTS = eval(`[${generalSubjectsMatch[1]}]`); } catch (e) {}
+  try { GENERAL_SUBJECTS = eval(`[${generalSubjectsMatch[1]}]`); } catch (e) { }
 }
 
 const COURSE_TYPES = ["Major", "Minor", "Multi"];
@@ -61,7 +67,7 @@ for (const file of noteFiles) {
   const filePath = path.join(contentDir, file);
   const text = fs.readFileSync(filePath, 'utf8');
   const fmMatch = text.match(/^---\s*\n([\s\S]*?)\n---/);
-  
+
   let title = file.replace(/\.md$/, '').replace(/_/g, ' ');
   let sem = null;
   let subject = null;
@@ -92,14 +98,12 @@ for (const file of noteFiles) {
 
   if (!sem) {
     const semInName = fileLower.match(/sem(?:ester)?_?(\d+)/);
-    if (semInName) sem = parseInt(semInName[1], 10);
-    else if (textLower.includes('semester 5') || textLower.includes('sem 5')) sem = 5;
-    else if (textLower.includes('semester 2') || textLower.includes('sem 2')) sem = 2;
-    else if (textLower.includes('semester 1') || textLower.includes('sem 1')) sem = 1;
-    else if (textLower.includes('semester 3') || textLower.includes('sem 3')) sem = 3;
-    else if (textLower.includes('semester 4') || textLower.includes('sem 4')) sem = 4;
-    else if (textLower.includes('semester 6') || textLower.includes('sem 6')) sem = 6;
-    else sem = 5;
+    if (semInName) {
+      sem = parseInt(semInName[1], 10);
+    } else {
+      const matchedSem = SEMESTERS.find(s => textLower.includes(`semester ${s}`) || textLower.includes(`sem ${s}`));
+      sem = matchedSem || 5;
+    }
   }
 
   if (!subject) {
@@ -179,8 +183,8 @@ function renderUnitsSection(matchedNotes, addNoteUrl) {
 
 let generatedCount = 0;
 
-// 3. Generate Level 1: Semester_1.md to Semester_6.md
-for (let sem = 1; sem <= 6; sem++) {
+// 3. Generate Level 1: Semester pages from central SEMESTERS list
+for (const sem of SEMESTERS) {
   const semNotes = notes.filter(n => n.sem === sem);
 
   let md = `---

@@ -4,7 +4,7 @@
     "title": "General — English AEC 304 External 2025",
     "courseType": "General",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/English_Aec/General/Papers/External/English_AEC_304_External_2025.pdf",
     "description": "External"
   },
@@ -13,7 +13,7 @@
     "title": "General — English AEC 304 Internal 2025",
     "courseType": "General",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/English_Aec/General/Papers/Internal/English_AEC_304_Internal_2025.pdf",
     "description": "Internal"
   },
@@ -22,7 +22,7 @@
     "title": "General — EnglishAEC 304 External 2025",
     "courseType": "General",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/English_Aec/General/Papers/External/EnglishAEC_304_External_2025.pdf",
     "description": "External"
   },
@@ -31,7 +31,7 @@
     "title": "Major — Physics 301 External 2025",
     "courseType": "Major",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/Physics/Major/Papers/External/Physics_301_External_2025.pdf",
     "description": "External"
   },
@@ -40,7 +40,7 @@
     "title": "Major — Physics 301 Internal 2025",
     "courseType": "Major",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/Physics/Major/Papers/Internal/Physics_301_Internal_2025.pdf",
     "description": "Internal"
   },
@@ -49,7 +49,7 @@
     "title": "Major — Physics 301A External 2025",
     "courseType": "Major",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/Physics/Major/Papers/External/Physics_301A_External_2025.pdf",
     "description": "External"
   },
@@ -58,7 +58,7 @@
     "title": "Major — Physics 301A Internal 2025",
     "courseType": "Major",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/Physics/Major/Papers/Internal/Physics_301A_Internal_2025.pdf",
     "description": "Internal"
   },
@@ -67,7 +67,7 @@
     "title": "Multi — Zoology 303 External 2025",
     "courseType": "Multi",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/Zoology/Multi/Papers/External/Zoology_303_External_2025.pdf",
     "description": "External"
   },
@@ -76,7 +76,7 @@
     "title": "Multi — Zoology 303 Internal 2025",
     "courseType": "Multi",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/Zoology/Multi/Papers/Internal/Zoology_303_Internal_2025.pdf",
     "description": "Internal"
   },
@@ -85,7 +85,7 @@
     "title": "Physics • IKS — IKS Physics 305 External 2025",
     "courseType": "Physics",
     "unitType": "IKS",
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/Iks/Physics/Papers/External/IKS_Physics_305_External_2025.pdf",
     "description": "External"
   },
@@ -94,7 +94,7 @@
     "title": "Physics • IKS — IKS Physics 305 Internal 2025",
     "courseType": "Physics",
     "unitType": "IKS",
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/Iks/Physics/Papers/Internal/IKS_Physics_305_Internal_2025.pdf",
     "description": "Internal"
   },
@@ -103,7 +103,7 @@
     "title": "Physics • SEC — SEC Physics 306A External 2025",
     "courseType": "Physics",
     "unitType": "SEC",
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/Sec/Physics/Papers/External/SEC_Physics_306A_External_2025.pdf",
     "description": "External"
   },
@@ -112,7 +112,7 @@
     "title": "Physics • SEC — SEC Physics 306A Internal 2025",
     "courseType": "Physics",
     "unitType": "SEC",
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_3/Sec/Physics/Papers/Internal/SEC_Physics_306A_Internal_2025.pdf",
     "description": "Internal"
   }

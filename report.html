@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Removal | Semester Notes</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Request removal or report an issue with any exam paper, syllabus, or study material on Semester Notes.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Material Removal | Semester Notes">
+    <meta property="og:description" content="Request removal or report an issue with any PDF or study material on Semester Notes.">
+    <meta property="og:image" content="images/social-preview.png">
+    <meta property="og:url" content="https://harshx091.github.io/Exam_Papers/report.html">
+    <style>
+        .policy-card {
+            background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+            border: 1px solid #bfdbfe;
+            border-radius: var(--radius);
+            padding: 1.1rem 1.35rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .policy-card strong {
+            color: #1e40af;
+        }
+
+        .policy-card a {
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+
+        .report-form {
+            background: var(--card-bg);
+            padding: 1.75rem;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.08), var(--shadow);
+            border: 1px solid rgba(37, 99, 235, 0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+            position: relative;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            font-size: 0.84rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 14px;
+            font-size: 0.98rem;
+            border: 1.5px solid rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            outline: none;
+            background: #f8fafc;
+            color: var(--text-main);
+            width: 100%;
+            font-family: var(--font-sans);
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+            background: #fff;
+        }
+
+        .help-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .material-matches {
+            position: relative;
+        }
+
+        .match-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: #fff;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12);
+            max-height: 220px;
+            overflow-y: auto;
+            z-index: 40;
+            display: none;
+        }
+
+        .match-item {
+            padding: 10px 14px;
+            cursor: pointer;
+            border: none;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            text-align: left;
+            width: 100%;
+            background: transparent;
+            font-family: inherit;
+        }
+
+        .match-item:hover {
+            background: #eff6ff;
+        }
+
+        .match-item:last-child {
+            border-bottom: none;
+        }
+
+        .match-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .match-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .submit-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-top: 0.25rem;
+        }
+
+        .btn-primary {
+            flex: 1 1 200px;
+            padding: 13px 18px;
+            background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.96rem;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+            transition: transform 0.15s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-secondary {
+            flex: 1 1 150px;
+            padding: 13px 16px;
+            background: #f1f5f9;
+            color: var(--text-main);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: background 0.15s;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        #reportStatus {
+            display: none;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        #reportStatus.info {
+            display: block;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        #reportStatus.error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+
+        @media (max-width: 600px) {
+            .report-form {
+                padding: 1.35rem 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Semester Notes</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="upload.html" class="nav-link">Contribute</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="header">
+        <h1>Report / Remove Material</h1>
+        <p>Need a PDF removed or fixed? Send a quick request below.</p>
+    </header>
+
+    <div class="container">
+        <a class="back" href="index.html">⬅ Back to semesters</a>
+
+        <div class="policy-card">
+            <strong>Takedown Policy:</strong> Materials here are for student reference only. If you own or represent any content and want it removed, submit this form or email
+            <a href="mailto:harshthakor.ht555@gmail.com">harshthakor.ht555@gmail.com</a>—requests are handled within 24–48 hours.
+        </div>
+
+        <form id="reportForm" class="report-form">
+            <div class="form-group material-matches">
+                <label for="materialName">PDF / Material Name or Link</label>
+                <input type="text" id="materialName" placeholder="Type a title to search, or paste the PDF name/link..." autocomplete="off" required>
+                <div id="materialDropdown" class="match-dropdown"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="requestType">Reason</label>
+                <select id="requestType" required>
+                    <option value="Remove PDF (Copyright / Ownership)">Remove PDF (Copyright / Ownership)</option>
+                    <option value="Privacy / Personal Info">Privacy / Personal Info</option>
+                    <option value="Wrong Subject / Broken File">Wrong Subject / Broken File</option>
+                    <option value="Other Issue">Other Issue</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="details">Details</label>
+                <textarea id="details" placeholder="Briefly describe what should be removed or fixed..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="requesterEmail">Your Email (Optional)</label>
+                <input type="email" id="requesterEmail" placeholder="you@example.com">
+                <div class="help-text">Optional—only if you want a confirmation reply.</div>
+            </div>
+
+            <div class="submit-actions">
+                <button type="submit" class="btn-primary">Send via Email</button>
+                <button type="button" id="githubBtn" class="btn-secondary">Submit on GitHub</button>
+                <button type="button" id="copyBtn" class="btn-secondary">Copy Details</button>
+            </div>
+
+            <div id="reportStatus" role="status"></div>
+        </form>
+
+        <footer>
+            <p>&copy; 2026 Semester Notes. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <span class="footer-sep">&bull;</span>
+                <a href="upload.html">Contribute Material</a>
+                <span class="footer-sep">&bull;</span>
+                <a href="report.html">Report / Remove Material</a>
+                <span class="footer-sep">&bull;</span>
+                <a href="mailto:harshthakor.ht555@gmail.com">Contact: harshthakor.ht555@gmail.com</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const REPO = 'harshX091/Exam_Papers';
+        const CONTACT_EMAIL = 'harshthakor.ht555@gmail.com';
+
+        const materialInput = document.getElementById('materialName');
+        const dropdown = document.getElementById('materialDropdown');
+        const requestTypeSelect = document.getElementById('requestType');
+        const detailsInput = document.getElementById('details');
+        const emailInput = document.getElementById('requesterEmail');
+        const githubBtn = document.getElementById('githubBtn');
+        const copyBtn = document.getElementById('copyBtn');
+        const statusEl = document.getElementById('reportStatus');
+        const form = document.getElementById('reportForm');
+
+        // Optional autocomplete from data/search_index.json
+        let searchIndex = null;
+        materialInput.addEventListener('focus', async () => {
+            if (searchIndex) return;
+            try {
+                const res = await fetch('data/search_index.json', { cache: 'no-cache' });
+                if (res.ok) searchIndex = await res.json();
+            } catch (e) {
+                console.warn('Could not load search index for report autocomplete:', e);
+            }
+        });
+
+        materialInput.addEventListener('input', () => {
+            const query = materialInput.value.trim().toLowerCase();
+            if (!query || !searchIndex) {
+                dropdown.style.display = 'none';
+                return;
+            }
+            const matches = searchIndex.filter(item =>
+                (item.title && item.title.toLowerCase().includes(query)) ||
+                (item.subject && item.subject.toLowerCase().includes(query)) ||
+                (item.file && item.file.toLowerCase().includes(query))
+            ).slice(0, 8);
+
+            if (matches.length === 0) {
+                dropdown.style.display = 'none';
+                return;
+            }
+
+            dropdown.innerHTML = '';
+            matches.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'match-item';
+
+                const titleDiv = document.createElement('div');
+                titleDiv.className = 'match-title';
+                titleDiv.textContent = item.title || item.file;
+
+                const metaDiv = document.createElement('div');
+                metaDiv.className = 'match-meta';
+                metaDiv.textContent = `${item.semester || ''} • ${item.subject || ''} • ${item.file || ''}`;
+
+                btn.appendChild(titleDiv);
+                btn.appendChild(metaDiv);
+                btn.addEventListener('click', () => {
+                    materialInput.value = `${item.title} (${item.file})`;
+                    dropdown.style.display = 'none';
+                });
+                dropdown.appendChild(btn);
+            });
+            dropdown.style.display = 'block';
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.material-matches')) {
+                dropdown.style.display = 'none';
+            }
+        });
+
+        function buildPayload() {
+            const material = materialInput.value.trim();
+            const reason = requestTypeSelect.value;
+            const details = detailsInput.value.trim();
+            const replyEmail = emailInput.value.trim() || 'Not provided';
+
+            const subject = `[${reason}] ${material}`.slice(0, 120);
+            const body = [
+                `Material: ${material}`,
+                `Reason: ${reason}`,
+                `Reply Email: ${replyEmail}`,
+                '',
+                'Details:',
+                details
+            ].join('\n');
+
+            return { subject, body };
+        }
+
+        function showStatus(msg, isError = false) {
+            statusEl.className = isError ? 'error' : 'info';
+            statusEl.textContent = msg;
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const { subject, body } = buildPayload();
+            window.location.href = `mailto:${encodeURIComponent(CONTACT_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            showStatus(`Opened your email app addressed to ${CONTACT_EMAIL}.`);
+        });
+
+        githubBtn.addEventListener('click', () => {
+            if (!form.reportValidity()) return;
+            const { subject, body } = buildPayload();
+            const url = `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.open(url, '_blank', 'noopener');
+            showStatus('Opened a pre-filled GitHub Issue tab.');
+        });
+
+        copyBtn.addEventListener('click', async () => {
+            if (!form.reportValidity()) return;
+            const { subject, body } = buildPayload();
+            try {
+                await navigator.clipboard.writeText(`${subject}\n\n${body}`);
+                showStatus('Request details copied to clipboard.');
+            } catch (err) {
+                showStatus('Could not copy automatically. Please copy the details manually.', true);
+            }
+        });
+    </script>
+
+</body>
+
+</html>

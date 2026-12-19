@@ -12,6 +12,7 @@
   <url><loc>https://harshx091.github.io/Exam_Papers/data/syllabus_sem_3.json</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/data/syllabus_sem_4.json</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/data/syllabus_sem_5.json</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/data/syllabus_sem_6.json</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/index.html</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=1&amp;subject=Chemistry&amp;view=papers</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=1&amp;subject=Computer_Science&amp;view=papers</loc></url>
@@ -47,6 +48,7 @@
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=4&amp;subject=Sec&amp;view=syllabus</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=4&amp;subject=Vac&amp;view=papers</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=4&amp;subject=Vac&amp;view=syllabus</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=5&amp;subject=Botany&amp;view=syllabus</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=5&amp;subject=Chemistry&amp;view=papers</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=5&amp;subject=Chemistry&amp;view=syllabus</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=5&amp;subject=Iks&amp;view=syllabus</loc></url>
@@ -54,6 +56,7 @@
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=5&amp;subject=Physics&amp;view=syllabus</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=5&amp;subject=Sec&amp;view=papers</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=5&amp;subject=Sec&amp;view=syllabus</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs.html?sem=6&amp;subject=Physics&amp;view=syllabus</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/.gitkeep</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Chemistry/Minor/Papers/External/Chemistry_102_External_2024.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_1/Chemistry/Minor/Papers/Internal/Chemistry_102_Internal_2024.pdf</loc></url>
@@ -174,15 +177,24 @@
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Vac/Chemistry/Syllabus/VAC_Chemistry_405_Syllabus.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Vac/Physics/Papers/External/VAC_Physics_405_External_2026.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Vac/Physics/Papers/Internal/VAC_Physics_405_Internal_2026.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1/501%20assignment%20_compressed.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1/practical%20botany%20.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_2/unit%202%20_compressed.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_3/Xerophytes%20Hydrophytes%20Amphibious%20_compressed.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/B.Sc._Sem_-_5_EMFCHN503_Theory.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/chemistry%20506%20medicine%20.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Major/Notes/Major_2_-_Unit_1/sem_v_chemistry_symmetry_compressed.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Notes/Unit_1/Unit-1_Water_Technology.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Notes/Unit_3/Adsorption_Press_copy.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Notes/Unit_3/The_nernst_distribution_law_Press_copy.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Notes/Unit_4/Che%20502%20U4.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Papers/External/Chemistry_502_External_2025.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Papers/Internal/Chemistry_502_Internal_2025.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Papers/Internal/Chemistry_502_Internal_2026.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Chemistry/Minor/Syllabus/Chemistry_502_Syllabus.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Botany/Notes/Major_2/Assignment%20IKS%203.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Botany/Notes/Major_2/Hetal.501A%20iks%20_compressed.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Botany/Notes/Major_2_-_Unit_2/botany%20major%202_iks_compressed.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Iks/Physics/Notes/Unit_1/Astronomy_Unit_1_C_D.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_1/BSc5-Major501-Unit1AB-Mathematical-Phy.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_1/Sem5%20Major%20501%20Unit%201B%20Classical%20Mech.pdf</loc></url>
@@ -190,6 +202,7 @@
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/BSc-Sem5-Quantum_Mechanics-General_formalism_of_Wave_Mechanics.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/BSc-Sem5-Solid_State_Physics-Free_Electron_Theory_of_Metals.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/Phy_501_unit_2_part_2.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/TY%20Drudes%20Model%20F.D..pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/Text-Book-of-Quantum-Mechanics-M-Mathews-Venkatesan-U3-General_formalism_of_Wave_Mechanics.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/Statistical_Mechanics_a_Microscopic_Macroscopic_States.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/Statistical_Mechanics_b_Statistical_Ensemble.pdf</loc></url>
@@ -199,12 +212,20 @@
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Papers/Internal/Physics_501A_Internal_2026.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Papers/Internal/Physics_501_Internal_2026.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Syllabus/Physics_501_Syllabus.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Notes/Unit_1/SEC%20PHY%20506%20Michelson...%20Babinet....pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Notes/Unit_2/CRO%20GM%20Counter.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Papers/External/SEC_Physics_506_External_2026.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2025.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2026.pdf</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical%20physics-Unit1-referencebook.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/Major_2_-_Unit_3/Document%20from%20Aesha%20Pandya-1.PDF</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Syllabus/Physics_601_Syllabus.pdf</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/report.html</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/subjects.html?sem=1</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/subjects.html?sem=2</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/subjects.html?sem=3</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/subjects.html?sem=4</loc></url>
   <url><loc>https://harshx091.github.io/Exam_Papers/subjects.html?sem=5</loc></url>
+  <url><loc>https://harshx091.github.io/Exam_Papers/subjects.html?sem=6</loc></url>
 </urlset>

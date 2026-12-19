@@ -221,6 +221,8 @@ plugins:
     options:
       links:
         "⬅ Back to Exam Papers": "https://harshx091.github.io/Exam_Papers/"
+        "📩 Report / Remove Material": "https://harshx091.github.io/Exam_Papers/report.html"
+        "✉️ Contact": "mailto:harshthakor.ht555@gmail.com"
     layout:
       position: footer
       priority: 50

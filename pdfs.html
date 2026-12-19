@@ -49,6 +49,19 @@
 
     <div id="listArea"></div>
 
+    <footer>
+      <p>&copy; 2026 Semester Notes. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <span class="footer-sep">&bull;</span>
+        <a href="upload.html">Contribute Material</a>
+        <span class="footer-sep">&bull;</span>
+        <a href="report.html">Report / Remove Material</a>
+        <span class="footer-sep">&bull;</span>
+        <a href="mailto:harshthakor.ht555@gmail.com">Contact: harshthakor.ht555@gmail.com</a>
+      </div>
+    </footer>
+
   </main>
 
   <script>
@@ -262,8 +275,11 @@
         if (currentView === 'syllabus') {
           const file = `data/syllabus_${sem.toLowerCase()}.json`;
           const res = await fetch(file, { cache: 'no-cache' });
-          if (!res.ok) throw new Error(`Failed to load ${file}: ${res.statusText}`);
-          const data = await res.json();
+          let data = [];
+          if (res.status !== 404) {
+            if (!res.ok) throw new Error(`Failed to load ${file}: ${res.statusText}`);
+            data = await res.json();
+          }
           const subjData = data.find(s => s.subject.toLowerCase() === subject.toLowerCase());
 
           const deletedTitles = getDeletedTitles();
@@ -290,8 +306,11 @@
         } else {
           const file = `data/${sem.toLowerCase()}.json`;
           const res = await fetch(file, { cache: 'no-cache' });
-          if (!res.ok) throw new Error(`Failed to load ${file}: ${res.statusText}`);
-          const data = await res.json();
+          let data = [];
+          if (res.status !== 404) {
+            if (!res.ok) throw new Error(`Failed to load ${file}: ${res.statusText}`);
+            data = await res.json();
+          }
           
           const deletedTitles = getDeletedTitles();
           let rawPapers = data.filter(p => p.subject.toLowerCase() === subject.toLowerCase() && !deletedTitles.includes(p.title));
@@ -341,10 +360,11 @@
         d.className = 'paper-card';
         const filePath = encodeURI(String(p.file || '').replace(/^\/+/, ''));
         const viewerLink = `viewer.html?file=${encodeURIComponent(filePath)}&title=${encodeURIComponent(p.title)}&subject=${encodeURIComponent(p.subject)}&coursetype=${encodeURIComponent(p.courseType || '')}&sem=${encodeURIComponent(semNum)}`;
+        const metaParts = [p.subject, p.year, p.description].filter(Boolean).join(' • ');
         d.innerHTML = `
           <div class="paper-info">
             <div class="paper-title">${p.title}</div>
-            <div class="paper-sub">${p.subject} • ${p.year} • ${p.description || ''}</div>
+            <div class="paper-sub">${metaParts}</div>
           </div>
           <div class="actions">
             <a class="view-btn" href="${viewerLink}">

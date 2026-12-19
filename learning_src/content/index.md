@@ -44,6 +44,18 @@ Access curated learning notes, formula sheets, and concept breakdowns for every 
     <p class="sem-card-desc">View learning notes for sixth semester</p>
     <span class="sem-card-badge">Coming soon</span>
   </a>
+
+  <a href="Semester_7" class="sem-card">
+    <div class="sem-card-title">Semester 7</div>
+    <p class="sem-card-desc">View learning notes for seventh semester</p>
+    <span class="sem-card-badge">Coming soon</span>
+  </a>
+
+  <a href="Semester_8" class="sem-card">
+    <div class="sem-card-title">Semester 8</div>
+    <p class="sem-card-desc">View learning notes for eighth semester</p>
+    <span class="sem-card-badge">Coming soon</span>
+  </a>
 </div>
 
 ---

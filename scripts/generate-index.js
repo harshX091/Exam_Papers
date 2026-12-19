@@ -175,6 +175,7 @@ function main() {
   // ---- sitemap.xml ------------------------------------------------------
   const urls = new Set();
   urls.add(`${SITE_BASE}/index.html`);
+  urls.add(`${SITE_BASE}/report.html`);
   urls.add(`${SITE_BASE}/data/index.json`);
 
   const semNumbers = new Set(

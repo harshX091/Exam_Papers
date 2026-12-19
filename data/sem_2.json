@@ -1,10 +1,19 @@
 [
   {
+    "subject": "Physics",
+    "title": "Major — Physics 201 External 2026",
+    "courseType": "Major",
+    "unitType": null,
+    "year": 2026,
+    "file": "pdfs/Sem_2/Physics/Major/Papers/External/Physics_201_External_2026.pdf",
+    "description": "External"
+  },
+  {
     "subject": "English Aec",
     "title": "General — English AEC 204 External 2025",
     "courseType": "General",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_2/English_Aec/General/Papers/External/English_AEC_204_External_2025.pdf",
     "description": "External"
   },
@@ -13,7 +22,7 @@
     "title": "General — English AEC 204 Internal 2025",
     "courseType": "General",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_2/English_Aec/General/Papers/Internal/English_AEC_204_Internal_2025.pdf",
     "description": "Internal"
   },
@@ -22,17 +31,8 @@
     "title": "Major — Physics 201 External 2025",
     "courseType": "Major",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_2/Physics/Major/Papers/External/Physics_201_External_2025.pdf",
-    "description": "External"
-  },
-  {
-    "subject": "Physics",
-    "title": "Major — Physics 201 External 2026",
-    "courseType": "Major",
-    "unitType": null,
-    "year": null,
-    "file": "pdfs/Sem_2/Physics/Major/Papers/External/Physics_201_External_2026.pdf",
     "description": "External"
   },
   {
@@ -40,7 +40,7 @@
     "title": "Major — Physics 201 Internal 2025",
     "courseType": "Major",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_2/Physics/Major/Papers/Internal/Physics_201_Internal_2025.pdf",
     "description": "Internal"
   },
@@ -49,7 +49,7 @@
     "title": "Minor — Chemistry 202 External 2025",
     "courseType": "Minor",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_2/Chemistry/Minor/Papers/External/Chemistry_202_External_2025.pdf",
     "description": "External"
   },
@@ -58,7 +58,7 @@
     "title": "Minor — Chemistry 202 Internal 2025",
     "courseType": "Minor",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_2/Chemistry/Minor/Papers/Internal/Chemistry_202_Internal_2025.pdf",
     "description": "Internal"
   },
@@ -67,7 +67,7 @@
     "title": "Multi — Zoology 203 External 2025",
     "courseType": "Multi",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_2/Zoology/Multi/Papers/External/Zoology_203_External_2025.pdf",
     "description": "External"
   },
@@ -76,7 +76,7 @@
     "title": "Multi — Zoology 203 Internal 2025",
     "courseType": "Multi",
     "unitType": null,
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_2/Zoology/Multi/Papers/Internal/Zoology_203_Internal_2025.pdf",
     "description": "Internal"
   },
@@ -85,7 +85,7 @@
     "title": "Physics • IKS — IKS Physics 205 Internal 2025",
     "courseType": "Physics",
     "unitType": "IKS",
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_2/Iks/Physics/Papers/Internal/IKS_Physics_205_Internal_2025.pdf",
     "description": "Internal"
   },
@@ -94,7 +94,7 @@
     "title": "Physics • SEC — SEC Physics 206 External 2025",
     "courseType": "Physics",
     "unitType": "SEC",
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_2/Sec/Physics/Papers/External/SEC_Physics_206_External_2025.pdf",
     "description": "External"
   },
@@ -103,7 +103,7 @@
     "title": "Physics • SEC — SEC Physics 206 Internal 2025",
     "courseType": "Physics",
     "unitType": "SEC",
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_2/Sec/Physics/Papers/Internal/SEC_Physics_206_Internal_2025.pdf",
     "description": "Internal"
   },
@@ -112,7 +112,7 @@
     "title": "Physics • VAC — VAC Physics 205 Internal 2025",
     "courseType": "Physics",
     "unitType": "VAC",
-    "year": null,
+    "year": 2025,
     "file": "pdfs/Sem_2/Vac/Physics/Papers/Internal/VAC_Physics_205_Internal_2025.pdf",
     "description": "Internal"
   }

@@ -51,7 +51,7 @@
 
     <div class="container">
 
-        <main class="grid">
+        <main class="grid" id="semesterGrid">
             <a href="subjects.html?sem=1" class="card">
                 <h2>Semester 1</h2>
                 <p>View subjects for first semester</p>
@@ -81,15 +81,51 @@
                 <h2>Semester 6</h2>
                 <p>View subjects for sixth semester</p>
             </a>
+
+            <a href="subjects.html?sem=7" class="card">
+                <h2>Semester 7</h2>
+                <p>View subjects for seventh semester</p>
+            </a>
+
+            <a href="subjects.html?sem=8" class="card">
+                <h2>Semester 8</h2>
+                <p>View subjects for eighth semester</p>
+            </a>
         </main>
 
         <footer>
             <p>&copy; 2026 Semester Notes. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="upload.html">Contribute Material</a>
+                <span class="footer-sep">&bull;</span>
+                <a href="report.html">Report / Remove Material</a>
+                <span class="footer-sep">&bull;</span>
+                <a href="mailto:harshthakor.ht555@gmail.com">Contact: harshthakor.ht555@gmail.com</a>
+            </div>
         </footer>
 
     </div>
 
+    <script src="scripts/subjects.js"></script>
     <script>
+        (function renderSemesters() {
+            const grid = document.getElementById('semesterGrid');
+            if (!grid || typeof SEMESTERS === 'undefined') return;
+            const ordinals = {
+                1: 'first', 2: 'second', 3: 'third', 4: 'fourth',
+                5: 'fifth', 6: 'sixth', 7: 'seventh', 8: 'eighth'
+            };
+            grid.innerHTML = SEMESTERS.map(sem => {
+                const label = ordinals[sem] || `${sem}th`;
+                return `
+                    <a href="subjects.html?sem=${encodeURIComponent(sem)}" class="card">
+                        <h2>Semester ${sem}</h2>
+                        <p>View subjects for ${label} semester</p>
+                    </a>
+                `;
+            }).join('');
+        })();
+
         const searchInput = document.getElementById('globalSearchInput');
         const searchResults = document.getElementById('globalSearchResults');
         let searchIndex = null;

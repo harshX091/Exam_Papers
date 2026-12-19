@@ -27,6 +27,8 @@
       <option value="4">Semester 4</option>
       <option value="5" selected>Semester 5</option>
       <option value="6">Semester 6</option>
+      <option value="7">Semester 7</option>
+      <option value="8">Semester 8</option>
     </select>
   </div>
   <div>
@@ -60,13 +62,26 @@
 <label for="token">GitHub token (not saved)</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_…">
 <div class="actions"><button class="primary" id="publish">Publish note</button><a class="btn" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create token</a></div><div id="status" role="status"></div>
 </section><section class="panel"><h2>2. Live preview</h2><div id="preview"><p class="muted">Your formatted note appears here.</p></div></section></div></main>
+<footer style="text-align:center;padding:2rem 1rem;opacity:0.8;font-size:0.9rem;">
+  <a href="index.html">Home</a> &bull; <a href="learning/index.html">Learning Hub</a> &bull; <a href="report.html">Report / Remove Material</a> &bull; <a href="mailto:harshthakor.ht555@gmail.com">Contact: harshthakor.ht555@gmail.com</a>
+</footer>
 <script>
 const owner='harshX091',repo='Exam_Papers',branch='main',dir='learning_src/content';
 const el=id=>document.getElementById(id), title=el('title'),slug=el('slug'),content=el('content'),token=el('token'),existing=el('existing'),status=el('status'),preview=el('preview');
 const semSelect=el('semester'), subSelect=el('subject'), ctSelect=el('courseType'), unitSelect=el('unit'), ctBox=el('courseTypeContainer');
 let files=[];
 
-// Populate subjects from COMMON_SUBJECTS
+// Populate semesters and subjects from shared lists in scripts/subjects.js
+const semestersList = typeof SEMESTERS !== 'undefined' ? SEMESTERS : [1, 2, 3, 4, 5, 6, 7, 8];
+semSelect.innerHTML = '';
+semestersList.forEach(s => {
+  const o = document.createElement('option');
+  o.value = String(s);
+  o.textContent = `Semester ${s}`;
+  if (s === 5) o.selected = true;
+  semSelect.appendChild(o);
+});
+
 const subjects = typeof COMMON_SUBJECTS !== 'undefined' ? COMMON_SUBJECTS : ["Physics","Chemistry","Mathematics","Zoology","Botany","Computer_Science","English_AEC","SEC","IKS","VAC"];
 const generalSubjects = typeof GENERAL_SUBJECTS !== 'undefined' ? GENERAL_SUBJECTS : ["English_AEC","SEC","IKS","VAC"];
 

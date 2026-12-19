@@ -1,55 +1,56 @@
-name: Auto-Merge Upload PRs
+name: Validate Upload PRs
 
+# Validates student upload PRs before manual approval/merge.
+# Once merged into main, generate-data.yml regenerates data/ and sitemap.xml.
 on:
   pull_request:
     types: [opened, ready_for_review, synchronize]
 
 jobs:
-  auto-merge:
+  validate-upload:
+    if: startsWith(github.head_ref, 'upload-')
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
+      pull-requests: read
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
-      - name: Checkout repository
-        if: startsWith(github.head_ref, 'upload-')
+      - name: Checkout PR head
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: main
 
-      - name: Set up Node.js
-        if: startsWith(github.head_ref, 'upload-')
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Auto-merge PR and Regenerate Data
-        if: startsWith(github.head_ref, 'upload-')
+      - name: Verify changed files are new PDFs under pdfs/
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          # 1. Merge the PR and delete the feature branch.
-          # We use --merge to create a merge commit.
-          gh pr merge ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --merge --delete-branch
-
-          # 2. Pull the newly merged changes (the PDF) into the local environment
-          git pull origin main
-
-          # 3. Run the data generation script
-          node scripts/generateData.js
-
-          # 4. Commit and push the updated data/ JSON files
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/
-          
-          # Only commit/push if there are actual changes
-          if git diff --cached --quiet; then
-            echo "No data changes detected."
-          else
-            git commit -m "chore: regenerate site data after merge [skip ci]"
-            git push origin main
+          set -euo pipefail
+          CHANGED=$(git diff --name-status "$BASE_SHA" "$HEAD_SHA")
+          if [ -z "$CHANGED" ]; then
+            echo "Error: No files changed in upload PR."
+            exit 1
           fi
+
+          while IFS=$'\t' read -r status file; do
+            if [ "$status" != "A" ]; then
+              echo "Error: Only newly added files are allowed (got $status on $file)."
+              exit 1
+            fi
+            if [[ ! "$file" =~ ^pdfs/.*\.[Pp][Dd][Ff]$ ]]; then
+              echo "Error: File must be a .pdf under pdfs/ (got $file)."
+              exit 1
+            fi
+            SIZE=$(wc -c < "$file")
+            if [ "$SIZE" -gt 52428800 ]; then
+              echo "Error: $file exceeds 50 MB ($SIZE bytes)."
+              exit 1
+            fi
+            HEADER=$(head -c 5 "$file" || true)
+            if [ "$HEADER" != "%PDF-" ]; then
+              echo "Error: $file is not a valid PDF (missing %PDF- header)."
+              exit 1
+            fi
+            echo "Validated $file ($SIZE bytes)"
+          done <<< "$CHANGED"

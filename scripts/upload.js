@@ -45,6 +45,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Populate semester dropdown from shared SEMESTERS in scripts/subjects.js
+    const semestersList = typeof SEMESTERS !== 'undefined' ? SEMESTERS : [1, 2, 3, 4, 5, 6, 7, 8];
+    semesterSelect.innerHTML = '<option value="" disabled selected>Select Semester</option>';
+    semestersList.forEach(sem => {
+        const option = document.createElement('option');
+        option.value = String(sem);
+        option.textContent = `Semester ${sem}`;
+        semesterSelect.appendChild(option);
+    });
+
     // COMMON SUBJECTS is now loaded from scripts/subjects.js
 
     // Populate the dropdown initially
@@ -407,7 +417,7 @@ Merging this PR will automatically publish the document and regenerate the site 
             const data = await response.json();
 
             showSuccess(
-                `✅ PDF submitted successfully! It will be live on the site in a few minutes.`
+                `✅ PDF submitted for review! It will appear on the site once approved.`
             );
             form.reset();
             categorySelect.dispatchEvent(new Event('change'));

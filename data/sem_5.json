@@ -1,19 +1,10 @@
 [
   {
     "subject": "Physics",
-    "title": "Major — Physics 501 External 2025",
-    "courseType": "Major",
-    "unitType": null,
-    "year": null,
-    "file": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501_External_2025.pdf",
-    "description": "External"
-  },
-  {
-    "subject": "Physics",
     "title": "Major — Physics 501 Internal 2026",
     "courseType": "Major",
     "unitType": null,
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_5/Physics/Major/Papers/Internal/Physics_501_Internal_2026.pdf",
     "description": "Internal"
   },
@@ -22,26 +13,8 @@
     "title": "Major — Physics 501A Internal 2026",
     "courseType": "Major",
     "unitType": null,
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_5/Physics/Major/Papers/Internal/Physics_501A_Internal_2026.pdf",
-    "description": "Internal"
-  },
-  {
-    "subject": "Chemistry",
-    "title": "Minor — Chemistry 502 External 2025",
-    "courseType": "Minor",
-    "unitType": null,
-    "year": null,
-    "file": "pdfs/Sem_5/Chemistry/Minor/Papers/External/Chemistry_502_External_2025.pdf",
-    "description": "External"
-  },
-  {
-    "subject": "Chemistry",
-    "title": "Minor — Chemistry 502 Internal 2025",
-    "courseType": "Minor",
-    "unitType": null,
-    "year": null,
-    "file": "pdfs/Sem_5/Chemistry/Minor/Papers/Internal/Chemistry_502_Internal_2025.pdf",
     "description": "Internal"
   },
   {
@@ -49,7 +22,7 @@
     "title": "Minor — Chemistry 502 Internal 2026",
     "courseType": "Minor",
     "unitType": null,
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_5/Chemistry/Minor/Papers/Internal/Chemistry_502_Internal_2026.pdf",
     "description": "Internal"
   },
@@ -58,26 +31,53 @@
     "title": "Physics • SEC — SEC Physics 506 External 2026",
     "courseType": "Physics",
     "unitType": "SEC",
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_5/Sec/Physics/Papers/External/SEC_Physics_506_External_2026.pdf",
     "description": "External"
-  },
-  {
-    "subject": "Sec",
-    "title": "Physics • SEC — SEC Physics 506 Internal 2025",
-    "courseType": "Physics",
-    "unitType": "SEC",
-    "year": null,
-    "file": "pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2025.pdf",
-    "description": "Internal"
   },
   {
     "subject": "Sec",
     "title": "Physics • SEC — SEC Physics 506 Internal 2026",
     "courseType": "Physics",
     "unitType": "SEC",
-    "year": null,
+    "year": 2026,
     "file": "pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2026.pdf",
+    "description": "Internal"
+  },
+  {
+    "subject": "Physics",
+    "title": "Major — Physics 501 External 2025",
+    "courseType": "Major",
+    "unitType": null,
+    "year": 2025,
+    "file": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501_External_2025.pdf",
+    "description": "External"
+  },
+  {
+    "subject": "Chemistry",
+    "title": "Minor — Chemistry 502 External 2025",
+    "courseType": "Minor",
+    "unitType": null,
+    "year": 2025,
+    "file": "pdfs/Sem_5/Chemistry/Minor/Papers/External/Chemistry_502_External_2025.pdf",
+    "description": "External"
+  },
+  {
+    "subject": "Chemistry",
+    "title": "Minor — Chemistry 502 Internal 2025",
+    "courseType": "Minor",
+    "unitType": null,
+    "year": 2025,
+    "file": "pdfs/Sem_5/Chemistry/Minor/Papers/Internal/Chemistry_502_Internal_2025.pdf",
+    "description": "Internal"
+  },
+  {
+    "subject": "Sec",
+    "title": "Physics • SEC — SEC Physics 506 Internal 2025",
+    "courseType": "Physics",
+    "unitType": "SEC",
+    "year": 2025,
+    "file": "pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2025.pdf",
     "description": "Internal"
   }
 ]
