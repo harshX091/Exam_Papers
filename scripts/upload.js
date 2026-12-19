@@ -417,10 +417,14 @@ Merging this PR will automatically publish the document and regenerate the site 
             const data = await response.json();
 
             showSuccess(
-                `✅ PDF submitted for review! It will appear on the site once approved.`
+                `✅ PDF submitted! Once validated, it will appear on the site in a few minutes.`
             );
             form.reset();
+            subjectSelect.disabled = true;
             categorySelect.dispatchEvent(new Event('change'));
+            subjectSelect.dispatchEvent(new Event('change'));
+            checkFileSize();
+            updatePreview();
 
         } catch (error) {
             console.error('Final upload error details:', error);

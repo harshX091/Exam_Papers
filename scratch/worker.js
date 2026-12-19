@@ -129,7 +129,7 @@ export default {
       const fileCheckRes = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${encodedTargetPath}?ref=main`, { headers: ghHeaders });
       if (fileCheckRes.ok) {
         return jsonResponse(
-          { message: "A PDF already exists at this path. Please rename your file or contact an admin to replace it." },
+          { message: `A PDF already exists at ${targetPath}. Please rename your file, check the exam type/year, or contact an admin to replace it.` },
           409
         );
       }

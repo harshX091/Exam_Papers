@@ -1,27 +1,30 @@
-name: Validate Upload PRs
+name: Auto-Merge Validated Upload PRs
 
-# Validates student upload PRs before manual approval/merge.
-# Once merged into main, generate-data.yml regenerates data/ and sitemap.xml.
+# Validates student upload PRs (new .pdf under pdfs/, <= 50 MB, %PDF- header),
+# then auto-merges and regenerates data/ and sitemap.xml.
 on:
   pull_request:
     types: [opened, ready_for_review, synchronize]
 
 jobs:
-  validate-upload:
+  auto-merge:
     if: startsWith(github.head_ref, 'upload-')
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      pull-requests: read
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: "auto-merge-main"
+      cancel-in-progress: false
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
-      - name: Checkout PR head
+      - name: Checkout PR head for validation
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Verify changed files are new PDFs under pdfs/
+      - name: Validate uploaded PDF
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
@@ -54,3 +57,35 @@ jobs:
             fi
             echo "Validated $file ($SIZE bytes)"
           done <<< "$CHANGED"
+
+      - name: Checkout main for merge and data generation
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Auto-merge PR and Regenerate Data & Index
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr merge ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --merge --delete-branch
+          git pull --rebase origin main
+          node scripts/generateData.js
+          node scripts/generate-index.js
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/ sitemap.xml
+
+          if git diff --cached --quiet; then
+            echo "No data changes detected."
+          else
+            git commit -m "chore: regenerate site data and index after merge [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi

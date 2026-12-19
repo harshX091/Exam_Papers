@@ -8,8 +8,6 @@ on:
     paths:
       - 'pdfs/**'
       - 'scripts/generateData.js'
-      - 'scripts/generate-index.js'
-      - 'report.html'
   workflow_dispatch: {}
 
 permissions:
