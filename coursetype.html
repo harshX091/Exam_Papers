@@ -48,18 +48,19 @@
     </footer>
   </main>
 
+  <script src="scripts/subjects.js?v=2"></script>
   <script>
-    // PREDEFINED COURSE TYPES
-    const courseTypes = [
-      "Major", "Minor", "Multi"
-    ];
-
     // read params
     const params = new URLSearchParams(location.search);
     const semRaw = params.get('sem') || '1';
     const semDisplay = semRaw.toLowerCase().startsWith('sem') ? semRaw.replace(/_/g, ' ') : `Semester ${semRaw}`;
     const sem = semRaw;
     const subject = params.get('subject') || '';
+
+    // PREDEFINED COURSE TYPES (filtered by NEP-2020 semester rules)
+    const courseTypes = typeof getPortalCourseTypesForSemester === 'function'
+      ? getPortalCourseTypesForSemester(sem)
+      : ["Major", "Minor", "Multi"];
 
     document.getElementById('title').innerText = subject.replace(/_/g, ' ');
     document.getElementById('subtitle').innerText = "Choose a course type for " + subject.replace(/_/g, ' ') + " (" + semDisplay + ")";

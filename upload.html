@@ -513,16 +513,10 @@
 
             <div class="form-group">
                 <label for="subject">Subject Name</label>
-                <select id="subject" name="subject" disabled>
+                <select id="subject" name="subject" disabled required>
                     <option value="" disabled selected>Select a semester first</option>
                 </select>
-                <div class="help-text">Choose from the existing subjects for the selected semester.</div>
-            </div>
-
-            <div class="form-group">
-                <label for="courseCode">Course Code</label>
-                <input type="text" id="courseCode" name="courseCode" placeholder="e.g. 101, 101A" pattern="^\d{3}[Aa]?$" title="Course code must be exactly a 3-digit number, optionally followed by 'A' (e.g., 101 or 101A)" required>
-                <div class="help-text">Course code must be a 3-digit number, optionally followed by 'A' (e.g. 101, 101A).</div>
+                <div class="help-text" id="subjectHint">Choose a subject offered in the selected semester.</div>
             </div>
 
             <div class="form-group" id="coreSubjectGroup" style="display:none;">
@@ -535,14 +529,24 @@
 
             <div class="form-group" id="courseTypeGroup">
                 <label for="courseType">Course Type</label>
-                <select id="courseType" name="courseType" required>
-                    <option value="" disabled selected>Select Course Type</option>
-                    <option value="Major">Major</option>
-                    <option value="Minor">Minor</option>
-                    <option value="Multi">Multi</option>
-                    <option value="General" hidden>General</option>
+                <select id="courseType" name="courseType" disabled required>
+                    <option value="" disabled selected>Select semester and subject first</option>
                 </select>
-                <div class="help-text">Select the type of course for this subject.</div>
+                <div class="help-text" id="courseTypeHint">Select the course type (automatically filtered by NEP-2020 semester rules).</div>
+            </div>
+
+            <div class="form-group" id="courseCodeGroup">
+                <label for="courseCode">Course Code</label>
+                <select id="courseCode" name="courseCode" disabled required>
+                    <option value="" disabled selected>Select course type first</option>
+                </select>
+                <div class="help-text" id="courseCodeHint">Automatically matched from Semester and Course Type (e.g. 501, 501A for Sem 5 Major).</div>
+            </div>
+
+            <div class="form-group" id="customCourseCodeGroup" style="display:none;">
+                <label for="customCourseCode">Custom Course Code</label>
+                <input type="text" id="customCourseCode" name="customCourseCode" placeholder="e.g. 501AIKS, 701B, OJT7" pattern="^(?:\d{3}[A-Za-z0-9]{0,5}|(?:OJT|RP|ojt|rp)\d[A-Za-z0-9]{0,3})$" title="Enter a valid HNGU code such as 501, 501A, 501AIKS, 607, 701B, OJT7, or RP8">
+                <div class="help-text">Use letters and digits only without spaces (e.g. 501AIKS, 701B, OJT7).</div>
             </div>
 
             <div class="form-group">
@@ -568,9 +572,11 @@
             </div>
 
             <div class="form-group" id="yearGroup">
-                <label for="year">Year (Optional)</label>
-                <input type="text" id="year" name="year" placeholder="e.g. 2026" inputmode="numeric" pattern="\d{4}" maxlength="4">
-                <div class="help-text">For exam papers, please specify the year of the exam.</div>
+                <label for="year">Exam Year</label>
+                <select id="year" name="year" required>
+                    <option value="" disabled selected>Select Year</option>
+                </select>
+                <div class="help-text">Required for exam papers to organize by year and prevent duplicate filenames.</div>
             </div>
 
             <div class="form-group" id="unitGroup" style="display:none;">
@@ -630,8 +636,8 @@
         </footer>
     </div>
 
-    <script src="scripts/subjects.js"></script>
-    <script src="scripts/upload.js?v=3"></script>
+    <script src="scripts/subjects.js?v=2"></script>
+    <script src="scripts/upload.js?v=5"></script>
     <script>
         // ── Scan guide collapsible toggle ─────────────────────────────────
         (function () {

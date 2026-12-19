@@ -8,14 +8,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const categorySelect = document.getElementById('category');
     const semesterSelect = document.getElementById('semester');
     const subjectSelect = document.getElementById('subject');
-    const courseCodeInput = document.getElementById('courseCode');
+    const courseCodeSelect = document.getElementById('courseCode');
+    const customCourseCodeGroup = document.getElementById('customCourseCodeGroup');
+    const customCourseCodeInput = document.getElementById('customCourseCode');
     const courseTypeSelect = document.getElementById('courseType');
     const courseTypeGroup = document.getElementById('courseTypeGroup');
+    const subjectHint = document.getElementById('subjectHint');
+    const courseTypeHint = document.getElementById('courseTypeHint');
+    const courseCodeHint = document.getElementById('courseCodeHint');
     const yearGroup = document.getElementById('yearGroup');
     const examTypeGroup = document.getElementById('examTypeGroup');
     const unitGroup = document.getElementById('unitGroup');
     const yearInput = document.getElementById('year');
     const unitNameInput = document.getElementById('unitName');
+    const unitTypeSelect = document.getElementById('unitType');
     const submitBtn = document.getElementById('submitBtn');
     const spinner = document.getElementById('submitSpinner');
     const statusMessage = document.getElementById('statusMessage');
@@ -23,25 +29,40 @@ document.addEventListener('DOMContentLoaded', () => {
     const previewText = document.getElementById('previewText');
     const btnText = submitBtn.querySelector('span');
 
+    // Populate exam year dropdown (newest first, future-proof)
+    const currentYear = Math.max(new Date().getFullYear(), 2026);
+    const minYear = 2018;
+    yearInput.innerHTML = '<option value="" disabled selected>Select Year</option>';
+    for (let y = currentYear; y >= minYear; y--) {
+        const option = document.createElement('option');
+        option.value = String(y);
+        option.textContent = String(y);
+        yearInput.appendChild(option);
+    }
+
     // Toggle fields based on category
     categorySelect.addEventListener('change', (e) => {
         const val = e.target.value;
         if (val === 'Papers') {
             yearGroup.style.display = 'flex';
+            yearInput.setAttribute('required', 'required');
             examTypeGroup.style.display = 'flex';
             unitGroup.style.display = 'none';
             unitNameInput.value = '';
         } else if (val === 'Syllabus') {
             yearGroup.style.display = 'none';
+            yearInput.removeAttribute('required');
             examTypeGroup.style.display = 'none';
             unitGroup.style.display = 'none';
             yearInput.value = '';
             unitNameInput.value = '';
         } else if (val === 'Notes') {
             yearGroup.style.display = 'none';
+            yearInput.removeAttribute('required');
             examTypeGroup.style.display = 'none';
             unitGroup.style.display = 'flex';
             yearInput.value = '';
+            autoSuggestUnitDesignation();
         }
     });
 
@@ -57,25 +78,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // COMMON SUBJECTS is now loaded from scripts/subjects.js
 
-    // Populate the dropdown initially
-    subjectSelect.innerHTML = '<option value="" disabled selected>Select Subject</option>';
-    COMMON_SUBJECTS.sort().forEach(sub => {
-        const option = document.createElement('option');
-        const displaySub = sub.replace(/_/g, ' ');
-        option.value = displaySub;
-        option.textContent = displaySub;
-        subjectSelect.appendChild(option);
-    });
-
     const coreSubjectSelect = document.getElementById('coreSubject');
     const coreSubjectGroup = document.getElementById('coreSubjectGroup');
+    const generalSubjectsDisplay = typeof GENERAL_SUBJECTS !== 'undefined'
+        ? GENERAL_SUBJECTS.map(s => s.replace(/_/g, ' '))
+        : ['English AEC', 'SEC', 'IKS', 'VAC'];
+
+    const COURSE_TYPE_LABELS = {
+        Major: 'Major',
+        Minor: 'Minor',
+        Multi: 'Multi (Multidisciplinary / IDC)',
+        Internship: 'Internship (Sem 6 — 607)',
+        OJT: 'OJT (On-the-Job Training)',
+        RP: 'RP (Research Project)'
+    };
+
     if (coreSubjectSelect) {
-        // Populate coreSubject dropdown with non-general subjects
         const NON_GENERAL_SUBJECTS = typeof GENERAL_SUBJECTS !== 'undefined'
             ? COMMON_SUBJECTS.filter(s => !GENERAL_SUBJECTS.includes(s))
             : COMMON_SUBJECTS;
 
-        NON_GENERAL_SUBJECTS.sort().forEach(sub => {
+        NON_GENERAL_SUBJECTS.slice().sort().forEach(sub => {
             const option = document.createElement('option');
             const displaySub = sub.replace(/_/g, ' ');
             option.value = displaySub;
@@ -84,26 +107,119 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Enable the subject dropdown if a semester is chosen
-    semesterSelect.addEventListener('change', () => {
-        if (semesterSelect.value) {
-            subjectSelect.disabled = false;
+    function getEffectiveCourseCode() {
+        if (!courseCodeSelect) return '';
+        if (courseCodeSelect.value === '__custom__') {
+            return customCourseCodeInput ? customCourseCodeInput.value.trim().toUpperCase() : '';
         }
-    });
+        return (courseCodeSelect.value || '').trim().toUpperCase();
+    }
 
-    // Hide Course Type for general subjects and show Core Subject instead
-    subjectSelect.addEventListener('change', (e) => {
-        const val = e.target.value;
-        // GENERAL_SUBJECTS is defined in scripts/subjects.js with underscores (e.g. "English_AEC").
-        // We map to display form (spaces) here because subjectSelect.value also uses spaces.
-        // The fallback must match that same display form — do NOT change to underscores.
-        const generalSubjectsDisplay = typeof GENERAL_SUBJECTS !== 'undefined'
-            ? GENERAL_SUBJECTS.map(s => s.replace(/_/g, ' '))
-            : ['English AEC', 'SEC', 'IKS', 'VAC']; // display form (spaces), not underscore form
+    function syncCustomCourseCodeVisibility() {
+        if (!customCourseCodeGroup || !customCourseCodeInput) return;
+        const isCustom = courseCodeSelect.value === '__custom__';
+        customCourseCodeGroup.style.display = isCustom ? 'flex' : 'none';
+        if (isCustom) {
+            customCourseCodeInput.setAttribute('required', 'required');
+        } else {
+            customCourseCodeInput.removeAttribute('required');
+            customCourseCodeInput.value = '';
+        }
+    }
 
-        if (generalSubjectsDisplay.includes(val)) {
+    function autoSuggestUnitDesignation() {
+        if (!unitTypeSelect || categorySelect.value !== 'Notes') return;
+        const semNum = parseInt(semesterSelect.value, 10);
+        const code = getEffectiveCourseCode();
+        if (courseTypeSelect.value !== 'Major' || Number.isNaN(semNum) || semNum < 3) return;
+        if (/^\d01$/.test(code)) {
+            unitTypeSelect.value = 'Major 1';
+        } else if (/^\d01(A|AIKS)$/i.test(code)) {
+            unitTypeSelect.value = 'Major 2';
+        }
+    }
+
+    function populateCourseCodes() {
+        const sem = semesterSelect.value;
+        const sub = subjectSelect.value;
+        const isGeneral = generalSubjectsDisplay.includes(sub);
+        const ct = isGeneral ? 'General' : courseTypeSelect.value;
+
+        courseCodeSelect.innerHTML = '';
+
+        if (!sem || !sub || (!isGeneral && !ct)) {
+            courseCodeSelect.innerHTML = '<option value="" disabled selected>Select course type first</option>';
+            courseCodeSelect.disabled = true;
+            if (courseCodeHint) {
+                courseCodeHint.textContent = 'Automatically matched from Semester and Course Type (e.g. 501, 501A for Sem 5 Major).';
+            }
+            syncCustomCourseCodeVisibility();
+            updatePreview();
+            return;
+        }
+
+        const result = typeof getCourseCodeOptions === 'function'
+            ? getCourseCodeOptions(sem, sub, ct)
+            : { options: [], hint: '' };
+        const options = result.options || [];
+
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.disabled = true;
+        placeholder.selected = options.length !== 1;
+        placeholder.textContent = options.length ? 'Select Course Code' : 'Choose Custom Code below';
+        courseCodeSelect.appendChild(placeholder);
+
+        options.forEach((item, idx) => {
+            const opt = document.createElement('option');
+            opt.value = item.code;
+            opt.textContent = item.label || item.code;
+            if (options.length === 1 && idx === 0) {
+                opt.selected = true;
+            }
+            courseCodeSelect.appendChild(opt);
+        });
+
+        const customOpt = document.createElement('option');
+        customOpt.value = '__custom__';
+        customOpt.textContent = 'Other / Custom Code...';
+        if (options.length === 0) customOpt.selected = true;
+        courseCodeSelect.appendChild(customOpt);
+
+        courseCodeSelect.disabled = false;
+        if (courseCodeHint) {
+            courseCodeHint.textContent = result.hint || 'Choose the official paper code or select Other / Custom Code.';
+        }
+
+        syncCustomCourseCodeVisibility();
+        autoSuggestUnitDesignation();
+        updatePreview();
+    }
+
+    function updateCourseTypeFlow() {
+        const sem = semesterSelect.value;
+        const val = subjectSelect.value;
+        const isGeneral = generalSubjectsDisplay.includes(val);
+
+        if (!sem || !val) {
+            courseTypeGroup.style.display = 'flex';
+            courseTypeSelect.innerHTML = '<option value="" disabled selected>Select semester and subject first</option>';
+            courseTypeSelect.disabled = true;
+            courseTypeSelect.setAttribute('required', 'required');
+            if (coreSubjectGroup) {
+                coreSubjectGroup.style.display = 'none';
+                coreSubjectSelect.removeAttribute('required');
+                coreSubjectSelect.value = '';
+            }
+            populateCourseCodes();
+            return;
+        }
+
+        if (isGeneral) {
             courseTypeGroup.style.display = 'none';
+            courseTypeSelect.innerHTML = '<option value="General" selected>General</option>';
             courseTypeSelect.value = 'General';
+            courseTypeSelect.disabled = false;
             courseTypeSelect.removeAttribute('required');
 
             if (coreSubjectGroup) {
@@ -117,29 +233,115 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             }
         } else {
-            courseTypeGroup.style.display = 'flex';
-            courseTypeSelect.setAttribute('required', 'required');
-            if (courseTypeSelect.value === 'General') {
-                courseTypeSelect.value = '';
-            }
-
             if (coreSubjectGroup) {
                 coreSubjectGroup.style.display = 'none';
                 coreSubjectSelect.removeAttribute('required');
                 coreSubjectSelect.value = '';
             }
+
+            courseTypeGroup.style.display = 'flex';
+            const prevType = courseTypeSelect.value;
+            const allowedTypes = typeof getUploadCourseTypesForSemester === 'function'
+                ? getUploadCourseTypesForSemester(sem)
+                : ['Major', 'Minor', 'Multi'];
+
+            courseTypeSelect.innerHTML = '<option value="" disabled selected>Select Course Type</option>';
+            allowedTypes.forEach(ct => {
+                const opt = document.createElement('option');
+                opt.value = ct;
+                opt.textContent = COURSE_TYPE_LABELS[ct] || ct;
+                if (prevType === ct) opt.selected = true;
+                courseTypeSelect.appendChild(opt);
+            });
+            courseTypeSelect.disabled = false;
+            courseTypeSelect.setAttribute('required', 'required');
+
+            if (courseTypeHint) {
+                const semNum = parseInt(sem, 10);
+                if (semNum === 3) {
+                    courseTypeHint.textContent = 'Sem 3 offers Major and Multi (Minor is not offered in Sem 3).';
+                } else if (semNum === 4 || semNum === 5) {
+                    courseTypeHint.textContent = 'Sem 4–5 offer Major and Minor (Multi / MDC ends after Sem 3).';
+                } else if (semNum === 6) {
+                    courseTypeHint.textContent = 'Sem 6 offers Major, Minor, and Internship (code 607).';
+                } else if (semNum >= 7) {
+                    courseTypeHint.textContent = `Sem ${semNum} offers Major, Minor, OJT, and Research Project (RP).`;
+                } else {
+                    courseTypeHint.textContent = 'Select the course type for this subject.';
+                }
+            }
         }
+
+        populateCourseCodes();
+    }
+
+    function populateSubjectsForSemester() {
+        const sem = semesterSelect.value;
+        if (!sem) {
+            subjectSelect.innerHTML = '<option value="" disabled selected>Select a semester first</option>';
+            subjectSelect.disabled = true;
+            if (subjectHint) {
+                subjectHint.textContent = 'Choose a subject offered in the selected semester.';
+            }
+            updateCourseTypeFlow();
+            return;
+        }
+
+        const prevSubject = subjectSelect.value;
+        const subjectsForSem = typeof getUploadSubjectsForSemester === 'function'
+            ? getUploadSubjectsForSemester(sem)
+            : COMMON_SUBJECTS.slice().sort();
+
+        subjectSelect.innerHTML = '<option value="" disabled selected>Select Subject</option>';
+        subjectsForSem.forEach(sub => {
+            const option = document.createElement('option');
+            const displaySub = sub.replace(/_/g, ' ');
+            option.value = displaySub;
+            option.textContent = displaySub;
+            if (prevSubject === displaySub) option.selected = true;
+            subjectSelect.appendChild(option);
+        });
+        subjectSelect.disabled = false;
+
+        if (subjectHint) {
+            const semNum = parseInt(sem, 10);
+            if (semNum === 5) {
+                subjectHint.textContent = 'Note: In Sem 5, IKS is Paper 501A / 501AIKS under your core subject\'s Major course type.';
+            } else if (semNum === 6) {
+                subjectHint.textContent = 'Sem 6 includes core subjects (with Internship under Course Type) and English AEC.';
+            } else if (semNum >= 7) {
+                subjectHint.textContent = `Sem ${semNum} includes core subjects with Major, Minor, OJT, and RP.`;
+            } else {
+                subjectHint.textContent = 'Choose a subject offered in Semester ' + semNum + '.';
+            }
+        }
+
+        updateCourseTypeFlow();
+    }
+
+    semesterSelect.addEventListener('change', populateSubjectsForSemester);
+    subjectSelect.addEventListener('change', updateCourseTypeFlow);
+    courseTypeSelect.addEventListener('change', populateCourseCodes);
+    courseCodeSelect.addEventListener('change', () => {
+        syncCustomCourseCodeVisibility();
+        autoSuggestUnitDesignation();
+        updatePreview();
     });
+    if (customCourseCodeInput) {
+        customCourseCodeInput.addEventListener('input', () => {
+            autoSuggestUnitDesignation();
+            updatePreview();
+        });
+    }
 
     // ── Dynamic Filename Generation ──
     function generateSemanticFilename() {
         const subject = subjectSelect.value || '';
         const coreSubject = coreSubjectSelect ? coreSubjectSelect.value : '';
-        const courseCode = courseCodeInput.value.trim().toUpperCase();
+        const courseCode = getEffectiveCourseCode();
         const category = categorySelect.value;
         const examType = document.getElementById('examType').value;
         const year = document.getElementById('year').value;
-        const unitName = document.getElementById('unitName').value.trim();
 
         if (!subject || !courseCode) return '';
 
@@ -220,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
     pdfFileInput.addEventListener('change', checkFileSize);
 
     // Attach listeners to update live preview
-    const previewInputs = [categorySelect, subjectSelect, courseCodeInput, document.getElementById('examType'), document.getElementById('year'), document.getElementById('unitName'), pdfFileInput];
+    const previewInputs = [categorySelect, subjectSelect, courseTypeSelect, courseCodeSelect, customCourseCodeInput, document.getElementById('examType'), document.getElementById('year'), document.getElementById('unitName'), pdfFileInput];
     if (coreSubjectSelect) previewInputs.push(coreSubjectSelect);
 
     previewInputs.forEach(el => {
@@ -255,22 +457,24 @@ document.addEventListener('DOMContentLoaded', () => {
         const unitName = formData.get('unitName');
         const unitType = formData.get('unitType');
         const file = formData.get('pdfFile');
-        const subjectTitle = subject.trim();
-
-        let courseCodeVal = formData.get('courseCode');
-        if (courseCodeVal) {
-            courseCodeVal = courseCodeVal.trim().toUpperCase();
-            if (!/^\d{3}A?$/.test(courseCodeVal)) {
-                showError('Course code must be exactly a 3-digit number, optionally followed by the letter "A" (e.g., 101 or 101A).');
-                return;
-            }
-        }
 
         if (!subject) {
             showError('Please select a Subject.');
             return;
         }
         subject = subject.trim();
+        const subjectTitle = subject;
+
+        if (category === 'Papers' && !/^\d{4}$/.test(String(year || '').trim())) {
+            showError('Please select the Exam Year for past exam papers.');
+            return;
+        }
+
+        let courseCodeVal = getEffectiveCourseCode();
+        if (!courseCodeVal || !/^(?:\d{3}[A-Z0-9]{0,5}|(?:OJT|RP)\d[A-Z0-9]{0,3})$/.test(courseCodeVal)) {
+            showError('Please select a valid Course Code (e.g., 101, 301A, 501AIKS, 607, 701B, OJT7, or RP8).');
+            return;
+        }
 
         if (!file || file.type !== 'application/pdf') {
             showError('Please select a valid PDF file.');
@@ -295,12 +499,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const newFileName = generateSemanticFilename();
 
             // Determine the final course type to use in the path.
-            // GENERAL_SUBJECTS uses underscores (subjects.js), but subjectTitle here is already
-            // in display form (spaces), so we convert before comparing. Fallback must match too.
-            const generalSubjectsDisplay = typeof GENERAL_SUBJECTS !== 'undefined'
-                ? GENERAL_SUBJECTS.map(s => s.replace(/_/g, ' '))
-                : ['English AEC', 'SEC', 'IKS', 'VAC']; // display form (spaces), not underscore form
-
             let finalCourseType = courseType;
             if (generalSubjectsDisplay.includes(subjectTitle)) {
                 // If it's a general subject, use the selected Core Subject (e.g. Physics) as the CourseType folder
@@ -373,6 +571,7 @@ A user has submitted a new academic document for review.
 - **Semester:** ${semesterKey}
 - **Subject:** ${subjectTitle}
 - **Course Type:** ${finalCourseType} ${coreSubject ? '(Core Subject)' : ''}
+- **Course Code:** ${courseCodeVal}
 - **Type:** ${category} ${category === 'Papers' && examType ? `(${examType})` : ''}
 ${year ? `- **Year:** ${year}` : ''}
 ${unitName ? `- **Unit Number:** ${unitName}` : ''}
@@ -420,9 +619,8 @@ Merging this PR will automatically publish the document and regenerate the site 
                 `✅ PDF submitted! Once validated, it will appear on the site in a few minutes.`
             );
             form.reset();
-            subjectSelect.disabled = true;
             categorySelect.dispatchEvent(new Event('change'));
-            subjectSelect.dispatchEvent(new Event('change'));
+            populateSubjectsForSemester();
             checkFileSize();
             updatePreview();
 
