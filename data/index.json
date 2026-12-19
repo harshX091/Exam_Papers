@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T05:23:49.920Z",
+  "generatedAt": "2026-12-19T05:40:20.400Z",
   "siteBase": "https://harshx091.github.io/Exam_Papers",
   "dataFiles": [
     {
@@ -2898,6 +2898,17 @@
       "sem": null,
       "subject": "Physics",
       "year": null,
+      "title": "Major — Physics 501A External 2026",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501A_External_2026.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Papers/External/Physics_501A_External_2026.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Physics",
+      "year": null,
       "title": "Major — Physics 501 External 2025",
       "courseType": null,
       "unitType": null,
@@ -3575,6 +3586,17 @@
       "file": "pdfs/Sem_5/Physics/Major/Papers/Internal/Physics_501_Internal_2026.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Papers/Internal/Physics_501_Internal_2026.pdf",
       "description": "Internal"
+    },
+    {
+      "sem": "5",
+      "subject": "Physics",
+      "year": 2026,
+      "title": "Major — Physics 501A External 2026",
+      "courseType": "Major",
+      "unitType": null,
+      "file": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501A_External_2026.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Papers/External/Physics_501A_External_2026.pdf",
+      "description": "External"
     },
     {
       "sem": "5",
@@ -4269,6 +4291,10 @@
     {
       "path": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_4/Basic_Transistor_Amplifiers_Multistages.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_4/Basic_Transistor_Amplifiers_Multistages.pdf"
+    },
+    {
+      "path": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501A_External_2026.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Papers/External/Physics_501A_External_2026.pdf"
     },
     {
       "path": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501_External_2025.pdf",

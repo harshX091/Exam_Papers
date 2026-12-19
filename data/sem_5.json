@@ -19,6 +19,15 @@
   },
   {
     "subject": "Physics",
+    "title": "Major — Physics 501A External 2026",
+    "courseType": "Major",
+    "unitType": null,
+    "year": 2026,
+    "file": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501A_External_2026.pdf",
+    "description": "External"
+  },
+  {
+    "subject": "Physics",
     "title": "Major — Physics 501A Internal 2026",
     "courseType": "Major",
     "unitType": null,
