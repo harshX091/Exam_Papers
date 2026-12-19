@@ -5,18 +5,30 @@
       {
         "unit": 0,
         "category": "",
-        "title": "Major Syllabus",
+        "title": "401 (Major 1) — Syllabus",
         "courseType": "Major",
+        "courseCode": "401",
         "materials": [
           {
             "title": "Botany 401 Syllabus",
             "file": "pdfs/Sem_4/Botany/Major/Syllabus/Botany_401_Syllabus.pdf",
-            "description": ""
-          },
+            "description": "",
+            "courseCode": "401"
+          }
+        ]
+      },
+      {
+        "unit": 0,
+        "category": "",
+        "title": "401A (Major 2) — Syllabus",
+        "courseType": "Major",
+        "courseCode": "401A",
+        "materials": [
           {
             "title": "Botany 401A Syllabus",
             "file": "pdfs/Sem_4/Botany/Major/Syllabus/Botany_401A_Syllabus.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           }
         ]
       }
@@ -28,122 +40,150 @@
       {
         "unit": 0,
         "category": "",
-        "title": "Major Syllabus",
+        "title": "401 (Major 1) — Syllabus",
         "courseType": "Major",
+        "courseCode": "401",
         "materials": [
           {
             "title": "Chemistry 401 Syllabus",
             "file": "pdfs/Sem_4/Chemistry/Major/Syllabus/Chemistry_401_Syllabus.pdf",
-            "description": ""
-          },
-          {
-            "title": "Chemistry 401A Syllabus",
-            "file": "pdfs/Sem_4/Chemistry/Major/Syllabus/Chemistry_401A_Syllabus.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Major 1 - Unit 1",
+        "title": "401 (Major 1) — Unit 1",
         "courseType": "Major",
+        "courseCode": "401",
         "materials": [
           {
             "title": "SEM-4 Major-1 Assignment",
             "file": "pdfs/Sem_4/Chemistry/Major/Notes/Major_1_-_Unit_1/SEM-4_Major-1_Assignment.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401"
           }
         ]
       },
       {
         "unit": 0,
         "category": "",
-        "title": "Major 2 - Unit 1",
+        "title": "401A (Major 2) — Syllabus",
         "courseType": "Major",
+        "courseCode": "401A",
+        "materials": [
+          {
+            "title": "Chemistry 401A Syllabus",
+            "file": "pdfs/Sem_4/Chemistry/Major/Syllabus/Chemistry_401A_Syllabus.pdf",
+            "description": "",
+            "courseCode": "401A"
+          }
+        ]
+      },
+      {
+        "unit": 1,
+        "category": "",
+        "title": "401A (Major 2) — Unit 1",
+        "courseType": "Major",
+        "courseCode": "401A",
         "materials": [
           {
             "title": "major 2 assignment",
             "file": "pdfs/Sem_4/Chemistry/Major/Notes/Major_2_-_Unit_1/major_2_assignment.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 2,
         "category": "",
-        "title": "Major 2 - Unit 2",
+        "title": "401A (Major 2) — Unit 2",
         "courseType": "Major",
+        "courseCode": "401A",
         "materials": [
           {
             "title": "MAJ-401AUnit-1 f - Block Element",
             "file": "pdfs/Sem_4/Chemistry/Major/Notes/Major_2_-_Unit_2/MAJ-401AUnit-1_f_-_Block_Element.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 3,
         "category": "",
-        "title": "Major 2 - Unit 3",
+        "title": "401A (Major 2) — Unit 3",
         "courseType": "Major",
+        "courseCode": "401A",
         "materials": [
           {
             "title": "B Sc sem - 4 Phase rule pdf by r t p",
             "file": "pdfs/Sem_4/Chemistry/Major/Notes/Major_2_-_Unit_3/B._Sc_sem_-_4_Phase_rule.pdf_by_r.t.p.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 4,
         "category": "",
-        "title": "Major 2 - Unit 4",
+        "title": "401A (Major 2) — Unit 4",
         "courseType": "Major",
+        "courseCode": "401A",
         "materials": [
           {
             "title": "SC23MJDSCCHE401 Unit-4 ionic equilibrium 202526",
             "file": "pdfs/Sem_4/Chemistry/Major/Notes/Major_2_-_Unit_4/SC23MJDSCCHE401_Unit-4_ionic_equilibrium_202526.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           }
         ]
       },
       {
         "unit": 0,
         "category": "",
-        "title": "Minor Syllabus",
+        "title": "402 (Minor) — Syllabus",
         "courseType": "Minor",
+        "courseCode": "402",
         "materials": [
           {
             "title": "Chemistry-minor-sem4",
             "file": "pdfs/Sem_4/Chemistry/Minor/Syllabus/Chemistry-minor-sem4.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "402"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Unit 1",
+        "title": "402 (Minor) — Unit 1",
         "courseType": "Minor",
+        "courseCode": "402",
         "materials": [
           {
             "title": "B Sc Sem 4 Electro chemistry",
             "file": "pdfs/Sem_4/Chemistry/Minor/Notes/Unit_1/B.Sc._Sem_4_..Electro_chemistry.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "402"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 2,
         "category": "",
-        "title": "Unit 2",
+        "title": "402 (Minor) — Unit 2",
         "courseType": "Minor",
+        "courseCode": "402",
         "materials": [
           {
             "title": "INORGANIC POLYMER B SC SEM 4",
             "file": "pdfs/Sem_4/Chemistry/Minor/Notes/Unit_2/INORGANIC_POLYMER_B.SC_SEM_4.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "402"
           }
         ]
       }
@@ -153,28 +193,32 @@
     "subject": "Mathematics",
     "units": [
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Unit 1",
+        "title": "402 (Minor) — Unit 1",
         "courseType": "Minor",
+        "courseCode": "402",
         "materials": [
           {
             "title": "Numerical Analysis Unit-1 -compressed",
             "file": "pdfs/Sem_4/Mathematics/Minor/Notes/Unit_1/Numerical_Analysis_Unit-1_-compressed.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "402"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 2,
         "category": "",
-        "title": "Unit 2",
+        "title": "402 (Minor) — Unit 2",
         "courseType": "Minor",
+        "courseCode": "402",
         "materials": [
           {
             "title": "Numerical Analysis whole unit-2",
             "file": "pdfs/Sem_4/Mathematics/Minor/Notes/Unit_2/Numerical_Analysis_whole_unit-2.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "402"
           }
         ]
       }
@@ -186,8 +230,9 @@
       {
         "unit": 0,
         "category": "",
-        "title": "Major Syllabus",
+        "title": "Major — Syllabus",
         "courseType": "Major",
+        "courseCode": null,
         "materials": [
           {
             "title": "BSC SEMESTER-4 PHY MAJOR",
@@ -197,166 +242,194 @@
         ]
       },
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Major 1 - Unit 1",
+        "title": "401 (Major 1) — Unit 1",
         "courseType": "Major",
+        "courseCode": "401",
         "materials": [
           {
             "title": "Document from Aesha Pandya",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_1_-_Unit_1/Document_from_Aesha_Pandya.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401"
           },
           {
             "title": "Mechanics of a Single Particle and System of Particles 3.3 to 3.6",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_1_-_Unit_1/Mechanics_of_a_Single_Particle_and_System_of_Particles_3.3_to_3.6_.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 2,
         "category": "",
-        "title": "Major 1 - Unit 2",
+        "title": "401 (Major 1) — Unit 2",
         "courseType": "Major",
+        "courseCode": "401",
         "materials": [
           {
             "title": "CC-401-UNIT-2-NUCLEAR PHYSICS 1",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_1_-_Unit_2/CC-401-UNIT-2-NUCLEAR_PHYSICS_1_.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401"
           },
           {
             "title": "Detectors and Accelerators 1.1.1 to 1.1.4",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_1_-_Unit_2/Detectors_and_Accelerators_1.1.1_to_1.1.4_.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401"
           },
           {
             "title": "The Q-Equation 3.1 to 3.5",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_1_-_Unit_2/The_Q-Equation_3.1_to_3.5_.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 3,
         "category": "",
-        "title": "Major 1 - Unit 3",
+        "title": "401 (Major 1) — Unit 3",
         "courseType": "Major",
+        "courseCode": "401",
         "materials": [
           {
             "title": "Radioactivity 2.1 to 2.13",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_1_-_Unit_3/Radioactivity_2.1_to_2.13_.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401"
           },
           {
             "title": "SY Radioactivity",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_1_-_Unit_3/SY_Radioactivity.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401"
           },
           {
             "title": "Theory 2 Radioactivity",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_1_-_Unit_3/Theory_2_Radioactivity.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 4,
         "category": "",
-        "title": "Major 1 - Unit 4",
+        "title": "401 (Major 1) — Unit 4",
         "courseType": "Major",
+        "courseCode": "401",
         "materials": [
           {
             "title": "PLASMA Physics MJ401U4 MI402U2",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_1_-_Unit_4/PLASMA_Physics_MJ401U4_MI402U2.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Major 2 - Unit 1",
+        "title": "401A (Major 2) — Unit 1",
         "courseType": "Major",
+        "courseCode": "401A",
         "materials": [
           {
             "title": "Curvilinear Co-ordinates 10.6 to 10.9",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_1/Curvilinear_Co-ordinates_10.6_to_10.9_.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           },
           {
             "title": "Curvilinear Coordinates MJ401A U1b",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_1/Curvilinear_Coordinates_MJ401A_U1b.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           },
           {
             "title": "Fourier series",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_1/Fourier_series.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           },
           {
             "title": "Fourier series 7.1 to 7.11",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_1/Fourier_series_7.1_to_7.11_.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           },
           {
             "title": "Fourier series Gujarati",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_1/Fourier_series_Gujarati.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 2,
         "category": "",
-        "title": "Major 2 - Unit 2",
+        "title": "401A (Major 2) — Unit 2",
         "courseType": "Major",
+        "courseCode": "401A",
         "materials": [
           {
             "title": "Quntum Machanics 2.4 to 2.11",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_2/Quntum_Machanics_2.4_to_2.11_.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           },
           {
             "title": "Quntum Mechanics sem 4",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_2/Quntum_Mechanics_sem_4.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 3,
         "category": "",
-        "title": "Major 2 - Unit 3",
+        "title": "401A (Major 2) — Unit 3",
         "courseType": "Major",
+        "courseCode": "401A",
         "materials": [
           {
             "title": "FET",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/FET.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           },
           {
             "title": "h-Parameters sem 4 Electronbics",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/h-Parameters_sem_4_Electronbics.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           },
           {
             "title": "SY Solidstate Devices- UJT SCR",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 4,
         "category": "",
-        "title": "Major 2 - Unit 4",
+        "title": "401A (Major 2) — Unit 4",
         "courseType": "Major",
+        "courseCode": "401A",
         "materials": [
           {
             "title": "Digital Electronics MJ401A U4",
             "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_4/Digital_Electronics_MJ401A_U4.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "401A"
           }
         ]
       }
@@ -368,13 +441,15 @@
       {
         "unit": 0,
         "category": "",
-        "title": "Botany • SEC Notes",
+        "title": "Botany • 406 (SEC) — Notes",
         "courseType": "Botany",
+        "courseCode": "406",
         "materials": [
           {
             "title": "sec",
             "file": "pdfs/Sem_4/Sec/Botany/Notes/sec.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "406"
           }
         ]
       }
@@ -386,13 +461,15 @@
       {
         "unit": 0,
         "category": "",
-        "title": "Chemistry • VAC Syllabus",
+        "title": "Chemistry • 405 (VAC) — Syllabus",
         "courseType": "Chemistry",
+        "courseCode": "405",
         "materials": [
           {
             "title": "VAC Chemistry 405 Syllabus",
             "file": "pdfs/Sem_4/Vac/Chemistry/Syllabus/VAC_Chemistry_405_Syllabus.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "405"
           }
         ]
       }

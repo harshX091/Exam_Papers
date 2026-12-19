@@ -6,6 +6,65 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Papers</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -0.5rem 0 1.25rem;
+    }
+    .chip-btn {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: var(--card-bg, #fff);
+      color: var(--text-main, #1e293b);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip-btn:hover {
+      border-color: var(--primary, #2563eb);
+      color: var(--primary, #2563eb);
+    }
+    .chip-btn.active {
+      background: var(--primary, #2563eb);
+      border-color: var(--primary, #2563eb);
+      color: #fff;
+    }
+    .unit-block h2 {
+      color: var(--text-main, #1e293b);
+      margin: 1.75rem 0 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid rgba(148, 163, 184, 0.25);
+      font-size: 1.1rem;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--card-bg, #fff);
+      border-radius: var(--radius, 12px);
+      box-shadow: var(--shadow, 0 2px 8px rgba(0,0,0,0.06));
+    }
+    .empty-state p {
+      margin: 0 0 1rem;
+      color: #64748b;
+    }
+    .empty-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 8px;
+      background: var(--primary, #2563eb);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  </style>
   <meta name="description" content="Access curated exam papers, syllabus, and study materials for every semester. Simplify your studies with our free portal.">
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:type" content="website">
@@ -46,6 +105,8 @@
         <input id="filterYear" class="search" placeholder="Search topics, units..." />
       </div>
     </div>
+
+    <div id="filterChips" class="filter-chips" style="display:none;"></div>
 
     <div id="listArea"></div>
 
@@ -117,6 +178,10 @@
     const btnSyllabus = document.getElementById('viewSyllabus');
     const btnLearning = document.getElementById('viewLearning');
     const filterInput = document.getElementById('filterYear');
+    const filterChipsEl = document.getElementById('filterChips');
+
+    let activeCodeChip = 'ALL';
+    let activeModeChip = 'ALL'; // 'External' | 'Internal' | 'Syllabus' | 'ALL'
 
     function updateViewUI() {
       if (currentView === 'syllabus') {
@@ -124,14 +189,15 @@
         btnPapers.classList.remove('active');
 
         filterInput.style.display = 'block';
-        filterInput.placeholder = "Search topics, units...";
+        filterInput.placeholder = "Search topics, codes, units...";
       } else {
         btnPapers.classList.add('active');
         btnSyllabus.classList.remove('active');
 
         filterInput.style.display = 'block';
-        filterInput.placeholder = "Filter by year (e.g. 2024)";
+        filterInput.placeholder = "Filter by year, code, or Internal/External...";
       }
+      renderFilterChips();
       // Re-apply current filter if any
       const val = filterInput.value.trim();
       applyFilter(val);
@@ -145,6 +211,8 @@
 
     btnPapers.addEventListener('click', () => {
       currentView = 'papers';
+      activeCodeChip = 'ALL';
+      activeModeChip = 'ALL';
       filterInput.value = '';
       updateUrlParams('view', 'papers');
       updateViewUI();
@@ -152,6 +220,8 @@
     });
     btnSyllabus.addEventListener('click', () => {
       currentView = 'syllabus';
+      activeCodeChip = 'ALL';
+      activeModeChip = 'ALL';
       filterInput.value = '';
       updateUrlParams('view', 'syllabus');
       updateViewUI();
@@ -161,7 +231,9 @@
       // Create a slug matching the learning hub hierarchy: semester_5_physics_major
       const cleanSem = sem.replace(/[^0-9]/g, '');
       const semSlug = `semester_${cleanSem || sem}`;
-      let slug = (semSlug + '_' + subjectRaw + (courseTypeRaw ? '_' + courseTypeRaw : ''))
+      const unsupportedCt = ['internship', 'ojt', 'rp'].includes(courseTypeRaw.toLowerCase());
+      const effectiveCt = unsupportedCt ? '' : courseTypeRaw;
+      let slug = (semSlug + '_' + subjectRaw + (effectiveCt ? '_' + effectiveCt : ''))
         .toLowerCase()
         .replace(/\s+/g, '_')
         .replace(/[^a-z0-9_]/g, '_')
@@ -302,6 +374,7 @@
 
           if (!subjData) console.warn('Subject not found:', subject);
 
+          renderFilterChips();
           applyFilter(filterInput.value.trim());
         } else {
           const file = `data/${sem.toLowerCase()}.json`;
@@ -328,6 +401,7 @@
             papersData = rawPapers;
           }
 
+          renderFilterChips();
           applyFilter(filterInput.value.trim());
         }
 
@@ -347,45 +421,161 @@
       }
     }
 
+    function buildUploadUrl(category) {
+      const p = new URLSearchParams();
+      if (semNum) p.set('sem', semNum);
+      if (subjectRaw) p.set('subject', subjectRaw);
+      if (courseTypeRaw) p.set('coursetype', courseTypeRaw);
+      if (category) p.set('category', category);
+      return `upload.html?${p.toString()}`;
+    }
+
+    function renderEmptyState(area, message, category) {
+      const wrap = document.createElement('div');
+      wrap.className = 'empty-state';
+      const msg = document.createElement('p');
+      msg.textContent = message;
+      const cta = document.createElement('a');
+      cta.className = 'empty-cta';
+      cta.href = buildUploadUrl(category);
+      cta.textContent = `＋ Upload ${category === 'Papers' ? 'Exam Paper' : 'Notes / Syllabus'}`;
+      wrap.appendChild(msg);
+      wrap.appendChild(cta);
+      area.appendChild(wrap);
+    }
+
+    function renderFilterChips() {
+      if (!filterChipsEl) return;
+      filterChipsEl.innerHTML = '';
+
+      const items = currentView === 'syllabus' ? (syllabusData || []) : (papersData || []);
+      if (items.length === 0) {
+        filterChipsEl.style.display = 'none';
+        return;
+      }
+
+      const codes = Array.from(new Set(
+        items.map(x => x.courseCode).filter(Boolean)
+      )).sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+
+      const chips = [];
+      chips.push({ label: 'All', type: 'reset', active: activeCodeChip === 'ALL' && activeModeChip === 'ALL' });
+
+      if (currentView === 'papers') {
+        const hasExt = items.some(p => /external/i.test(p.description || p.title || ''));
+        const hasInt = items.some(p => /internal/i.test(p.description || p.title || ''));
+        if (hasExt) chips.push({ label: 'External', type: 'mode', value: 'External', active: activeModeChip === 'External' });
+        if (hasInt) chips.push({ label: 'Internal', type: 'mode', value: 'Internal', active: activeModeChip === 'Internal' });
+      } else {
+        const hasSyll = items.some(u => (u.title || '').toLowerCase().includes('syllabus'));
+        if (hasSyll) chips.push({ label: 'Syllabus', type: 'mode', value: 'Syllabus', active: activeModeChip === 'Syllabus' });
+      }
+
+      if (codes.length > 1 || (codes.length === 1 && currentView === 'syllabus')) {
+        codes.forEach(code => {
+          chips.push({ label: code, type: 'code', value: code, active: activeCodeChip === code });
+        });
+      }
+
+      if (chips.length <= 1) {
+        filterChipsEl.style.display = 'none';
+        return;
+      }
+
+      filterChipsEl.style.display = 'flex';
+      chips.forEach(ch => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip-btn' + (ch.active ? ' active' : '');
+        btn.textContent = ch.label;
+        btn.addEventListener('click', () => {
+          if (ch.type === 'reset') {
+            activeCodeChip = 'ALL';
+            activeModeChip = 'ALL';
+          } else if (ch.type === 'code') {
+            activeCodeChip = activeCodeChip === ch.value ? 'ALL' : ch.value;
+          } else if (ch.type === 'mode') {
+            activeModeChip = activeModeChip === ch.value ? 'ALL' : ch.value;
+          }
+          renderFilterChips();
+          applyFilter(filterInput.value.trim());
+        });
+        filterChipsEl.appendChild(btn);
+      });
+    }
+
+    function createActionCard({ title, subtitle, filePath, viewerLink, isSyllabus }) {
+      const d = document.createElement('div');
+      d.className = 'paper-card';
+
+      const info = document.createElement('div');
+      info.className = 'paper-info';
+      const titleEl = document.createElement('div');
+      titleEl.className = 'paper-title';
+      titleEl.textContent = title;
+      const subEl = document.createElement('div');
+      subEl.className = 'paper-sub';
+      subEl.textContent = subtitle;
+      info.appendChild(titleEl);
+      info.appendChild(subEl);
+
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+
+      const viewA = document.createElement('a');
+      viewA.className = 'view-btn';
+      viewA.href = viewerLink;
+      viewA.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> View`;
+      actions.appendChild(viewA);
+
+      const dlA = document.createElement('a');
+      dlA.className = 'dl-btn';
+      dlA.href = filePath;
+      dlA.setAttribute('download', '');
+      dlA.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> Download`;
+      actions.appendChild(dlA);
+
+      const shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.className = 'share-btn';
+      shareBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg> Share`;
+      shareBtn.addEventListener('click', () => handleShare(title, filePath));
+      actions.appendChild(shareBtn);
+
+      if (isAdmin()) {
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'share-btn';
+        delBtn.style.color = '#dc3545';
+        delBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Delete`;
+        delBtn.addEventListener('click', (e) => handleDelete(e, filePath, isSyllabus, title));
+        actions.appendChild(delBtn);
+      }
+
+      d.appendChild(info);
+      d.appendChild(actions);
+      return d;
+    }
+
     function renderPapers(items) {
       const area = document.getElementById('listArea');
       area.innerHTML = '';
       if (items.length === 0) {
-        area.innerHTML = `<p class="empty">No papers available.</p>`;
+        renderEmptyState(area, 'No papers available for this selection.', 'Papers');
         return;
       }
 
       items.forEach(p => {
-        const d = document.createElement('div');
-        d.className = 'paper-card';
         const filePath = encodeURI(String(p.file || '').replace(/^\/+/, ''));
         const viewerLink = `viewer.html?file=${encodeURIComponent(filePath)}&title=${encodeURIComponent(p.title)}&subject=${encodeURIComponent(p.subject)}&coursetype=${encodeURIComponent(p.courseType || '')}&sem=${encodeURIComponent(semNum)}`;
-        const metaParts = [p.subject, p.year, p.description].filter(Boolean).join(' • ');
-        d.innerHTML = `
-          <div class="paper-info">
-            <div class="paper-title">${p.title}</div>
-            <div class="paper-sub">${metaParts}</div>
-          </div>
-          <div class="actions">
-            <a class="view-btn" href="${viewerLink}">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              View
-            </a>
-            <a class="dl-btn" href="${filePath}" download>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-              Download
-            </a>
-            <button class="share-btn" onclick="handleShare('${p.title.replace(/'/g, "\\'")}', '${filePath}')">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
-              Share
-            </button>
-            ${isAdmin() ? `<button class="share-btn" style="color: #dc3545;" onclick="handleDelete(event, '${filePath}', false, '${p.title.replace(/'/g, "\\'")}')">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-              Delete
-            </button>` : ''}
-          </div>
-        `;
-        area.appendChild(d);
+        const metaParts = [p.subject, p.courseCode, p.year, p.description].filter(Boolean).join(' • ');
+        area.appendChild(createActionCard({
+          title: p.title,
+          subtitle: metaParts,
+          filePath,
+          viewerLink,
+          isSyllabus: false
+        }));
       });
     }
 
@@ -393,7 +583,7 @@
       const area = document.getElementById('listArea');
       area.innerHTML = '';
       if (!units || units.length === 0) {
-        area.innerHTML = `<p class="empty">No syllabus details available.</p>`;
+        renderEmptyState(area, 'No syllabus or notes available for this selection.', 'Notes');
         return;
       }
 
@@ -412,42 +602,19 @@
         } else {
           h2.innerText = `Unit ${u.unit}`;
         }
-        h2.style.margin = '0 0 10px 0';
-        h2.style.fontSize = '1.1em';
-        h2.style.color = '#333';
         uDiv.appendChild(h2);
 
         if (u.materials && u.materials.length > 0) {
           u.materials.forEach(m => {
-            const d = document.createElement('div');
-            d.className = 'paper-card'; // Reuse card style
             const filePath = encodeURI(String(m.file || '').replace(/^\/+/, ''));
             const viewerLink = `viewer.html?file=${encodeURIComponent(filePath)}&title=${encodeURIComponent(m.title)}&subject=${encodeURIComponent(subject)}&coursetype=${encodeURIComponent(u.courseType || '')}&sem=${encodeURIComponent(semNum)}`;
-            d.innerHTML = `
-               <div class="paper-info">
-                 <div class="paper-title">${m.title}</div>
-                 <div class="paper-sub">${m.description || 'Syllabus/Notes'}</div>
-               </div>
-               <div class="actions">
-                 <a class="view-btn" href="${viewerLink}">
-                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                   View
-                 </a>
-                 <a class="dl-btn" href="${filePath}" download>
-                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                   Download
-                 </a>
-                 <button class="share-btn" onclick="handleShare('${m.title.replace(/'/g, "\\'")}', '${filePath}')">
-                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
-                   Share
-                 </button>
-                 ${isAdmin() ? `<button class="share-btn" style="color: #dc3545;" onclick="handleDelete(event, '${filePath}', true, '${m.title.replace(/'/g, "\\'")}')">
-                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                   Delete
-                 </button>` : ''}
-               </div>
-             `;
-            uDiv.appendChild(d);
+            uDiv.appendChild(createActionCard({
+              title: m.title,
+              subtitle: m.description || 'Syllabus / Notes',
+              filePath,
+              viewerLink,
+              isSyllabus: true
+            }));
           });
         } else {
           const d = document.createElement('div');
@@ -462,16 +629,22 @@
 
     function applyFilter(val) {
       try {
-        if (!val) {
-          if (currentView === 'syllabus') renderSyllabus(syllabusData);
-          else renderPapers(papersData);
-          return;
-        }
-        val = val.toLowerCase();
+        val = (val || '').toLowerCase();
 
         if (currentView === 'syllabus') {
           const filtered = (syllabusData || []).map(u => {
-            const unitMatch = (`Unit ${u.unit}`).toLowerCase().includes(val) || (u.category && u.category.toLowerCase().includes(val)) || (u.title && u.title.toLowerCase().includes(val));
+            if (activeCodeChip !== 'ALL' && (u.courseCode || '') !== activeCodeChip) {
+              return null;
+            }
+            if (activeModeChip === 'Syllabus' && !(u.title || '').toLowerCase().includes('syllabus')) {
+              return null;
+            }
+            if (!val) return u;
+
+            const unitMatch = (`Unit ${u.unit}`).toLowerCase().includes(val) ||
+              (u.category && u.category.toLowerCase().includes(val)) ||
+              (u.title && u.title.toLowerCase().includes(val)) ||
+              (u.courseCode && u.courseCode.toLowerCase().includes(val));
             const matchingMaterials = u.materials ? u.materials.filter(m =>
               (m.title && m.title.toLowerCase().includes(val)) ||
               (m.description && m.description.toLowerCase().includes(val))
@@ -483,11 +656,20 @@
           }).filter(u => u !== null);
           renderSyllabus(filtered);
         } else {
-          const filtered = (papersData || []).filter(p =>
-            String(p.year).includes(val) ||
-            (p.title && p.title.toLowerCase().includes(val)) ||
-            (p.description && p.description.toLowerCase().includes(val))
-          );
+          const filtered = (papersData || []).filter(p => {
+            if (activeCodeChip !== 'ALL' && (p.courseCode || '') !== activeCodeChip) {
+              return false;
+            }
+            if (activeModeChip !== 'ALL') {
+              const haystack = `${p.description || ''} ${p.title || ''}`.toLowerCase();
+              if (!haystack.includes(activeModeChip.toLowerCase())) return false;
+            }
+            if (!val) return true;
+            return String(p.year || '').includes(val) ||
+              (p.title && p.title.toLowerCase().includes(val)) ||
+              (p.courseCode && p.courseCode.toLowerCase().includes(val)) ||
+              (p.description && p.description.toLowerCase().includes(val));
+          });
           renderPapers(filtered);
         }
       } catch (err) {

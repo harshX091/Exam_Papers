@@ -21,12 +21,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const unitGroup = document.getElementById('unitGroup');
     const yearInput = document.getElementById('year');
     const unitNameInput = document.getElementById('unitName');
-    const unitTypeSelect = document.getElementById('unitType');
+    const unitHint = document.getElementById('unitHint');
     const submitBtn = document.getElementById('submitBtn');
     const spinner = document.getElementById('submitSpinner');
     const statusMessage = document.getElementById('statusMessage');
     const filenamePreview = document.getElementById('filenamePreview');
     const previewText = document.getElementById('previewText');
+    const previewPath = document.getElementById('previewPath');
     const btnText = submitBtn.querySelector('span');
 
     // Populate exam year dropdown (newest first, future-proof)
@@ -48,12 +49,14 @@ document.addEventListener('DOMContentLoaded', () => {
             yearInput.setAttribute('required', 'required');
             examTypeGroup.style.display = 'flex';
             unitGroup.style.display = 'none';
+            unitNameInput.removeAttribute('required');
             unitNameInput.value = '';
         } else if (val === 'Syllabus') {
             yearGroup.style.display = 'none';
             yearInput.removeAttribute('required');
             examTypeGroup.style.display = 'none';
             unitGroup.style.display = 'none';
+            unitNameInput.removeAttribute('required');
             yearInput.value = '';
             unitNameInput.value = '';
         } else if (val === 'Notes') {
@@ -61,9 +64,11 @@ document.addEventListener('DOMContentLoaded', () => {
             yearInput.removeAttribute('required');
             examTypeGroup.style.display = 'none';
             unitGroup.style.display = 'flex';
+            unitNameInput.setAttribute('required', 'required');
             yearInput.value = '';
-            autoSuggestUnitDesignation();
+            populateUnitOptions();
         }
+        updatePreview();
     });
 
     // Populate semester dropdown from shared SEMESTERS in scripts/subjects.js
@@ -127,15 +132,46 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function autoSuggestUnitDesignation() {
-        if (!unitTypeSelect || categorySelect.value !== 'Notes') return;
-        const semNum = parseInt(semesterSelect.value, 10);
+    function populateUnitOptions() {
+        if (!unitNameInput) return;
+        const prevUnit = unitNameInput.value;
+        const sem = semesterSelect.value;
+        const sub = subjectSelect.value;
+        const isGeneral = generalSubjectsDisplay.includes(sub);
+        const ct = isGeneral ? 'General' : courseTypeSelect.value;
         const code = getEffectiveCourseCode();
-        if (courseTypeSelect.value !== 'Major' || Number.isNaN(semNum) || semNum < 3) return;
-        if (/^\d01$/.test(code)) {
-            unitTypeSelect.value = 'Major 1';
-        } else if (/^\d01(A|AIKS)$/i.test(code)) {
-            unitTypeSelect.value = 'Major 2';
+
+        const options = typeof getUnitOptionsForSelection === 'function'
+            ? getUnitOptionsForSelection(sem, sub, ct, code)
+            : [
+                { value: '1', label: 'Unit 1' },
+                { value: '2', label: 'Unit 2' },
+                { value: '3', label: 'Unit 3' },
+                { value: '4', label: 'Unit 4' },
+                { value: 'General', label: 'Full Subject / Practical / Reference' }
+            ];
+
+        unitNameInput.innerHTML = '<option value="" disabled selected>Select Unit / Section</option>';
+        options.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item.value;
+            opt.textContent = item.label;
+            if (prevUnit === item.value) opt.selected = true;
+            unitNameInput.appendChild(opt);
+        });
+
+        // Auto-select General when a project/internship course has no numbered units
+        if (options.length === 1 && options[0].value === 'General') {
+            unitNameInput.value = 'General';
+        }
+
+        if (unitHint) {
+            const numericUnits = options.filter(o => /^\d+$/.test(o.value)).length;
+            if (numericUnits === 0) {
+                unitHint.textContent = 'Select Full Subject / Practical / Reference for project, internship, or OJT documents.';
+            } else {
+                unitHint.textContent = `Required for Unit Notes (${numericUnits} units for this course, or Full Subject / Practical / Reference). Original PDF filename is preserved.`;
+            }
         }
     }
 
@@ -192,7 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         syncCustomCourseCodeVisibility();
-        autoSuggestUnitDesignation();
+        populateUnitOptions();
         updatePreview();
     }
 
@@ -324,14 +360,83 @@ document.addEventListener('DOMContentLoaded', () => {
     courseTypeSelect.addEventListener('change', populateCourseCodes);
     courseCodeSelect.addEventListener('change', () => {
         syncCustomCourseCodeVisibility();
-        autoSuggestUnitDesignation();
+        populateUnitOptions();
         updatePreview();
     });
     if (customCourseCodeInput) {
         customCourseCodeInput.addEventListener('input', () => {
-            autoSuggestUnitDesignation();
+            populateUnitOptions();
             updatePreview();
         });
+    }
+
+    function sanitizeSegment(s) {
+        return String(s)
+            .replace(/[^a-zA-Z0-9_.\-]/g, '_')
+            .replace(/_+/g, '_')
+            .replace(/^_+|_+$/g, '');
+    }
+
+    function buildTargetDetails() {
+        const semester = semesterSelect.value;
+        const subjectRaw = (subjectSelect.value || '').trim();
+        const courseType = courseTypeSelect.value;
+        const coreSubject = coreSubjectSelect ? coreSubjectSelect.value : '';
+        const category = categorySelect.value;
+        const examType = document.getElementById('examType').value;
+        const year = document.getElementById('year').value;
+        const unitName = (unitNameInput.value || '').trim();
+        const courseCode = getEffectiveCourseCode();
+        const newFileName = generateSemanticFilename();
+
+        if (!semester || !subjectRaw || !courseCode || !newFileName) {
+            return null;
+        }
+
+        const formattedSubject = subjectRaw.replace(/\w\S*/g, txt =>
+            txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()
+        );
+        const subjectFolder = formattedSubject.replace(/\s+/g, '_');
+
+        let finalCourseType = courseType;
+        if (generalSubjectsDisplay.includes(subjectRaw)) {
+            finalCourseType = coreSubject ? coreSubject.replace(/\s+/g, '_') : 'General';
+        }
+
+        const semesterKey = `Sem_${semester}`;
+        const pathParts = [
+            'pdfs',
+            semesterKey,
+            sanitizeSegment(subjectFolder),
+            sanitizeSegment(finalCourseType),
+            sanitizeSegment(category)
+        ];
+
+        if (category === 'Papers' && examType) {
+            pathParts.push(sanitizeSegment(examType));
+        }
+
+        if (category === 'Notes' && unitName) {
+            const unitLabel = unitName === 'General' ? 'General' : `Unit ${unitName}`;
+            pathParts.push(sanitizeSegment(`${courseCode} - ${unitLabel}`));
+        }
+
+        pathParts.push(newFileName);
+
+        return {
+            semesterKey,
+            subjectTitle: subjectRaw,
+            formattedSubject,
+            subjectFolder,
+            finalCourseType,
+            courseCode,
+            category,
+            examType,
+            year,
+            unitName,
+            newFileName,
+            targetPath: pathParts.join('/')
+        };
     }
 
     // ── Dynamic Filename Generation ──
@@ -348,9 +453,13 @@ document.addEventListener('DOMContentLoaded', () => {
         if (category === 'Notes') {
             const fileInput = document.getElementById('pdfFile');
             if (fileInput && fileInput.files.length > 0) {
-                return fileInput.files[0].name.replace(/[^a-zA-Z0-9.\-_ ]/g, '').replace(/\s+/g, ' ');
+                const preserved = fileInput.files[0].name
+                    .replace(/[^a-zA-Z0-9.\-_ ]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                return preserved || 'Notes.pdf';
             }
-            return '[Original_File_Name].pdf';
+            return '[Original_Teacher_Filename].pdf';
         }
 
         let parts = [];
@@ -380,9 +489,42 @@ document.addEventListener('DOMContentLoaded', () => {
         if (fn) {
             filenamePreview.style.display = 'block';
             previewText.textContent = fn;
+            if (previewPath) {
+                const details = buildTargetDetails();
+                previewPath.textContent = details ? `Path: ${details.targetPath}` : '';
+            }
         } else {
             filenamePreview.style.display = 'none';
+            if (previewPath) previewPath.textContent = '';
         }
+    }
+
+    async function checkDuplicateTargetPath(semester, category, targetPath) {
+        const dataFile = category === 'Papers'
+            ? `data/sem_${semester}.json`
+            : `data/syllabus_sem_${semester}.json`;
+        try {
+            const res = await fetch(dataFile, { cache: 'no-cache' });
+            if (!res.ok) return false;
+            const json = await res.json();
+            const targetLower = targetPath.toLowerCase();
+
+            if (category === 'Papers' && Array.isArray(json)) {
+                return json.some(entry => String(entry.file || '').toLowerCase() === targetLower);
+            }
+            if (Array.isArray(json)) {
+                return json.some(subj =>
+                    Array.isArray(subj.units) && subj.units.some(u =>
+                        Array.isArray(u.materials) && u.materials.some(m =>
+                            String(m.file || '').toLowerCase() === targetLower
+                        )
+                    )
+                );
+            }
+        } catch (err) {
+            return false;
+        }
+        return false;
     }
 
     // ── Live file size checker ────────────────────────────────────────────────
@@ -455,7 +597,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const examType = formData.get('examType');
         const year = formData.get('year');
         const unitName = formData.get('unitName');
-        const unitType = formData.get('unitType');
         const file = formData.get('pdfFile');
 
         if (!subject) {
@@ -470,13 +611,19 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        if (category === 'Notes' && !String(unitName || '').trim()) {
+            showError('Please select a Unit / Section for these notes.');
+            return;
+        }
+
         let courseCodeVal = getEffectiveCourseCode();
         if (!courseCodeVal || !/^(?:\d{3}[A-Z0-9]{0,5}|(?:OJT|RP)\d[A-Z0-9]{0,3})$/.test(courseCodeVal)) {
             showError('Please select a valid Course Code (e.g., 101, 301A, 501AIKS, 607, 701B, OJT7, or RP8).');
             return;
         }
 
-        if (!file || file.type !== 'application/pdf') {
+        const isPdfFile = file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name));
+        if (!isPdfFile) {
             showError('Please select a valid PDF file.');
             return;
         }
@@ -487,83 +634,34 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Format subject for folder path
-        subject = subject.replace(/\w\S*/g, txt =>
-            txt.charAt(0).toUpperCase() + txt.substr(1).toLowerCase()
-        );
-        const subjectFolder = subject.replace(/\s+/g, '_');
+        const details = buildTargetDetails();
+        if (!details) {
+            showError('Please complete all required fields before submitting.');
+            return;
+        }
 
         setLoading(true);
         try {
-            // 2. Sanitize filename using dynamic naming logic
-            const newFileName = generateSemanticFilename();
-
-            // Determine the final course type to use in the path.
-            let finalCourseType = courseType;
-            if (generalSubjectsDisplay.includes(subjectTitle)) {
-                // If it's a general subject, use the selected Core Subject (e.g. Physics) as the CourseType folder
-                // Fallback to "General" if coreSubject is empty for some reason
-                finalCourseType = coreSubject ? coreSubject.replace(/\s+/g, '_') : 'General';
-            }
-
-            // 3. Build target path: pdfs/{Semester}/{Subject}/{CourseType}/[{UnitType}]/{Category}/[{UnitName}]/file.pdf
-            // Sanitize every path segment to avoid spaces/special chars that break URLs.
-            function sanitizeSegment(s) {
-                return String(s)
-                    .replace(/[^a-zA-Z0-9_.\-]/g, '_')  // unsafe chars → _
-                    .replace(/_+/g, '_')                  // collapse multiples
-                    .replace(/^_+|_+$/g, '');             // strip leading/trailing _
-            }
-
-            const semesterKey = `Sem_${semester}`;
-            const pathParts = [
-                'pdfs',
+            const {
                 semesterKey,
-                sanitizeSegment(subjectFolder),
-                sanitizeSegment(finalCourseType)
-            ];
+                subjectFolder,
+                finalCourseType,
+                newFileName,
+                targetPath
+            } = details;
 
-            // 1. Handle Unit Designation (SEC/IKS/VAC) as a separate folder level if applicable
-            // For Major 1/2, we will combine it with the Unit Name instead.
-            const isGeneralUnitType = ['SEC', 'IKS', 'VAC'].includes(unitType?.toUpperCase());
-            if (unitType && isGeneralUnitType) {
-                pathParts.push(sanitizeSegment(unitType));
+            const isDuplicate = await checkDuplicateTargetPath(semester, category, targetPath);
+            if (isDuplicate) {
+                throw new Error(
+                    category === 'Notes'
+                        ? `A note named "${newFileName}" already exists in this Course Code and Unit (${targetPath}). Rename your file slightly if this is a different note.`
+                        : `This ${category.toLowerCase()} file already exists on the site (${targetPath}).`
+                );
             }
-
-            // 2. Add Category (Papers, Notes, Syllabus)
-            pathParts.push(sanitizeSegment(category));
-
-            // 3. Add Exam Type for Papers
-            if (category === 'Papers' && examType) {
-                pathParts.push(sanitizeSegment(examType));
-            }
-
-            // 4. Construct Unit Name segment (for Notes)
-            let displayUnitName = '';
-            if (unitName && unitName.trim()) {
-                const num = unitName.trim();
-                displayUnitName = `Unit ${num}`;
-            }
-
-            // 5. If it's a Major designation, prefix it to the unit name (e.g. Major 1 - Unit 1)
-            if (unitType && !isGeneralUnitType) {
-                if (displayUnitName) {
-                    displayUnitName = `${unitType} - ${displayUnitName}`;
-                } else {
-                    displayUnitName = unitType;
-                }
-            }
-
-            if (displayUnitName) {
-                pathParts.push(sanitizeSegment(displayUnitName));
-            }
-
-            pathParts.push(newFileName);
-            const targetPath = pathParts.join('/');
 
             // 4. Generate metadata
             const branchName = `upload-${semesterKey.toLowerCase()}-${subjectFolder.toLowerCase()}-${Date.now()}`;
-            const commitMsg = `Add ${category} for ${subject} (${semesterKey})`;
+            const commitMsg = `Add ${category} for ${details.formattedSubject} (${semesterKey})`;
             const prBody = `
 ## New Student Upload
 A user has submitted a new academic document for review.
@@ -574,8 +672,7 @@ A user has submitted a new academic document for review.
 - **Course Code:** ${courseCodeVal}
 - **Type:** ${category} ${category === 'Papers' && examType ? `(${examType})` : ''}
 ${year ? `- **Year:** ${year}` : ''}
-${unitName ? `- **Unit Number:** ${unitName}` : ''}
-${unitType ? `- **Unit Designation:** ${unitType}` : ''}
+${unitName ? `- **Unit / Section:** ${unitName === 'General' ? 'Full Subject / Practical / Reference' : `Unit ${unitName}`}` : ''}
 - **Target Path:** \`${targetPath}\`
 
 Merging this PR will automatically publish the document and regenerate the site data.
@@ -651,4 +748,42 @@ Merging this PR will automatically publish the document and regenerate the site 
         statusMessage.innerHTML = msg;
         statusMessage.style.display = 'block';
     }
+
+    // Pre-fill form from URL query params (e.g. ?sem=5&subject=Physics&coursetype=Major&category=Papers)
+    (function applyUrlPrefill() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const semParam = (urlParams.get('sem') || '').replace(/[^0-9]/g, '');
+        const subParam = (urlParams.get('subject') || '').replace(/_/g, ' ').trim();
+        const ctParam = (urlParams.get('coursetype') || '').replace(/_/g, ' ').trim();
+        const catParam = (urlParams.get('category') || '').trim();
+
+        if (semParam && Array.from(semesterSelect.options).some(o => o.value === semParam)) {
+            semesterSelect.value = semParam;
+            populateSubjectsForSemester();
+
+            if (subParam) {
+                const subMatch = Array.from(subjectSelect.options).find(o => o.value.toLowerCase() === subParam.toLowerCase());
+                if (subMatch) {
+                    subjectSelect.value = subMatch.value;
+                    updateCourseTypeFlow();
+
+                    if (ctParam && !courseTypeSelect.disabled) {
+                        const ctMatch = Array.from(courseTypeSelect.options).find(o => o.value.toLowerCase() === ctParam.toLowerCase());
+                        if (ctMatch) {
+                            courseTypeSelect.value = ctMatch.value;
+                            populateCourseCodes();
+                        }
+                    }
+                }
+            }
+        }
+
+        if (catParam) {
+            const catMatch = Array.from(categorySelect.options).find(o => o.value.toLowerCase() === catParam.toLowerCase());
+            if (catMatch) {
+                categorySelect.value = catMatch.value;
+                categorySelect.dispatchEvent(new Event('change'));
+            }
+        }
+    })();
 });

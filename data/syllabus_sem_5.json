@@ -3,46 +3,89 @@
     "subject": "Botany",
     "units": [
       {
-        "unit": 0,
+        "unit": 2,
         "category": "",
-        "title": "Major 1",
+        "title": "501 (Major 1) — Unit 2",
         "courseType": "Major",
-        "materials": [
-          {
-            "title": "501 assignment compressed",
-            "file": "pdfs/Sem_5/Botany/Major/Notes/Major_1/501 assignment _compressed.pdf",
-            "description": ""
-          },
-          {
-            "title": "practical botany",
-            "file": "pdfs/Sem_5/Botany/Major/Notes/Major_1/practical botany .pdf",
-            "description": ""
-          }
-        ]
-      },
-      {
-        "unit": 0,
-        "category": "",
-        "title": "Major 1 - Unit 2",
-        "courseType": "Major",
+        "courseCode": "501",
         "materials": [
           {
             "title": "unit 2 compressed",
             "file": "pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_2/unit 2 _compressed.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 3,
         "category": "",
-        "title": "Major 1 - Unit 3",
+        "title": "501 (Major 1) — Unit 3",
         "courseType": "Major",
+        "courseCode": "501",
         "materials": [
           {
             "title": "Xerophytes Hydrophytes Amphibious compressed",
             "file": "pdfs/Sem_5/Botany/Major/Notes/Major_1_-_Unit_3/Xerophytes Hydrophytes Amphibious _compressed.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
+          }
+        ]
+      },
+      {
+        "unit": 99,
+        "category": "",
+        "title": "501 (Major 1) — Full Subject / Practical / Reference",
+        "courseType": "Major",
+        "courseCode": "501",
+        "materials": [
+          {
+            "title": "501 assignment compressed",
+            "file": "pdfs/Sem_5/Botany/Major/Notes/501_-_General/501 assignment _compressed.pdf",
+            "description": "",
+            "courseCode": "501"
+          },
+          {
+            "title": "practical botany",
+            "file": "pdfs/Sem_5/Botany/Major/Notes/501_-_General/practical botany .pdf",
+            "description": "",
+            "courseCode": "501"
+          }
+        ]
+      },
+      {
+        "unit": 2,
+        "category": "",
+        "title": "501AIKS (Major 2 / IKS) — Unit 2",
+        "courseType": "Major",
+        "courseCode": "501AIKS",
+        "materials": [
+          {
+            "title": "botany major 2 iks compressed",
+            "file": "pdfs/Sem_5/Botany/Major/Notes/501AIKS_-_Unit_2/botany major 2_iks_compressed.pdf",
+            "description": "",
+            "courseCode": "501AIKS"
+          }
+        ]
+      },
+      {
+        "unit": 99,
+        "category": "",
+        "title": "501AIKS (Major 2 / IKS) — Full Subject / Practical / Reference",
+        "courseType": "Major",
+        "courseCode": "501AIKS",
+        "materials": [
+          {
+            "title": "Assignment IKS 3",
+            "file": "pdfs/Sem_5/Botany/Major/Notes/501AIKS_-_General/Assignment IKS 3.pdf",
+            "description": "",
+            "courseCode": "501AIKS"
+          },
+          {
+            "title": "Hetal.501A iks compressed",
+            "file": "pdfs/Sem_5/Botany/Major/Notes/501AIKS_-_General/Hetal.501A iks _compressed.pdf",
+            "description": "",
+            "courseCode": "501AIKS"
           }
         ]
       }
@@ -52,139 +95,104 @@
     "subject": "Chemistry",
     "units": [
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Major 1 - Unit 1",
+        "title": "501 (Major 1) — Unit 1",
         "courseType": "Major",
+        "courseCode": "501",
         "materials": [
           {
             "title": "B Sc Sem - 5 EMFCHN503 Theory",
             "file": "pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/B.Sc._Sem_-_5_EMFCHN503_Theory.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           },
           {
             "title": "chemistry 506 medicine",
             "file": "pdfs/Sem_5/Chemistry/Major/Notes/Major_1_-_Unit_1/chemistry 506 medicine .pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Major 2 - Unit 1",
+        "title": "501A (Major 2) — Unit 1",
         "courseType": "Major",
+        "courseCode": "501A",
         "materials": [
           {
             "title": "sem v chemistry symmetry compressed",
             "file": "pdfs/Sem_5/Chemistry/Major/Notes/Major_2_-_Unit_1/sem_v_chemistry_symmetry_compressed.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501A"
           }
         ]
       },
       {
         "unit": 0,
         "category": "",
-        "title": "Minor Syllabus",
+        "title": "502 (Minor) — Syllabus",
         "courseType": "Minor",
+        "courseCode": "502",
         "materials": [
           {
             "title": "Chemistry 502 Syllabus",
             "file": "pdfs/Sem_5/Chemistry/Minor/Syllabus/Chemistry_502_Syllabus.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "502"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Unit 1",
+        "title": "502 (Minor) — Unit 1",
         "courseType": "Minor",
+        "courseCode": "502",
         "materials": [
           {
             "title": "Unit-1 Water Technology",
             "file": "pdfs/Sem_5/Chemistry/Minor/Notes/Unit_1/Unit-1_Water_Technology.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "502"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 3,
         "category": "",
-        "title": "Unit 3",
+        "title": "502 (Minor) — Unit 3",
         "courseType": "Minor",
+        "courseCode": "502",
         "materials": [
           {
             "title": "Adsorption Press copy",
             "file": "pdfs/Sem_5/Chemistry/Minor/Notes/Unit_3/Adsorption_Press_copy.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "502"
           },
           {
             "title": "The nernst distribution law Press copy",
             "file": "pdfs/Sem_5/Chemistry/Minor/Notes/Unit_3/The_nernst_distribution_law_Press_copy.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "502"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 4,
         "category": "",
-        "title": "Unit 4",
+        "title": "502 (Minor) — Unit 4",
         "courseType": "Minor",
+        "courseCode": "502",
         "materials": [
           {
             "title": "Che 502 U4",
             "file": "pdfs/Sem_5/Chemistry/Minor/Notes/Unit_4/Che 502 U4.pdf",
-            "description": ""
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "subject": "Iks",
-    "units": [
-      {
-        "unit": 0,
-        "category": "",
-        "title": "Botany • IKS — Major 2",
-        "courseType": "Botany",
-        "materials": [
-          {
-            "title": "Assignment IKS 3",
-            "file": "pdfs/Sem_5/Iks/Botany/Notes/Major_2/Assignment IKS 3.pdf",
-            "description": ""
-          },
-          {
-            "title": "Hetal.501A iks compressed",
-            "file": "pdfs/Sem_5/Iks/Botany/Notes/Major_2/Hetal.501A iks _compressed.pdf",
-            "description": ""
-          }
-        ]
-      },
-      {
-        "unit": 0,
-        "category": "",
-        "title": "Botany • IKS — Major 2 - Unit 2",
-        "courseType": "Botany",
-        "materials": [
-          {
-            "title": "botany major 2 iks compressed",
-            "file": "pdfs/Sem_5/Iks/Botany/Notes/Major_2_-_Unit_2/botany major 2_iks_compressed.pdf",
-            "description": ""
-          }
-        ]
-      },
-      {
-        "unit": 0,
-        "category": "",
-        "title": "Physics • IKS — Unit 1",
-        "courseType": "Physics",
-        "materials": [
-          {
-            "title": "Astronomy Unit 1 C D",
-            "file": "pdfs/Sem_5/Iks/Physics/Notes/Unit_1/Astronomy_Unit_1_C_D.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "502"
           }
         ]
       }
@@ -196,105 +204,138 @@
       {
         "unit": 0,
         "category": "",
-        "title": "Major Syllabus",
+        "title": "501 (Major 1) — Syllabus",
         "courseType": "Major",
+        "courseCode": "501",
         "materials": [
           {
             "title": "Physics 501 Syllabus",
             "file": "pdfs/Sem_5/Physics/Major/Syllabus/Physics_501_Syllabus.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Major 1 - Unit 1",
+        "title": "501 (Major 1) — Unit 1",
         "courseType": "Major",
+        "courseCode": "501",
         "materials": [
           {
             "title": "BSc5-Major501-Unit1AB-Mathematical-Phy",
             "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_1/BSc5-Major501-Unit1AB-Mathematical-Phy.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           },
           {
             "title": "Sem5 Major 501 Unit 1B Classical Mech",
             "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_1/Sem5 Major 501 Unit 1B Classical Mech.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           },
           {
             "title": "Sem5-Unit-1C-Classical Mechanics-Lagrangian Formulation",
             "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_1/Sem5-Unit-1C-Classical_Mechanics-Lagrangian_Formulation.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 2,
         "category": "",
-        "title": "Major 1 - Unit 2",
+        "title": "501 (Major 1) — Unit 2",
         "courseType": "Major",
+        "courseCode": "501",
         "materials": [
           {
             "title": "BSc-Sem5-Quantum Mechanics-General formalism of Wave Mechanics",
             "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/BSc-Sem5-Quantum_Mechanics-General_formalism_of_Wave_Mechanics.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           },
           {
             "title": "BSc-Sem5-Solid State Physics-Free Electron Theory of Metals",
             "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/BSc-Sem5-Solid_State_Physics-Free_Electron_Theory_of_Metals.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           },
           {
             "title": "Phy 501 unit 2 part 2",
             "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/Phy_501_unit_2_part_2.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           },
           {
             "title": "Text-Book-of-Quantum-Mechanics-M-Mathews-Venkatesan-U3-General formalism of Wave Mechanics",
             "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/Text-Book-of-Quantum-Mechanics-M-Mathews-Venkatesan-U3-General_formalism_of_Wave_Mechanics.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           },
           {
             "title": "TY Drudes Model F D",
             "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/TY Drudes Model F.D..pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 3,
         "category": "",
-        "title": "Major 1 - Unit 3",
+        "title": "501 (Major 1) — Unit 3",
         "courseType": "Major",
+        "courseCode": "501",
         "materials": [
           {
             "title": "sem 5 Unit-3b plasma",
             "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           },
           {
             "title": "Statistical Mechanics a Microscopic Macroscopic States",
             "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/Statistical_Mechanics_a_Microscopic_Macroscopic_States.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           },
           {
             "title": "Statistical Mechanics b Statistical Ensemble",
             "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/Statistical_Mechanics_b_Statistical_Ensemble.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 4,
         "category": "",
-        "title": "Major 1 - Unit 4",
+        "title": "501 (Major 1) — Unit 4",
         "courseType": "Major",
+        "courseCode": "501",
         "materials": [
           {
             "title": "Basic Transistor Amplifiers Multistages",
             "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_4/Basic_Transistor_Amplifiers_Multistages.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "501"
+          }
+        ]
+      },
+      {
+        "unit": 1,
+        "category": "",
+        "title": "501A (Major 2) — Unit 1",
+        "courseType": "Major",
+        "courseCode": "501A",
+        "materials": [
+          {
+            "title": "Astronomy Unit 1 C D",
+            "file": "pdfs/Sem_5/Physics/Major/Notes/501A_-_Unit_1/Astronomy_Unit_1_C_D.pdf",
+            "description": "",
+            "courseCode": "501A"
           }
         ]
       }
@@ -306,39 +347,45 @@
       {
         "unit": 0,
         "category": "",
-        "title": "Physics • SEC Syllabus",
+        "title": "Physics • 506 (SEC) — Syllabus",
         "courseType": "Physics",
+        "courseCode": "506",
         "materials": [
           {
             "title": "SEC Physics 506 Syllabus",
             "file": "pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "506"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Physics • SEC — Unit 1",
+        "title": "Physics • 506 (SEC) — Unit 1",
         "courseType": "Physics",
+        "courseCode": "506",
         "materials": [
           {
             "title": "SEC PHY 506 Michelson Babinet",
             "file": "pdfs/Sem_5/Sec/Physics/Notes/Unit_1/SEC PHY 506 Michelson... Babinet....pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "506"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 2,
         "category": "",
-        "title": "Physics • SEC — Unit 2",
+        "title": "Physics • 506 (SEC) — Unit 2",
         "courseType": "Physics",
+        "courseCode": "506",
         "materials": [
           {
             "title": "CRO GM Counter",
             "file": "pdfs/Sem_5/Sec/Physics/Notes/Unit_2/CRO GM Counter.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "506"
           }
         ]
       }

@@ -297,3 +297,30 @@ function getCourseCodeOptions(sem, subject, courseType) {
         hint: rule.hints[lookupKey] || ""
     };
 }
+
+function getUnitOptionsForSelection(sem, subject, courseType, courseCode) {
+    const semNum = parseInt(String(sem || '').replace(/[^0-9]/g, ''), 10);
+    const subjKey = String(subject || '').trim().replace(/\s+/g, '_');
+    const isGeneral = GENERAL_SUBJECTS.includes(subjKey);
+    const ct = String(courseType || '').trim();
+    const code = String(courseCode || '').trim().toUpperCase();
+
+    // Determine standard unit count based on HNGU NEP-2020 credits/structure
+    let unitCount = 4;
+    if (ct === 'Internship' || ct === 'OJT' || ct === 'RP' || /^(?:607|(?:OJT|RP)\d|708|808)/.test(code)) {
+        unitCount = 0; // Project / Internship / OJT / RP reports & guidelines
+    } else if (subjKey === 'English_AEC') {
+        unitCount = 3; // Language AEC syllabi list up to 3 units
+    } else if (isGeneral || ct === 'Multi') {
+        unitCount = 2; // 2-credit SEC / IKS / VAC / Multi theory
+    } else if (ct === 'Minor') {
+        unitCount = semNum === 5 ? 4 : 2; // Sem 5 Minor is 4T+4P (4 units); other semesters are 2T (2 units)
+    }
+
+    const units = [];
+    for (let i = 1; i <= unitCount; i++) {
+        units.push({ value: String(i), label: `Unit ${i}` });
+    }
+    units.push({ value: 'General', label: 'Full Subject / Practical / Reference' });
+    return units;
+}

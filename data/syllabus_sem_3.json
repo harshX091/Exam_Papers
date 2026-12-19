@@ -3,128 +3,149 @@
     "subject": "Physics",
     "units": [
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Major 1 - Unit 1 Thermodynamics",
+        "title": "301 (Major 1) — Unit 1 Thermodynamics",
         "courseType": "Major",
+        "courseCode": "301",
         "materials": [
           {
             "title": "thermodynamics sem 3",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301"
           },
           {
             "title": "Thermodynamics Unit1 Revision",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 2,
         "category": "",
-        "title": "Major 1 - Unit 2 Modern Physics",
+        "title": "301 (Major 1) — Unit 2 Modern Physics",
         "courseType": "Major",
+        "courseCode": "301",
         "materials": [
           {
             "title": "Modern Physics",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_2_Modern_Physics/Modern_Physics.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301"
           },
           {
             "title": "Modern Physics 1D schrodinger equation",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_2_Modern_Physics/Modern_Physics_1D_schrodinger_equation.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301"
           },
           {
             "title": "Modern Physics Franck-Herts-Experiment",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_2_Modern_Physics/Modern_Physics_Franck-Herts-Experiment.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 4,
         "category": "",
-        "title": "Major 1 - Unit 4 Solid State Physics",
+        "title": "301 (Major 1) — Unit 4 Solid State Physics",
         "courseType": "Major",
+        "courseCode": "301",
         "materials": [
           {
             "title": "Crystal Structure - SRS",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_4_Solid_State_Physics/Crystal_Structure_-_SRS.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301"
           },
           {
             "title": "Crystal Structure 2",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_4_Solid_State_Physics/Crystal_Structure_2.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301"
           },
           {
             "title": "Crystal Structure-JJP",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_4_Solid_State_Physics/Crystal_Structure-JJP.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Major 2 - Unit 1 Electrostatics Magnetostatics",
+        "title": "301A (Major 2) — Unit 1 Electrostatics Magnetostatics",
         "courseType": "Major",
+        "courseCode": "301A",
         "materials": [
           {
             "title": "Dielectric",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_1_Electrostatics_Magnetostatics/Dielectric.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301A"
           },
           {
             "title": "Magnetostatics",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_1_Electrostatics_Magnetostatics/Magnetostatics.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301A"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 2,
         "category": "",
-        "title": "Major 2 - Unit 2 Optics Fraunhoffer Diffraction",
+        "title": "301A (Major 2) — Unit 2 Optics Fraunhoffer Diffraction",
         "courseType": "Major",
+        "courseCode": "301A",
         "materials": [
           {
             "title": "optics-huma",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_2_Optics_Fraunhoffer_Diffraction/optics-huma.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301A"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 3,
         "category": "",
-        "title": "Major 2 - Unit 3 Farmat Principle",
+        "title": "301A (Major 2) — Unit 3 Farmat Principle",
         "courseType": "Major",
+        "courseCode": "301A",
         "materials": [
           {
             "title": "Sem3 Major Physics 301A Unit3 Fermat Polarization",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_3_Farmat_Principle/Sem3_Major_Physics_301A_Unit3_Fermat_Polarization.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301A"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 4,
         "category": "",
-        "title": "Major 2 - Unit 4 Electronics",
+        "title": "301A (Major 2) — Unit 4 Electronics",
         "courseType": "Major",
+        "courseCode": "301A",
         "materials": [
           {
             "title": "part 1 electronics",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/part_1_electronics.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301A"
           },
           {
             "title": "Transistor Biasing and Stabilization",
             "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "301A"
           }
         ]
       }

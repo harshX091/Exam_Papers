@@ -5,8 +5,9 @@
       {
         "unit": 0,
         "category": "",
-        "title": "Major Syllabus",
+        "title": "Major — Syllabus",
         "courseType": "Major",
+        "courseCode": null,
         "materials": [
           {
             "title": "BSC SEMESTER-1 NEP2020 PhyMJ",
@@ -16,54 +17,62 @@
         ]
       },
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Major 1 - Unit 1",
+        "title": "101 (Major) — Unit 1",
         "courseType": "Major",
+        "courseCode": "101",
         "materials": [
           {
             "title": "MathematicalPhysics101U1",
             "file": "pdfs/Sem_1/Physics/Major/Notes/Major_1_-_Unit_1/MathematicalPhysics101U1.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "101"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 2,
         "category": "",
-        "title": "Major 1 - Unit 2",
+        "title": "101 (Major) — Unit 2",
         "courseType": "Major",
+        "courseCode": "101",
         "materials": [
           {
             "title": "Thermodynamics fy B Sc",
             "file": "pdfs/Sem_1/Physics/Major/Notes/Major_1_-_Unit_2/Thermodynamics_fy_B.Sc..pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "101"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 3,
         "category": "",
-        "title": "Major 1 - Unit 3",
+        "title": "101 (Major) — Unit 3",
         "courseType": "Major",
+        "courseCode": "101",
         "materials": [
           {
             "title": "SEM-1",
             "file": "pdfs/Sem_1/Physics/Major/Notes/Major_1_-_Unit_3/SEM-1.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "101"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 4,
         "category": "",
-        "title": "Major 1 - Unit 4",
+        "title": "101 (Major) — Unit 4",
         "courseType": "Major",
+        "courseCode": "101",
         "materials": [
           {
             "title": "1st part Half wave Rectifier",
             "file": "pdfs/Sem_1/Physics/Major/Notes/Major_1_-_Unit_4/1st_part_Half_wave_Rectifier.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "101"
           }
         ]
       }

@@ -20,14 +20,117 @@
             display: flex;
             flex-direction: column;
             height: 100vh;
-            background: var(--bg-color);
+            height: 100dvh;
+            background: var(--bg-color, #f8fafc);
             position: relative;
+        }
+
+        .viewer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 16px;
+            background: var(--card-bg, #ffffff);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+            z-index: 10;
+            flex-shrink: 0;
+        }
+
+        .viewer-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .viewer-meta {
+            min-width: 0;
+        }
+
+        .viewer-title {
+            font-weight: 700;
+            font-size: 0.96rem;
+            color: var(--text-main, #0f172a);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .viewer-sub {
+            font-size: 0.78rem;
+            color: #64748b;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .viewer-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .v-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 0.84rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .v-btn:hover {
+            border-color: var(--primary, #2563eb);
+            color: var(--primary, #2563eb);
+        }
+
+        .v-btn-primary {
+            background: var(--primary, #2563eb);
+            border-color: var(--primary, #2563eb);
+            color: #ffffff;
+        }
+
+        .v-btn-primary:hover {
+            background: #1d4ed8;
+            color: #ffffff;
+        }
+
+        .mobile-pdf-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 14px;
+            background: #eff6ff;
+            border-bottom: 1px solid #bfdbfe;
+            font-size: 0.82rem;
+            color: #1e3a8a;
+            flex-shrink: 0;
         }
 
         .viewer-body {
             flex: 1;
             width: 100%;
-            height: 100%;
+            min-height: 0;
+            position: relative;
+        }
+
+        .viewer-empty {
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: #475569;
         }
 
         iframe {
@@ -35,6 +138,23 @@
             height: 100%;
             border: none;
             display: block;
+            background: #525659;
+        }
+
+        @media (max-width: 768px) {
+            .viewer-bar {
+                flex-wrap: wrap;
+                padding: 8px 12px;
+                gap: 8px;
+            }
+            .viewer-actions {
+                width: 100%;
+                justify-content: flex-start;
+                overflow-x: auto;
+            }
+            .mobile-pdf-banner {
+                display: flex;
+            }
         }
     </style>
 </head>
@@ -42,25 +162,116 @@
 <body>
 
     <div class="viewer-page">
+        <header class="viewer-bar">
+            <div class="viewer-left">
+                <a id="backBtn" class="v-btn" href="index.html">⬅ Back</a>
+                <div class="viewer-meta">
+                    <div id="viewerTitle" class="viewer-title">PDF Viewer</div>
+                    <div id="viewerSub" class="viewer-sub"></div>
+                </div>
+            </div>
+            <div class="viewer-actions" id="viewerActions" style="display:none;">
+                <a id="openDirectBtn" class="v-btn" href="#" target="_blank" rel="noopener">Open PDF ↗</a>
+                <a id="downloadBtn" class="v-btn v-btn-primary" href="#" download>Download</a>
+                <button id="shareBtn" type="button" class="v-btn">Share</button>
+                <a class="v-btn" href="report.html">Report</a>
+            </div>
+        </header>
 
-        <div class="viewer-body">
-            <iframe id="pdfFrame" src=""></iframe>
+        <div id="mobileBanner" class="mobile-pdf-banner" style="display:none;">
+            <span>Preview blank on your phone? Tap <strong>Open PDF</strong> or <strong>Download</strong>.</span>
+            <a id="mobileOpenBtn" class="v-btn v-btn-primary" href="#" target="_blank" rel="noopener">Open PDF</a>
+        </div>
+
+        <div class="viewer-body" id="viewerBody">
+            <iframe id="pdfFrame" src="" title="Document Preview"></iframe>
         </div>
     </div>
 
     <script>
         const params = new URLSearchParams(location.search);
-        const file = params.get('file');
-        const title = params.get('title');
+        const rawFile = params.get('file') || '';
+        const title = params.get('title') || 'Document';
+        const subject = params.get('subject') || '';
+        const courseType = params.get('coursetype') || '';
+        const sem = params.get('sem') || '';
 
         const pdfFrame = document.getElementById('pdfFrame');
+        const backBtn = document.getElementById('backBtn');
+        const viewerTitle = document.getElementById('viewerTitle');
+        const viewerSub = document.getElementById('viewerSub');
+        const viewerActions = document.getElementById('viewerActions');
+        const openDirectBtn = document.getElementById('openDirectBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const shareBtn = document.getElementById('shareBtn');
+        const mobileBanner = document.getElementById('mobileBanner');
+        const mobileOpenBtn = document.getElementById('mobileOpenBtn');
+        const viewerBody = document.getElementById('viewerBody');
 
-        if (file) {
-            pdfFrame.src = file;
-            document.title = title || 'PDF Viewer';
+        // Configure safe fallback back navigation
+        const backParams = new URLSearchParams();
+        if (sem) backParams.set('sem', sem);
+        if (subject) backParams.set('subject', subject);
+        if (courseType) backParams.set('coursetype', courseType);
+        const fallbackUrl = subject ? `pdfs.html?${backParams.toString()}` : 'index.html';
+        backBtn.href = fallbackUrl;
+        backBtn.addEventListener('click', (e) => {
+            if (window.history.length > 1 && document.referrer && document.referrer.startsWith(window.location.origin)) {
+                e.preventDefault();
+                window.history.back();
+            }
+        });
+
+        // Allow only safe relative PDF paths or same-origin URLs (blocks javascript:/data: injection)
+        function getSafeFileUrl(input) {
+            const trimmed = String(input || '').trim();
+            if (!trimmed || /^\s*(?:javascript|data|vbscript):/i.test(trimmed)) return '';
+            try {
+                const resolved = new URL(trimmed, window.location.href);
+                if (resolved.origin !== window.location.origin) return '';
+                return resolved.href;
+            } catch {
+                return '';
+            }
+        }
+
+        const safeUrl = getSafeFileUrl(rawFile);
+
+        if (safeUrl) {
+            document.title = `${title} | PDF Viewer`;
+            viewerTitle.textContent = title;
+            viewerSub.textContent = [sem ? `Semester ${sem}` : '', subject, courseType].filter(Boolean).join(' • ');
+
+            pdfFrame.src = safeUrl;
+            openDirectBtn.href = safeUrl;
+            mobileOpenBtn.href = safeUrl;
+            downloadBtn.href = safeUrl;
+            viewerActions.style.display = 'flex';
+            if (window.matchMedia('(max-width: 768px)').matches) {
+                mobileBanner.style.display = 'flex';
+            }
+
+            shareBtn.addEventListener('click', async () => {
+                try {
+                    if (navigator.share) {
+                        await navigator.share({ title, text: `${title}\n${safeUrl}`, url: safeUrl });
+                    } else {
+                        await navigator.clipboard.writeText(safeUrl);
+                        shareBtn.textContent = 'Copied!';
+                        setTimeout(() => { shareBtn.textContent = 'Share'; }, 2000);
+                    }
+                } catch (err) {
+                    console.error('Share failed:', err);
+                }
+            });
         } else {
-            pdfFrame.style.display = 'none';
-            document.body.innerHTML = '<p style="padding:20px">No file specified</p>';
+            viewerTitle.textContent = 'File Not Found';
+            viewerBody.innerHTML = `
+                <div class="viewer-empty">
+                    <p><strong>No valid PDF file was specified.</strong></p>
+                    <a class="v-btn v-btn-primary" href="${fallbackUrl}">⬅ Return to Materials</a>
+                </div>
+            `;
         }
     </script>
 </body>

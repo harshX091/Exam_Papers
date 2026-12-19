@@ -580,23 +580,16 @@
             </div>
 
             <div class="form-group" id="unitGroup" style="display:none;">
-                <label for="unitName">Unit Number (Optional)</label>
+                <label for="unitName">Unit / Section</label>
                 <select id="unitName" name="unitName">
-                    <option value="">None / General Notes</option>
+                    <option value="" disabled selected>Select Unit / Section</option>
                     <option value="1">Unit 1</option>
                     <option value="2">Unit 2</option>
                     <option value="3">Unit 3</option>
                     <option value="4">Unit 4</option>
+                    <option value="General">Full Subject / Practical / Reference</option>
                 </select>
-                <div class="help-text">Select the unit number for these notes.</div>
-
-                <label for="unitType" style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid rgba(0,0,0,0.07);">Unit Designation (Optional)</label>
-                <select id="unitType" name="unitType">
-                    <option value="">None (Regular Unit)</option>
-                    <option value="Major 1">Major 1</option>
-                    <option value="Major 2">Major 2</option>
-                </select>
-                <div class="help-text">Select if this unit belongs to Major 1 or Major 2 of the subject.</div>
+                <div class="help-text" id="unitHint">Required for Unit Notes to organize files uniformly under their Course Code.</div>
             </div>
 
             <div class="form-group">
@@ -612,6 +605,7 @@
                     <div style="min-width:0;">
                         <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#166534;margin-bottom:2px;">File will be saved as</div>
                         <div id="previewText" style="font-family:monospace;font-size:0.88rem;color:#1e40af;word-break:break-all;"></div>
+                        <div id="previewPath" style="font-family:monospace;font-size:0.76rem;color:#475569;margin-top:4px;word-break:break-all;"></div>
                     </div>
                 </div>
             </div>
@@ -636,8 +630,8 @@
         </footer>
     </div>
 
-    <script src="scripts/subjects.js?v=2"></script>
-    <script src="scripts/upload.js?v=5"></script>
+    <script src="scripts/subjects.js?v=3"></script>
+    <script src="scripts/upload.js?v=6"></script>
     <script>
         // ── Scan guide collapsible toggle ─────────────────────────────────
         (function () {

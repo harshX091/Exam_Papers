@@ -5,39 +5,45 @@
       {
         "unit": 0,
         "category": "",
-        "title": "Major Syllabus",
+        "title": "601 (Major 1) — Syllabus",
         "courseType": "Major",
+        "courseCode": "601",
         "materials": [
           {
             "title": "Physics 601 Syllabus",
             "file": "pdfs/Sem_6/Physics/Major/Syllabus/Physics_601_Syllabus.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "601"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 1,
         "category": "",
-        "title": "Major 1 - Unit 1",
+        "title": "601 (Major 1) — Unit 1",
         "courseType": "Major",
+        "courseCode": "601",
         "materials": [
           {
             "title": "Mathematical physics-Unit1-referencebook",
             "file": "pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical physics-Unit1-referencebook.pdf",
-            "description": ""
+            "description": "",
+            "courseCode": "601"
           }
         ]
       },
       {
-        "unit": 0,
+        "unit": 3,
         "category": "",
-        "title": "Major 2 - Unit 3",
+        "title": "601A (Major 2) — Unit 3",
         "courseType": "Major",
+        "courseCode": "601A",
         "materials": [
           {
             "title": "Document from Aesha Pandya-1",
             "file": "pdfs/Sem_6/Physics/Major/Notes/Major_2_-_Unit_3/Document from Aesha Pandya-1.PDF",
-            "description": ""
+            "description": "",
+            "courseCode": "601A"
           }
         ]
       }

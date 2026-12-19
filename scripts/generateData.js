@@ -55,6 +55,159 @@ function extractYear(filename) {
   return m ? Number(m[1]) : null;
 }
 
+function extractCourseCodeFromName(text, semNum) {
+  const s = String(text || '');
+  if (!Number.isNaN(semNum) && semNum >= 1) {
+    const semPattern = new RegExp(`(?:^|[_\\-\\s.])((?:OJT|RP)${semNum}[A-Z0-9]{0,3}|${semNum}\\d{2}(?:AIKS|[A-E])?)(?=$|[_\\-\\s.])`, 'i');
+    const m = s.match(semPattern);
+    if (m) return m[1].toUpperCase();
+  }
+  const fullCodeMatch = s.match(/SC2\d[A-Z]+(\d{3}(?:AIKS|[A-E])?)/i);
+  if (fullCodeMatch) return fullCodeMatch[1].toUpperCase();
+  return null;
+}
+
+function formatPaperLabel(courseCode, courseType, unitType, subject, semNum) {
+  const subjUpper = String(subject || '').toUpperCase();
+  const isGenWrapper = (unitType && ['SEC', 'IKS', 'VAC'].includes(unitType.toUpperCase())) ||
+                       ['SEC', 'IKS', 'VAC'].includes(subjUpper);
+  const baseTag = isGenWrapper ? (unitType || subjUpper) : (courseType || '');
+
+  if (!courseCode) {
+    if (isGenWrapper && courseType) return `${courseType} • ${unitType || subjUpper}`;
+    return baseTag;
+  }
+
+  let roleLabel = baseTag;
+  if (/^\d01AIKS$/i.test(courseCode)) {
+    roleLabel = 'Major 2 / IKS';
+  } else if (/^\d01A$/i.test(courseCode)) {
+    roleLabel = 'Major 2';
+  } else if (/^\d01$/i.test(courseCode)) {
+    roleLabel = (!Number.isNaN(semNum) && semNum >= 3) ? 'Major 1' : 'Major';
+  } else if (/^\d01([B-E])$/i.test(courseCode)) {
+    const letter = courseCode.slice(3).toUpperCase();
+    roleLabel = `Major (${letter})`;
+  } else if (/^\d02/i.test(courseCode)) {
+    roleLabel = 'Minor';
+  } else if (/^\d03/i.test(courseCode) && !subjUpper.includes('CHEMISTRY')) {
+    roleLabel = 'Multi';
+  } else if (/^\d04/i.test(courseCode) || subjUpper.includes('ENGLISH')) {
+    roleLabel = 'AEC';
+  } else if (/^\d07$/i.test(courseCode)) {
+    roleLabel = 'Internship';
+  }
+
+  if (isGenWrapper && courseType && courseType.toLowerCase() !== 'general') {
+    return `${courseType} • ${courseCode} (${unitType || subjUpper})`;
+  }
+  return roleLabel ? `${courseCode} (${roleLabel})` : courseCode;
+}
+
+function parseSyllabusGroup({ semKey, subject, courseType, unitType, category, unitName, filename, side }) {
+  const semNum = parseInt(String(semKey || '').replace(/\D/g, ''), 10);
+  const catLower = String(category || '').toLowerCase();
+
+  let courseCode = (side && side.courseCode) ? String(side.courseCode).toUpperCase() : null;
+  let unitNum = 0;
+  let unitLabel = '';
+
+  const rawUnit = String(unitName || '').trim();
+  if (rawUnit) {
+    // 1. New uniform folder format: "501A - Unit 2" or "501AIKS - General"
+    const codeUnitMatch = rawUnit.match(/^((?:OJT|RP)\d[A-Z0-9]{0,3}|\d{3}[A-Z0-9]{0,5})\s*-\s*(.+)$/i);
+    if (codeUnitMatch) {
+      courseCode = courseCode || codeUnitMatch[1].toUpperCase();
+      const rest = codeUnitMatch[2].trim();
+      const uMatch = rest.match(/^Unit\s*(\d+)(?:\s+(.*))?$/i);
+      if (uMatch) {
+        unitNum = parseInt(uMatch[1], 10);
+        unitLabel = rest;
+      } else if (/^General$/i.test(rest)) {
+        unitNum = 99;
+        unitLabel = 'Full Subject / Practical / Reference';
+      } else {
+        unitLabel = rest;
+      }
+    } else {
+      // 2. Legacy folder formats: "Major 1 - Unit 2 Thermodynamics", "Major 1", "Unit 1", or custom topic
+      const majorMatch = rawUnit.match(/^Major\s*(1|2)(?:\s*-\s*(.+))?$/i);
+      if (majorMatch) {
+        const paperIdx = majorMatch[1];
+        if (!courseCode && !Number.isNaN(semNum)) {
+          courseCode = paperIdx === '2' ? `${semNum}01A` : `${semNum}01`;
+        }
+        const rest = (majorMatch[2] || '').trim();
+        if (!rest) {
+          unitNum = 99;
+          unitLabel = 'Full Subject / Practical / Reference';
+        } else {
+          const uMatch = rest.match(/^Unit\s*(\d+)(?:\s+(.*))?$/i);
+          if (uMatch) {
+            unitNum = parseInt(uMatch[1], 10);
+            unitLabel = rest;
+          } else {
+            unitLabel = rest;
+          }
+        }
+      } else {
+        const uMatch = rawUnit.match(/^Unit\s*(\d+)(?:\s+(.*))?$/i);
+        if (uMatch) {
+          unitNum = parseInt(uMatch[1], 10);
+          unitLabel = rawUnit;
+        } else if (/^General$/i.test(rawUnit)) {
+          unitNum = 99;
+          unitLabel = 'Full Subject / Practical / Reference';
+        } else {
+          unitLabel = rawUnit;
+        }
+      }
+    }
+  }
+
+  // Fallback: detect Course Code from filename (Syllabus / coded notes)
+  if (!courseCode) {
+    courseCode = extractCourseCodeFromName(filename, semNum);
+  }
+
+  // Legacy fallback for Notes/Syllabus where Course Code wasn't in folder or filename (except combined Major Syllabus)
+  if (!courseCode && !Number.isNaN(semNum)) {
+    const subjUpper = String(subject || '').toUpperCase();
+    const ctLower = String(courseType || '').toLowerCase();
+    const utUpper = String(unitType || '').toUpperCase();
+
+    if (utUpper === 'SEC' || subjUpper === 'SEC') courseCode = `${semNum}06`;
+    else if (utUpper === 'IKS' || subjUpper === 'IKS') courseCode = `${semNum}05`;
+    else if (utUpper === 'VAC' || subjUpper === 'VAC') courseCode = `${semNum}05`;
+    else if (subjUpper.includes('ENGLISH')) courseCode = `${semNum}04`;
+    else if (ctLower === 'minor') courseCode = `${semNum}02`;
+    else if (ctLower === 'multi') courseCode = `${semNum}03`;
+    else if (ctLower === 'internship') courseCode = '607';
+    else if (ctLower === 'major' && catLower === 'notes') courseCode = `${semNum}01`;
+  }
+
+  const paperLabel = formatPaperLabel(courseCode, courseType, unitType, subject, semNum);
+  let displayTitle = '';
+  if (catLower === 'syllabus') {
+    displayTitle = paperLabel ? `${paperLabel} — Syllabus` : 'Syllabus';
+  } else if (catLower === 'notes') {
+    if (unitLabel) {
+      displayTitle = paperLabel ? `${paperLabel} — ${unitLabel}` : unitLabel;
+    } else {
+      displayTitle = paperLabel ? `${paperLabel} — Notes` : 'Notes';
+    }
+  } else {
+    displayTitle = paperLabel ? `${paperLabel} — ${category}` : category;
+  }
+
+  return {
+    courseCode: courseCode || null,
+    unitNum,
+    displayTitle,
+    sortOrder: catLower === 'syllabus' ? -1 : (unitNum || 50)
+  };
+}
+
 const files = walk(pdfRoot);
 const globalSearchIndex = [];
 
@@ -123,50 +276,52 @@ function generateSyllabus() {
     const side = readSidecar(full);
 
     const baseTitle = (side && side.title) || titleGuess || filename;
-    
-    // Construct readable Title based on Major/Minor, SEC/IKS, and Unit for Global Search
-    let searchDisplayTitle = courseType || "General";
-    if (unitType) searchDisplayTitle += ` • ${unitType}`;
-    
-    if (unitName) {
-      let cleanUnitName = unitName.replace(/_/g, ' ');
-      if (courseType && cleanUnitName.toLowerCase().startsWith(courseType.toLowerCase())) {
-         searchDisplayTitle = cleanUnitName;
-         if (unitType) searchDisplayTitle += ` • ${unitType}`;
-      } else {
-         // Avoid double "Unit Unit 1", just in case
-         let displayUnit = cleanUnitName.toLowerCase().startsWith('unit') ? cleanUnitName : `Unit ${cleanUnitName}`;
-         searchDisplayTitle += ` • ${displayUnit}`;
-      }
-    }
-    
-    searchDisplayTitle += ` — ${baseTitle}`;
+    const parsedGroup = parseSyllabusGroup({
+      semKey,
+      subject,
+      courseType,
+      unitType,
+      category,
+      unitName,
+      filename,
+      side
+    });
+
+    const searchDisplayTitle = parsedGroup.displayTitle
+      ? `${parsedGroup.displayTitle} — ${baseTitle}`
+      : baseTitle;
 
     const entry = {
       title: baseTitle,
       file: rel.replace(/^\/+/, ''), // relative path
       description: (side && side.description) || ''
     };
-    
+    if (parsedGroup.courseCode) entry.courseCode = parsedGroup.courseCode;
+
     // Add specifically styled title to global search index
     addToGlobalIndex({ ...entry, title: searchDisplayTitle }, category || 'Notes', semKey, subject);
 
     if (!syllabusData[semKey]) syllabusData[semKey] = {};
     if (!syllabusData[semKey][subject]) syllabusData[semKey][subject] = {};
 
-    // Create a unique key for grouping
+    // Create a unique key for grouping (separates different Course Codes & Units cleanly)
     const catStr = category || '';
     const ctStr = courseType || '';
     const utStr = unitType || 'REGULAR';
+    const ccStr = parsedGroup.courseCode || 'ALL';
     const unStr = unitName || 'GENERAL';
-    const unitKey = `${ctStr}:::${utStr}:::${catStr}:::${unStr}`;
+    const unitKey = `${ctStr}:::${utStr}:::${ccStr}:::${catStr}:::${parsedGroup.displayTitle}:::${unStr}`;
 
     if (!syllabusData[semKey][subject][unitKey]) {
       syllabusData[semKey][subject][unitKey] = {
         courseType: courseType,
+        courseCode: parsedGroup.courseCode,
         unitType: unitType,
         category: category,
         unitName: unitName,
+        unitNum: parsedGroup.unitNum,
+        sortOrder: parsedGroup.sortOrder,
+        displayTitle: parsedGroup.displayTitle,
         materials: []
       };
     }
@@ -195,61 +350,40 @@ function generateSyllabus() {
           return a.title.localeCompare(b.title);
         });
 
-        // Construct a clean, readable Title (e.g., "SEC • Botany Unit 1" or "Major Unit 1")
-        let typeStr = uData.unitType || uData.courseType || "";
-        if (uData.unitType && uData.courseType && ['SEC', 'IKS', 'VAC'].includes(uData.unitType.toUpperCase())) {
-            typeStr = `${uData.courseType} • ${uData.unitType}`;
-        }
-        let displayTitle = "";
-
-        if (uData.category.toLowerCase() === 'syllabus') {
-            displayTitle = typeStr ? `${typeStr} Syllabus` : "Syllabus";
-        } else if (uData.category.toLowerCase() === 'notes') {
-            if (uData.unitName) {
-                const cleanUnitName = uData.unitName.replace(/_/g, ' ');
-                // For general subjects, always prepend the typeStr (Associated Subject • SEC)
-                if (uData.unitType && ['SEC', 'IKS', 'VAC'].includes(uData.unitType.toUpperCase())) {
-                    displayTitle = `${typeStr} — ${cleanUnitName}`;
-                } else if (cleanUnitName.toLowerCase().includes("major") || cleanUnitName.toLowerCase().startsWith("unit")) {
-                    // If it's a designated unit (Major 1/2) or already starts with "Unit", use it directly
-                    // This prevents "Major Unit 1" and favors just "Unit 1" for regular units.
-                    displayTitle = cleanUnitName;
-                } else {
-                    displayTitle = typeStr ? `${typeStr} ${cleanUnitName}` : cleanUnitName;
-                }
-            } else {
-                displayTitle = typeStr ? `${typeStr} Notes` : "Notes";
-            }
-        } else {
-            displayTitle = typeStr ? `${typeStr} ${uData.category}` : uData.category;
-        }
-
         return {
-          // Pass empty unit/category so the frontend falls back strictly on our generated title
-          unit: 0, 
-          category: '', 
-          title: displayTitle,
-          courseType: uData.courseType, // Add raw fields for custom sorting
+          unit: uData.unitNum || 0,
+          category: '',
+          title: uData.displayTitle,
+          courseType: uData.courseType,
+          courseCode: uData.courseCode || null,
+          sortOrder: uData.sortOrder,
           materials: materials
         };
       });
 
-      // Sort logic for grouped units
+      // Sort logic for grouped units: CourseType -> CourseCode -> Syllabus -> Unit 1..4 -> General
       unitsList.sort((a, b) => {
-        // Sort by CourseType first
         const cA = a.courseType || '';
         const cB = b.courseType || '';
         if (cA !== cB) return cA.localeCompare(cB);
 
-        // Prioritize Syllabus at the top within the same CourseType
-        const aIsSyllabus = a.title.toLowerCase().includes('syllabus');
-        const bIsSyllabus = b.title.toLowerCase().includes('syllabus');
-        if (aIsSyllabus && !bIsSyllabus) return -1;
-        if (bIsSyllabus && !aIsSyllabus) return 1;
+        const ccA = a.courseCode || '';
+        const ccB = b.courseCode || '';
+        if (ccA !== ccB) {
+          if (!ccA) return -1;
+          if (!ccB) return 1;
+          return ccA.localeCompare(ccB, undefined, { numeric: true, sensitivity: 'base' });
+        }
 
-        // Then naturally by our generated title
+        if ((a.sortOrder ?? 50) !== (b.sortOrder ?? 50)) {
+          return (a.sortOrder ?? 50) - (b.sortOrder ?? 50);
+        }
+
         return a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' });
       });
+
+      // Remove internal sortOrder field before writing JSON
+      unitsList.forEach(u => { delete u.sortOrder; });
 
       return {
         subject: subjName,
@@ -324,9 +458,11 @@ function generatePapers() {
     }
 
     const filename = path.basename(full);
+    const semNum = parseInt(semKey.replace(/\D/g, ''), 10);
     const year = extractYear(filename);
     const titleGuess = cleanTitle(filename);
     const side = readSidecar(full);
+    const courseCode = (side && side.courseCode) || extractCourseCodeFromName(filename, semNum);
     
     // Construct a clean, readable Title (e.g., "Major — Physics 201" or "Physics • SEC — ...")
     let typeStr = unitType || courseType || "";
@@ -346,6 +482,7 @@ function generatePapers() {
       subject: (side && side.subject) || subject,
       title: (side && side.title) || displayTitle,
       courseType: courseType, // Store raw course type for robust filtering
+      courseCode: courseCode || null,
       unitType: unitType,
       year: (side && side.year) || year,
       file: rel.replace(/^\/+/, ''),
