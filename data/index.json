@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T08:54:24.626Z",
+  "generatedAt": "2026-12-21T15:16:47.498Z",
   "siteBase": "https://harshx091.github.io/Exam_Papers",
   "dataFiles": [
     {
@@ -1168,6 +1168,17 @@
     {
       "sem": "6",
       "subject": "Physics",
+      "unit": 4,
+      "unitTitle": "601 (Major 1) — Unit 4",
+      "courseType": "Major",
+      "materialTitle": "Molecular spectroscopy unit-4 601",
+      "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_4/Molecular spectroscopy unit-4 601.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_4/Molecular%20spectroscopy%20unit-4%20601.pdf",
+      "description": null
+    },
+    {
+      "sem": "6",
+      "subject": "Physics",
       "unit": 3,
       "unitTitle": "601A (Major 2) — Unit 3",
       "courseType": "Major",
@@ -1336,22 +1347,22 @@
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "301 (Major 1) — Unit 1 Thermodynamics — thermodynamics sem 3",
+      "title": "301 (Major 1) — Unit 1 Thermodynamics — Thermodynamics Unit1 Revision",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf",
+      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
       "description": null
     },
     {
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "301 (Major 1) — Unit 1 Thermodynamics — Thermodynamics Unit1 Revision",
+      "title": "301 (Major 1) — Unit 1 Thermodynamics — thermodynamics sem 3",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
+      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf",
       "description": null
     },
     {
@@ -1468,22 +1479,22 @@
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "301A (Major 2) — Unit 4 Electronics — part 1 electronics",
+      "title": "301A (Major 2) — Unit 4 Electronics — Transistor Biasing and Stabilization",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/part_1_electronics.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/part_1_electronics.pdf",
+      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
       "description": null
     },
     {
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "301A (Major 2) — Unit 4 Electronics — Transistor Biasing and Stabilization",
+      "title": "301A (Major 2) — Unit 4 Electronics — part 1 electronics",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
+      "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/part_1_electronics.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/part_1_electronics.pdf",
       "description": null
     },
     {
@@ -1831,22 +1842,22 @@
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "401A (Major 2) — Unit 3 — h-Parameters sem 4 Electronbics",
+      "title": "401A (Major 2) — Unit 3 — SY Solidstate Devices- UJT SCR",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/h-Parameters_sem_4_Electronbics.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/h-Parameters_sem_4_Electronbics.pdf",
+      "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf",
       "description": null
     },
     {
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "401A (Major 2) — Unit 3 — SY Solidstate Devices- UJT SCR",
+      "title": "401A (Major 2) — Unit 3 — h-Parameters sem 4 Electronbics",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/SY_Solidstate_Devices-_UJT_SCR...pdf",
+      "file": "pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/h-Parameters_sem_4_Electronbics.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_4/Physics/Major/Notes/Major_2_-_Unit_3/h-Parameters_sem_4_Electronbics.pdf",
       "description": null
     },
     {
@@ -2139,17 +2150,6 @@
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "501 (Major 1) — Unit 2 — Text-Book-of-Quantum-Mechanics-M-Mathews-Venkatesan-U3-General formalism of Wave Mechanics",
-      "courseType": null,
-      "unitType": null,
-      "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/Text-Book-of-Quantum-Mechanics-M-Mathews-Venkatesan-U3-General_formalism_of_Wave_Mechanics.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/Text-Book-of-Quantum-Mechanics-M-Mathews-Venkatesan-U3-General_formalism_of_Wave_Mechanics.pdf",
-      "description": null
-    },
-    {
-      "sem": null,
-      "subject": "Physics",
-      "year": null,
       "title": "501 (Major 1) — Unit 2 — TY Drudes Model F D",
       "courseType": null,
       "unitType": null,
@@ -2161,11 +2161,11 @@
       "sem": null,
       "subject": "Physics",
       "year": null,
-      "title": "501 (Major 1) — Unit 3 — sem 5 Unit-3b plasma",
+      "title": "501 (Major 1) — Unit 2 — Text-Book-of-Quantum-Mechanics-M-Mathews-Venkatesan-U3-General formalism of Wave Mechanics",
       "courseType": null,
       "unitType": null,
-      "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf",
-      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf",
+      "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/Text-Book-of-Quantum-Mechanics-M-Mathews-Venkatesan-U3-General_formalism_of_Wave_Mechanics.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_2/Text-Book-of-Quantum-Mechanics-M-Mathews-Venkatesan-U3-General_formalism_of_Wave_Mechanics.pdf",
       "description": null
     },
     {
@@ -2188,6 +2188,17 @@
       "unitType": null,
       "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/Statistical_Mechanics_b_Statistical_Ensemble.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/Statistical_Mechanics_b_Statistical_Ensemble.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Physics",
+      "year": null,
+      "title": "501 (Major 1) — Unit 3 — sem 5 Unit-3b plasma",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Physics/Major/Notes/Major_1_-_Unit_3/sem_5_Unit-3b_plasma.pdf",
       "description": null
     },
     {
@@ -2243,6 +2254,17 @@
       "unitType": null,
       "file": "pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Physics",
+      "year": null,
+      "title": "601 (Major 1) — Unit 4 — Molecular spectroscopy unit-4 601",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_4/Molecular spectroscopy unit-4 601.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_4/Molecular%20spectroscopy%20unit-4%20601.pdf",
       "description": null
     },
     {
@@ -4365,6 +4387,10 @@
     {
       "path": "pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf"
+    },
+    {
+      "path": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_4/Molecular spectroscopy unit-4 601.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_4/Molecular%20spectroscopy%20unit-4%20601.pdf"
     },
     {
       "path": "pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical physics-Unit1-referencebook.pdf",

@@ -33,6 +33,21 @@
         ]
       },
       {
+        "unit": 4,
+        "category": "",
+        "title": "601 (Major 1) — Unit 4",
+        "courseType": "Major",
+        "courseCode": "601",
+        "materials": [
+          {
+            "title": "Molecular spectroscopy unit-4 601",
+            "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_4/Molecular spectroscopy unit-4 601.pdf",
+            "description": "",
+            "courseCode": "601"
+          }
+        ]
+      },
+      {
         "unit": 3,
         "category": "",
         "title": "601A (Major 2) — Unit 3",
