@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T15:16:47.498Z",
+  "generatedAt": "2026-12-21T15:25:25.946Z",
   "siteBase": "https://harshx091.github.io/Exam_Papers",
   "dataFiles": [
     {
@@ -1186,6 +1186,17 @@
       "file": "pdfs/Sem_6/Physics/Major/Notes/Major_2_-_Unit_3/Document from Aesha Pandya-1.PDF",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/Major_2_-_Unit_3/Document%20from%20Aesha%20Pandya-1.PDF",
       "description": null
+    },
+    {
+      "sem": "6",
+      "subject": "Physics",
+      "unit": 4,
+      "unitTitle": "601A (Major 2) — Unit 4",
+      "courseType": "Major",
+      "materialTitle": "Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir",
+      "file": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor%20Oscillator%20Sinusoidal%20TY-PHY%20by%20Jatin%20Sir.pdf",
+      "description": null
     }
   ],
   "papers": [
@@ -2254,6 +2265,17 @@
       "unitType": null,
       "file": "pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Physics",
+      "year": null,
+      "title": "601A (Major 2) — Unit 4 — Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor%20Oscillator%20Sinusoidal%20TY-PHY%20by%20Jatin%20Sir.pdf",
       "description": null
     },
     {
@@ -4387,6 +4409,10 @@
     {
       "path": "pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf"
+    },
+    {
+      "path": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor%20Oscillator%20Sinusoidal%20TY-PHY%20by%20Jatin%20Sir.pdf"
     },
     {
       "path": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_4/Molecular spectroscopy unit-4 601.pdf",

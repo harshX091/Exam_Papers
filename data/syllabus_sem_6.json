@@ -61,6 +61,21 @@
             "courseCode": "601A"
           }
         ]
+      },
+      {
+        "unit": 4,
+        "category": "",
+        "title": "601A (Major 2) — Unit 4",
+        "courseType": "Major",
+        "courseCode": "601A",
+        "materials": [
+          {
+            "title": "Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir",
+            "file": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir.pdf",
+            "description": "",
+            "courseCode": "601A"
+          }
+        ]
       }
     ]
   }
