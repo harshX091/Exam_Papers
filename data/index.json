@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T15:25:25.946Z",
+  "generatedAt": "2026-12-21T15:28:42.430Z",
   "siteBase": "https://harshx091.github.io/Exam_Papers",
   "dataFiles": [
     {
@@ -1193,6 +1193,17 @@
       "unit": 4,
       "unitTitle": "601A (Major 2) — Unit 4",
       "courseType": "Major",
+      "materialTitle": "Feedback Amplifier",
+      "file": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Feedback Amplifier.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Feedback%20Amplifier.pdf",
+      "description": null
+    },
+    {
+      "sem": "6",
+      "subject": "Physics",
+      "unit": 4,
+      "unitTitle": "601A (Major 2) — Unit 4",
+      "courseType": "Major",
       "materialTitle": "Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir",
       "file": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor%20Oscillator%20Sinusoidal%20TY-PHY%20by%20Jatin%20Sir.pdf",
@@ -2265,6 +2276,17 @@
       "unitType": null,
       "file": "pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Physics",
+      "year": null,
+      "title": "601A (Major 2) — Unit 4 — Feedback Amplifier",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Feedback Amplifier.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Feedback%20Amplifier.pdf",
       "description": null
     },
     {
@@ -4409,6 +4431,10 @@
     {
       "path": "pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_5/Sec/Physics/Syllabus/SEC_Physics_506_Syllabus.pdf"
+    },
+    {
+      "path": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Feedback Amplifier.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Feedback%20Amplifier.pdf"
     },
     {
       "path": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir.pdf",
