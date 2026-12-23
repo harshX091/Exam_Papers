@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T15:28:42.430Z",
+  "generatedAt": "2026-12-23T14:17:52.225Z",
   "siteBase": "https://harshx091.github.io/Exam_Papers",
   "dataFiles": [
     {
@@ -1160,6 +1160,17 @@
       "unit": 1,
       "unitTitle": "601 (Major 1) — Unit 1",
       "courseType": "Major",
+      "materialTitle": "BSc6 Major601 U1 Mathematical Physics",
+      "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/BSc6 Major601 U1 Mathematical Physics.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/BSc6%20Major601%20U1%20Mathematical%20Physics.pdf",
+      "description": null
+    },
+    {
+      "sem": "6",
+      "subject": "Physics",
+      "unit": 1,
+      "unitTitle": "601 (Major 1) — Unit 1",
+      "courseType": "Major",
       "materialTitle": "Mathematical physics-Unit1-referencebook",
       "file": "pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical physics-Unit1-referencebook.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical%20physics-Unit1-referencebook.pdf",
@@ -2298,6 +2309,17 @@
       "unitType": null,
       "file": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor%20Oscillator%20Sinusoidal%20TY-PHY%20by%20Jatin%20Sir.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Physics",
+      "year": null,
+      "title": "601 (Major 1) — Unit 1 — BSc6 Major601 U1 Mathematical Physics",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/BSc6 Major601 U1 Mathematical Physics.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/BSc6%20Major601%20U1%20Mathematical%20Physics.pdf",
       "description": null
     },
     {
@@ -4439,6 +4461,10 @@
     {
       "path": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor%20Oscillator%20Sinusoidal%20TY-PHY%20by%20Jatin%20Sir.pdf"
+    },
+    {
+      "path": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/BSc6 Major601 U1 Mathematical Physics.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/BSc6%20Major601%20U1%20Mathematical%20Physics.pdf"
     },
     {
       "path": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_4/Molecular spectroscopy unit-4 601.pdf",

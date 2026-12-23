@@ -25,6 +25,21 @@
         "courseCode": "601",
         "materials": [
           {
+            "title": "BSc6 Major601 U1 Mathematical Physics",
+            "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/BSc6 Major601 U1 Mathematical Physics.pdf",
+            "description": "",
+            "courseCode": "601"
+          }
+        ]
+      },
+      {
+        "unit": 1,
+        "category": "",
+        "title": "601 (Major 1) — Unit 1",
+        "courseType": "Major",
+        "courseCode": "601",
+        "materials": [
+          {
             "title": "Mathematical physics-Unit1-referencebook",
             "file": "pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical physics-Unit1-referencebook.pdf",
             "description": "",
