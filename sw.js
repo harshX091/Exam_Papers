@@ -1,4 +1,4 @@
-const CACHE_NAME = 'semester-notes-v1';
+const CACHE_NAME = 'semester-notes-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -40,7 +40,7 @@ self.addEventListener('fetch', (event) => {
 
   const isDynamic =
     req.mode === 'navigate' ||
-    /\.html$/i.test(url.pathname) ||
+    /\.(?:html|js|css)$/i.test(url.pathname) ||
     /\/data\/.+\.json$/i.test(url.pathname);
 
   if (isDynamic) {

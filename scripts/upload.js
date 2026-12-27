@@ -782,6 +782,12 @@ Merging this PR will automatically publish the document and regenerate the site 
                                     syncCustomCourseCodeVisibility();
                                     populateUnitOptions();
                                     updatePreview();
+                                } else if (Array.from(courseCodeSelect.options).some(o => o.value === '__custom__')) {
+                                    courseCodeSelect.value = '__custom__';
+                                    syncCustomCourseCodeVisibility();
+                                    if (customCourseCodeInput) customCourseCodeInput.value = codeParam;
+                                    populateUnitOptions();
+                                    updatePreview();
                                 }
                             }
                         }

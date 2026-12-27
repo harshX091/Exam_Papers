@@ -470,7 +470,8 @@
       const p = new URLSearchParams();
       if (semNum) p.set('sem', semNum);
       if (subjectRaw) p.set('subject', subjectRaw);
-      if (courseTypeRaw) p.set('coursetype', courseTypeRaw);
+      const ct = extra.courseType || courseTypeRaw;
+      if (ct) p.set('coursetype', ct);
       const code = extra.courseCode || (activeCodeChip && activeCodeChip !== 'ALL' ? activeCodeChip : '');
       if (code) p.set('coursecode', code);
       if (category) p.set('category', category);
@@ -677,6 +678,7 @@
         const unitUploadA = document.createElement('a');
         unitUploadA.className = 'unit-upload-link';
         unitUploadA.href = buildUploadUrl(isSyllUnit ? 'Syllabus' : 'Notes', {
+          courseType: u.courseType,
           courseCode: u.courseCode,
           unit: u.unit
         });
