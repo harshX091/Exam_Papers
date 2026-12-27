@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Material Removal | Semester Notes</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=5">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="images/icon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#2563eb">
@@ -35,6 +35,15 @@
         .policy-card a {
             color: #1d4ed8;
             font-weight: 600;
+        }
+
+        [data-theme="dark"] .policy-card {
+            background: rgba(30, 58, 138, 0.22);
+            border-color: rgba(96, 165, 250, 0.35);
+        }
+        [data-theme="dark"] .policy-card strong,
+        [data-theme="dark"] .policy-card a {
+            color: #93c5fd;
         }
 
         .report-form {
@@ -68,10 +77,10 @@
         .form-group textarea {
             padding: 12px 14px;
             font-size: 0.98rem;
-            border: 1.5px solid rgba(0, 0, 0, 0.1);
+            border: 1.5px solid var(--input-border, rgba(0, 0, 0, 0.1));
             border-radius: 10px;
             outline: none;
-            background: #f8fafc;
+            background: var(--input-bg, #f8fafc);
             color: var(--text-main);
             width: 100%;
             font-family: var(--font-sans);
@@ -211,7 +220,16 @@
         }
 
         @media (max-width: 600px) {
-            .report-form {
+            [data-theme="dark"] .policy-card {
+            background: rgba(30, 58, 138, 0.22);
+            border-color: rgba(96, 165, 250, 0.35);
+        }
+        [data-theme="dark"] .policy-card strong,
+        [data-theme="dark"] .policy-card a {
+            color: #93c5fd;
+        }
+
+        .report-form {
                 padding: 1.35rem 1.1rem;
             }
         }
