@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>PDF Viewer</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="images/icon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#2563eb">
@@ -31,51 +31,6 @@
             position: relative;
         }
 
-        .viewer-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 6px 12px;
-            background: var(--card-bg, #ffffff);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.25);
-            font-size: 0.88rem;
-            min-height: 44px;
-            z-index: 10;
-        }
-        .viewer-bar-left,
-        .viewer-bar-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-        }
-        .viewer-title {
-            font-weight: 600;
-            color: var(--text-main, #1e293b);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 45vw;
-        }
-        .viewer-nav-btn {
-            appearance: none;
-            border: 1px solid rgba(148, 163, 184, 0.35);
-            background: transparent;
-            color: var(--text-main, #1e293b);
-            padding: 5px 10px;
-            border-radius: 7px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .viewer-nav-btn:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
         .viewer-body {
             flex: 1;
             width: 100%;
@@ -85,7 +40,7 @@
         .viewer-empty {
             padding: 2rem 1.5rem;
             text-align: center;
-            color: #475569;
+            color: var(--text-muted, #475569);
         }
 
         iframe {
@@ -100,17 +55,6 @@
 <body>
 
     <div class="viewer-page">
-        <div class="viewer-bar">
-            <div class="viewer-bar-left">
-                <a id="viewerBackBtn" class="viewer-nav-btn" href="index.html">⬅ Back</a>
-                <span id="viewerTitle" class="viewer-title">PDF Viewer</span>
-            </div>
-            <div class="viewer-bar-actions">
-                <button id="viewerBmBtn" type="button" class="bookmark-btn" title="Save bookmark">☆</button>
-                <button id="viewerPrevBtn" type="button" class="viewer-nav-btn" disabled>← Prev</button>
-                <button id="viewerNextBtn" type="button" class="viewer-nav-btn" disabled>Next →</button>
-            </div>
-        </div>
         <div class="viewer-body" id="viewerBody">
             <iframe id="pdfFrame" src="" title="Document Preview"></iframe>
         </div>
@@ -141,21 +85,6 @@
 
         const safeUrl = getSafeFileUrl(rawFile);
 
-        const backParams = new URLSearchParams();
-        if (sem) backParams.set('sem', sem);
-        if (subject) backParams.set('subject', subject);
-        if (courseType) backParams.set('coursetype', courseType);
-        const fallbackUrl = subject ? `pdfs.html?${backParams.toString()}` : 'index.html';
-
-        const backBtn = document.getElementById('viewerBackBtn');
-        const titleEl = document.getElementById('viewerTitle');
-        const bmBtn = document.getElementById('viewerBmBtn');
-        const prevBtn = document.getElementById('viewerPrevBtn');
-        const nextBtn = document.getElementById('viewerNextBtn');
-
-        if (backBtn) backBtn.href = fallbackUrl;
-        if (titleEl) titleEl.textContent = title || rawFile.split('/').pop() || 'PDF Viewer';
-
         if (safeUrl) {
             pdfFrame.src = safeUrl;
             document.title = title ? `${title} | PDF Viewer` : 'PDF Viewer';
@@ -169,45 +98,13 @@
                     sem,
                     courseType
                 });
-                const syncBm = (active) => {
-                    bmBtn.classList.toggle('active', active);
-                    bmBtn.textContent = active ? '★' : '☆';
-                    bmBtn.title = active ? 'Remove bookmark' : 'Save bookmark';
-                };
-                syncBm(SNBookmarks.isBookmarked(cleanRelFile));
-                bmBtn.addEventListener('click', () => {
-                    syncBm(SNBookmarks.toggleBookmark({
-                        file: cleanRelFile,
-                        title: title || cleanRelFile.split('/').pop(),
-                        subject,
-                        sem,
-                        courseType
-                    }));
-                });
             }
-
-            try {
-                const playlist = JSON.parse(sessionStorage.getItem('sn_viewer_playlist') || '[]');
-                const norm = s => decodeURIComponent(String(s || '')).replace(/^\/+/, '').toLowerCase();
-                const idx = playlist.findIndex(item => norm(item.file) === norm(cleanRelFile));
-                if (idx > 0) {
-                    prevBtn.disabled = false;
-                    prevBtn.addEventListener('click', () => {
-                        const target = playlist[idx - 1];
-                        const p = new URLSearchParams({ file: target.file, title: target.title || '', subject: target.subject || '', coursetype: target.courseType || '', sem: target.sem || '' });
-                        location.href = `viewer.html?${p.toString()}`;
-                    });
-                }
-                if (idx >= 0 && idx < playlist.length - 1) {
-                    nextBtn.disabled = false;
-                    nextBtn.addEventListener('click', () => {
-                        const target = playlist[idx + 1];
-                        const p = new URLSearchParams({ file: target.file, title: target.title || '', subject: target.subject || '', coursetype: target.courseType || '', sem: target.sem || '' });
-                        location.href = `viewer.html?${p.toString()}`;
-                    });
-                }
-            } catch {}
         } else {
+            const backParams = new URLSearchParams();
+            if (sem) backParams.set('sem', sem);
+            if (subject) backParams.set('subject', subject);
+            if (courseType) backParams.set('coursetype', courseType);
+            const fallbackUrl = subject ? `pdfs.html?${backParams.toString()}` : 'index.html';
             viewerBody.innerHTML = `
                 <div class="viewer-empty">
                     <p><strong>No valid PDF file was specified.</strong></p>

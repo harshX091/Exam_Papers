@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Subjects</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#2563eb">
@@ -91,11 +91,11 @@
         if (typeof GENERAL_SUBJECTS !== 'undefined' && GENERAL_SUBJECTS.includes(s)) {
             // skip coursetype for general subjects, show all sub-subjects together
             a.href = `pdfs.html?sem=${encodeURIComponent(sem)}&subject=${encodeURIComponent(s)}`;
-            a.innerHTML = `<strong>${displayName}</strong><div class="meta">View materials for ${displayName}</div>${badgeHtml}`;
+            a.innerHTML = `<div class="card-head"><strong>${displayName}</strong>${badgeHtml}</div><div class="meta">View materials for ${displayName}</div>`;
         } else {
             // link to coursetype page with semester & subject
             a.href = `coursetype.html?sem=${encodeURIComponent(sem)}&subject=${encodeURIComponent(s)}`;
-            a.innerHTML = `<strong>${displayName}</strong><div class="meta">Select course type for ${displayName}</div>${badgeHtml}`;
+            a.innerHTML = `<div class="card-head"><strong>${displayName}</strong>${badgeHtml}</div><div class="meta">Select course type for ${displayName}</div>`;
         }
         
         grid.appendChild(a);
