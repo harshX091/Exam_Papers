@@ -66,6 +66,34 @@
       background: var(--primary, #2563eb);
       color: #fff;
     }
+    .empty-unit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      margin: 0.55rem 0;
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      border-radius: 10px;
+      background: rgba(248, 250, 252, 0.7);
+      flex-wrap: wrap;
+    }
+    .empty-unit-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .empty-unit-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text-main, #1e293b);
+    }
+    .empty-unit-meta {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
     .empty-state {
       text-align: center;
       padding: 2rem 1rem;
@@ -162,6 +190,7 @@
 
   </main>
 
+  <script src="scripts/subjects.js?v=3"></script>
   <script>
     // Utility for tracking deleted files to prevent them from reappearing on refresh
     function getDeletedTitles() {
@@ -411,6 +440,8 @@
 
           if (!subjData) console.warn('Subject not found:', subject);
 
+          syllabusData = enrichWithMissingUnits(syllabusData);
+
           renderFilterChips();
           applyFilter(filterInput.value.trim());
         } else {
@@ -456,6 +487,77 @@
         </div>`;
         console.error(err);
       }
+    }
+
+    function formatCourseCodeHeading(code, ct, semNumber) {
+      if (/^\d01AIKS$/i.test(code)) return `${code} (Major 2 / IKS)`;
+      if (/^\d01A$/i.test(code)) return `${code} (Major 2)`;
+      if (/^\d01$/i.test(code)) return `${code} (${semNumber >= 3 ? 'Major 1' : 'Major'})`;
+      if (/^\d01([B-E])$/i.test(code)) return `${code} (Major ${code.slice(3).toUpperCase()})`;
+      if (/^\d02/i.test(code)) return `${code} (Minor)`;
+      if (/^\d03/i.test(code)) return `${code} (Multi)`;
+      if (/^\d04/i.test(code)) return `${code} (AEC)`;
+      if (/^\d07$/i.test(code)) return `${code} (Internship)`;
+      return ct ? `${code} (${ct})` : code;
+    }
+
+    function enrichWithMissingUnits(units) {
+      const list = Array.isArray(units) ? units.slice() : [];
+      if (typeof getCourseCodeOptions !== 'function' || typeof getUnitOptionsForSelection !== 'function') {
+        return list;
+      }
+
+      const { options } = getCourseCodeOptions(semNum, subjectRaw, courseTypeRaw);
+      if (!options || options.length === 0) return list;
+
+      const existingCodes = new Set(list.map(u => (u.courseCode || '').toUpperCase()).filter(Boolean));
+      const targetCodes = options
+        .map(o => o.code.toUpperCase())
+        .filter(code => {
+          if (existingCodes.has(code)) return true;
+          // Exclude optional electives / alternate codes unless already present
+          if (/^\d01[B-E]$/i.test(code)) return false;
+          if (/^\d03$/i.test(code) && courseTypeRaw && courseTypeRaw.toLowerCase() === 'minor') return false;
+          if (/^\d01AIKS$/i.test(code) && existingCodes.has(`${semNum}01A`)) return false;
+          if (/^(?:708|808)[AB]?$/i.test(code)) return false;
+          return true;
+        });
+
+      targetCodes.forEach(code => {
+        const unitOpts = getUnitOptionsForSelection(semNum, subjectRaw, courseTypeRaw, code);
+        unitOpts.forEach(opt => {
+          if (opt.value === 'General') return;
+          const uNum = parseInt(opt.value, 10);
+          if (Number.isNaN(uNum)) return;
+          const exists = list.some(u => (u.courseCode || '').toUpperCase() === code && Number(u.unit) === uNum);
+          if (!exists) {
+            list.push({
+              unit: uNum,
+              category: '',
+              title: `${formatCourseCodeHeading(code, courseTypeRaw, semNum)} — Unit ${uNum}`,
+              courseType: courseTypeRaw || '',
+              courseCode: code,
+              materials: [],
+              isEmptyPlaceholder: true
+            });
+          }
+        });
+      });
+
+      list.sort((a, b) => {
+        const ccA = a.courseCode || '';
+        const ccB = b.courseCode || '';
+        if (ccA !== ccB) {
+          if (!ccA) return -1;
+          if (!ccB) return 1;
+          return ccA.localeCompare(ccB, undefined, { numeric: true, sensitivity: 'base' });
+        }
+        const uA = a.unit === 0 ? -1 : (a.unit || 50);
+        const uB = b.unit === 0 ? -1 : (b.unit || 50);
+        return uA - uB;
+      });
+
+      return list;
     }
 
     function formatFileSize(bytes) {
@@ -657,6 +759,40 @@
       }
 
       units.forEach(u => {
+        if (u.isEmptyPlaceholder || !u.materials || u.materials.length === 0) {
+          const row = document.createElement('div');
+          row.className = 'empty-unit-row';
+
+          const left = document.createElement('div');
+          left.className = 'empty-unit-left';
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'empty-unit-title';
+          titleSpan.textContent = u.title || `Unit ${u.unit}`;
+
+          const metaSpan = document.createElement('span');
+          metaSpan.className = 'empty-unit-meta';
+          metaSpan.textContent = 'No notes yet';
+
+          left.appendChild(titleSpan);
+          left.appendChild(metaSpan);
+
+          const isSyllUnit = u.unit === 0 || (u.title || '').toLowerCase().includes('syllabus');
+          const unitUploadA = document.createElement('a');
+          unitUploadA.className = 'unit-upload-link';
+          unitUploadA.href = buildUploadUrl(isSyllUnit ? 'Syllabus' : 'Notes', {
+            courseType: u.courseType,
+            courseCode: u.courseCode,
+            unit: u.unit
+          });
+          unitUploadA.textContent = '＋ Upload';
+
+          row.appendChild(left);
+          row.appendChild(unitUploadA);
+          area.appendChild(row);
+          return;
+        }
+
         const uDiv = document.createElement('div');
         uDiv.className = 'unit-block';
         uDiv.style.marginBottom = '20px';
@@ -686,25 +822,18 @@
         h2.appendChild(unitUploadA);
         uDiv.appendChild(h2);
 
-        if (u.materials && u.materials.length > 0) {
-          u.materials.forEach(m => {
-            const filePath = encodeURI(String(m.file || '').replace(/^\/+/, ''));
-            const viewerLink = `viewer.html?file=${encodeURIComponent(filePath)}&title=${encodeURIComponent(m.title)}&subject=${encodeURIComponent(subject)}&coursetype=${encodeURIComponent(u.courseType || '')}&sem=${encodeURIComponent(semNum)}`;
-            const subMeta = [m.description || 'Syllabus / Notes', formatFileSize(m.size)].filter(Boolean).join(' • ');
-            uDiv.appendChild(createActionCard({
-              title: m.title,
-              subtitle: subMeta,
-              filePath,
-              viewerLink,
-              isSyllabus: true
-            }));
-          });
-        } else {
-          const d = document.createElement('div');
-          d.innerText = 'No materials listed.';
-          d.style.color = '#777';
-          uDiv.appendChild(d);
-        }
+        u.materials.forEach(m => {
+          const filePath = encodeURI(String(m.file || '').replace(/^\/+/, ''));
+          const viewerLink = `viewer.html?file=${encodeURIComponent(filePath)}&title=${encodeURIComponent(m.title)}&subject=${encodeURIComponent(subject)}&coursetype=${encodeURIComponent(u.courseType || '')}&sem=${encodeURIComponent(semNum)}`;
+          const subMeta = [m.description || 'Syllabus / Notes', formatFileSize(m.size)].filter(Boolean).join(' • ');
+          uDiv.appendChild(createActionCard({
+            title: m.title,
+            subtitle: subMeta,
+            filePath,
+            viewerLink,
+            isSyllabus: true
+          }));
+        });
 
         area.appendChild(uDiv);
       });
