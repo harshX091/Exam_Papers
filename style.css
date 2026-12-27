@@ -640,10 +640,12 @@ footer,
   justify-content: center;
   transition: all 0.15s ease;
 }
-.bookmark-btn:hover {
-  background: rgba(251, 191, 36, 0.2);
-  color: #d97706;
-  transform: scale(1.06);
+@media (hover: hover) and (pointer: fine) {
+  .bookmark-btn:hover {
+    background: rgba(251, 191, 36, 0.2);
+    color: #d97706;
+    transform: scale(1.06);
+  }
 }
 .bookmark-btn.active {
   color: #d97706;
@@ -841,9 +843,11 @@ footer,
   color: #94a3b8;
   background: rgba(148, 163, 184, 0.16);
 }
-[data-theme="dark"] .bookmark-btn:hover {
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.2);
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="dark"] .bookmark-btn:hover {
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.2);
+  }
 }
 [data-theme="dark"] .bookmark-btn.active {
   color: #fbbf24;
