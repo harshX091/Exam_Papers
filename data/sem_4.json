@@ -7,7 +7,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_4/English_Aec/General/Papers/External/English_AEC_404_External_2026.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 1343498
   },
   {
     "subject": "English Aec",
@@ -17,7 +18,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_4/English_Aec/General/Papers/Internal/English_AEC_404_Internal_2026.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 1392290
   },
   {
     "subject": "Physics",
@@ -27,7 +29,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_4/Physics/Major/Papers/External/Physics_401_External_2026.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 656942
   },
   {
     "subject": "Physics",
@@ -37,7 +40,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_4/Physics/Major/Papers/Internal/Physics_401_Internal_2026.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 655620
   },
   {
     "subject": "Physics",
@@ -47,7 +51,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_4/Physics/Major/Papers/Internal/Physics_401A_Internal_2026.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 581483
   },
   {
     "subject": "Chemistry",
@@ -57,7 +62,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_4/Chemistry/Minor/Papers/External/Chemistry_402_External_2026.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 577269
   },
   {
     "subject": "Chemistry",
@@ -67,7 +73,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_4/Chemistry/Minor/Papers/Internal/Chemistry_402_Internal_2026.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 442181
   },
   {
     "subject": "Sec",
@@ -77,7 +84,8 @@
     "unitType": "SEC",
     "year": 2026,
     "file": "pdfs/Sem_4/Sec/Physics/Papers/External/SEC_Physics_406_External_2026.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 522652
   },
   {
     "subject": "Sec",
@@ -87,7 +95,8 @@
     "unitType": "SEC",
     "year": 2026,
     "file": "pdfs/Sem_4/Sec/Physics/Papers/Internal/SEC_Physics_406_Internal_2026.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 419624
   },
   {
     "subject": "Vac",
@@ -97,7 +106,8 @@
     "unitType": "VAC",
     "year": 2026,
     "file": "pdfs/Sem_4/Vac/Physics/Papers/External/VAC_Physics_405_External_2026.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 508278
   },
   {
     "subject": "Vac",
@@ -107,7 +117,8 @@
     "unitType": "VAC",
     "year": 2026,
     "file": "pdfs/Sem_4/Vac/Physics/Papers/Internal/VAC_Physics_405_Internal_2026.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 441542
   },
   {
     "subject": "English Aec",
@@ -117,7 +128,8 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_4/English_Aec/General/Papers/External/English_AEC_404_External_2025.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 406507
   },
   {
     "subject": "Physics",
@@ -127,6 +139,7 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_4/Physics/Major/Papers/External/Physics_401A_External_2025.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 646134
   }
 ]

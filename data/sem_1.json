@@ -7,7 +7,8 @@
     "unitType": null,
     "year": 2024,
     "file": "pdfs/Sem_1/English_Aec/General/Papers/External/English_AEC_104_External_2024.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 551279
   },
   {
     "subject": "English Aec",
@@ -17,7 +18,8 @@
     "unitType": null,
     "year": 2024,
     "file": "pdfs/Sem_1/English_Aec/General/Papers/Internal/English_AEC_104_Internal_2024.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 626260
   },
   {
     "subject": "Physics",
@@ -27,7 +29,8 @@
     "unitType": null,
     "year": 2024,
     "file": "pdfs/Sem_1/Physics/Major/Papers/External/Physics_101_External_2024.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 380583
   },
   {
     "subject": "Physics",
@@ -37,7 +40,8 @@
     "unitType": null,
     "year": 2024,
     "file": "pdfs/Sem_1/Physics/Major/Papers/Internal/Physics_101_Internal_2024.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 423456
   },
   {
     "subject": "Chemistry",
@@ -47,7 +51,8 @@
     "unitType": null,
     "year": 2024,
     "file": "pdfs/Sem_1/Chemistry/Minor/Papers/External/Chemistry_102_External_2024.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 325914
   },
   {
     "subject": "Chemistry",
@@ -57,7 +62,8 @@
     "unitType": null,
     "year": 2024,
     "file": "pdfs/Sem_1/Chemistry/Minor/Papers/Internal/Chemistry_102_Internal_2024.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 312679
   },
   {
     "subject": "Zoology",
@@ -67,7 +73,8 @@
     "unitType": null,
     "year": 2024,
     "file": "pdfs/Sem_1/Zoology/Multi/Papers/Internal/Zoology_103_Internal_2024.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 243285
   },
   {
     "subject": "Iks",
@@ -77,7 +84,8 @@
     "unitType": "IKS",
     "year": 2024,
     "file": "pdfs/Sem_1/Iks/Physics/Papers/External/IKS_Physics_105_External_2024.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 202857
   },
   {
     "subject": "Iks",
@@ -87,7 +95,8 @@
     "unitType": "IKS",
     "year": 2024,
     "file": "pdfs/Sem_1/Iks/Physics/Papers/Internal/IKS_Physics_105_Internal_2024.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 208407
   },
   {
     "subject": "Sec",
@@ -97,7 +106,8 @@
     "unitType": "SEC",
     "year": 2024,
     "file": "pdfs/Sem_1/Sec/Physics/Papers/External/SEC_Physics_106_External_2024.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 304439
   },
   {
     "subject": "Sec",
@@ -107,7 +117,8 @@
     "unitType": "SEC",
     "year": 2024,
     "file": "pdfs/Sem_1/Sec/Physics/Papers/Internal/SEC_Physics_106_Internal_2024.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 187508
   },
   {
     "subject": "Computer Science",
@@ -117,7 +128,8 @@
     "unitType": null,
     "year": null,
     "file": "pdfs/Sem_1/Computer_Science/Major/Papers/External/ComputerScience_101_External.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 138955
   },
   {
     "subject": "Computer Science",
@@ -127,7 +139,8 @@
     "unitType": null,
     "year": null,
     "file": "pdfs/Sem_1/Computer_Science/Minor/Papers/External/ComputerScience_102_External.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 138955
   },
   {
     "subject": "Computer Science",
@@ -137,6 +150,7 @@
     "unitType": null,
     "year": null,
     "file": "pdfs/Sem_1/Computer_Science/Multi/Papers/External/ComputerScience_101_External_3004.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 711152
   }
 ]

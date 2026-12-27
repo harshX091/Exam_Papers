@@ -6,6 +6,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Papers</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#2563eb">
+  <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }</script>
   <style>
     .filter-chips {
       display: flex;
@@ -40,6 +44,27 @@
       padding-bottom: 0.45rem;
       border-bottom: 2px solid rgba(148, 163, 184, 0.25);
       font-size: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .unit-upload-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary, #2563eb);
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .unit-upload-link:hover {
+      background: var(--primary, #2563eb);
+      color: #fff;
     }
     .empty-state {
       text-align: center;
@@ -433,13 +458,25 @@
       }
     }
 
-    function buildUploadUrl(category) {
+    function formatFileSize(bytes) {
+      if (!bytes || typeof bytes !== 'number' || bytes <= 0) return '';
+      if (bytes < 1024) return `${bytes} B`;
+      const kb = bytes / 1024;
+      if (kb < 1024) return `${kb.toFixed(0)} KB`;
+      return `${(kb / 1024).toFixed(1)} MB`;
+    }
+
+    function buildUploadUrl(category, extra = {}) {
       const p = new URLSearchParams();
       if (semNum) p.set('sem', semNum);
       if (subjectRaw) p.set('subject', subjectRaw);
       if (courseTypeRaw) p.set('coursetype', courseTypeRaw);
-      if (activeCodeChip && activeCodeChip !== 'ALL') p.set('coursecode', activeCodeChip);
+      const code = extra.courseCode || (activeCodeChip && activeCodeChip !== 'ALL' ? activeCodeChip : '');
+      if (code) p.set('coursecode', code);
       if (category) p.set('category', category);
+      if (extra.unit !== undefined && extra.unit !== null && extra.unit !== 0 && category === 'Notes') {
+        p.set('unit', String(extra.unit));
+      }
       return `upload.html?${p.toString()}`;
     }
 
@@ -597,7 +634,7 @@
       items.forEach(p => {
         const filePath = encodeURI(String(p.file || '').replace(/^\/+/, ''));
         const viewerLink = `viewer.html?file=${encodeURIComponent(filePath)}&title=${encodeURIComponent(p.title)}&subject=${encodeURIComponent(p.subject)}&coursetype=${encodeURIComponent(p.courseType || '')}&sem=${encodeURIComponent(semNum)}`;
-        const metaParts = [p.subject, p.courseCode, p.year, p.description].filter(Boolean).join(' • ');
+        const metaParts = [p.subject, p.courseCode, p.year, p.description, formatFileSize(p.size)].filter(Boolean).join(' • ');
         area.appendChild(createActionCard({
           title: p.title,
           subtitle: metaParts,
@@ -624,24 +661,37 @@
         uDiv.style.marginBottom = '20px';
 
         const h2 = document.createElement('h2');
+        const h2Title = document.createElement('span');
         if (u.title) {
-          h2.innerText = u.title;
+          h2Title.innerText = u.title;
         } else if (u.unit === 0) {
-          h2.innerText = 'Syllabus';
+          h2Title.innerText = 'Syllabus';
         } else if (u.category) {
-          h2.innerText = `${u.category} — Unit ${u.unit}`;
+          h2Title.innerText = `${u.category} — Unit ${u.unit}`;
         } else {
-          h2.innerText = `Unit ${u.unit}`;
+          h2Title.innerText = `Unit ${u.unit}`;
         }
+        h2.appendChild(h2Title);
+
+        const isSyllUnit = u.unit === 0 || (u.title || '').toLowerCase().includes('syllabus');
+        const unitUploadA = document.createElement('a');
+        unitUploadA.className = 'unit-upload-link';
+        unitUploadA.href = buildUploadUrl(isSyllUnit ? 'Syllabus' : 'Notes', {
+          courseCode: u.courseCode,
+          unit: u.unit
+        });
+        unitUploadA.textContent = '＋ Upload';
+        h2.appendChild(unitUploadA);
         uDiv.appendChild(h2);
 
         if (u.materials && u.materials.length > 0) {
           u.materials.forEach(m => {
             const filePath = encodeURI(String(m.file || '').replace(/^\/+/, ''));
             const viewerLink = `viewer.html?file=${encodeURIComponent(filePath)}&title=${encodeURIComponent(m.title)}&subject=${encodeURIComponent(subject)}&coursetype=${encodeURIComponent(u.courseType || '')}&sem=${encodeURIComponent(semNum)}`;
+            const subMeta = [m.description || 'Syllabus / Notes', formatFileSize(m.size)].filter(Boolean).join(' • ');
             uDiv.appendChild(createActionCard({
               title: m.title,
-              subtitle: m.description || 'Syllabus / Notes',
+              subtitle: subMeta,
               filePath,
               viewerLink,
               isSyllabus: true

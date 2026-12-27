@@ -12,7 +12,8 @@
           {
             "title": "BSC SEMESTER-1 NEP2020 PhyMJ",
             "file": "pdfs/Sem_1/Physics/Major/Syllabus/BSC_SEMESTER-1_NEP2020_PhyMJ_.pdf",
-            "description": ""
+            "description": "",
+            "size": 140475
           }
         ]
       },
@@ -25,8 +26,9 @@
         "materials": [
           {
             "title": "MathematicalPhysics101U1",
-            "file": "pdfs/Sem_1/Physics/Major/Notes/Major_1_-_Unit_1/MathematicalPhysics101U1.pdf",
+            "file": "pdfs/Sem_1/Physics/Major/Notes/101_-_Unit_1/MathematicalPhysics101U1.pdf",
             "description": "",
+            "size": 21737453,
             "courseCode": "101"
           }
         ]
@@ -40,8 +42,9 @@
         "materials": [
           {
             "title": "Thermodynamics fy B Sc",
-            "file": "pdfs/Sem_1/Physics/Major/Notes/Major_1_-_Unit_2/Thermodynamics_fy_B.Sc..pdf",
+            "file": "pdfs/Sem_1/Physics/Major/Notes/101_-_Unit_2/Thermodynamics_fy_B.Sc..pdf",
             "description": "",
+            "size": 29670728,
             "courseCode": "101"
           }
         ]
@@ -55,8 +58,9 @@
         "materials": [
           {
             "title": "SEM-1",
-            "file": "pdfs/Sem_1/Physics/Major/Notes/Major_1_-_Unit_3/SEM-1.pdf",
+            "file": "pdfs/Sem_1/Physics/Major/Notes/101_-_Unit_3/SEM-1.pdf",
             "description": "",
+            "size": 1208806,
             "courseCode": "101"
           }
         ]
@@ -70,8 +74,9 @@
         "materials": [
           {
             "title": "1st part Half wave Rectifier",
-            "file": "pdfs/Sem_1/Physics/Major/Notes/Major_1_-_Unit_4/1st_part_Half_wave_Rectifier.pdf",
+            "file": "pdfs/Sem_1/Physics/Major/Notes/101_-_Unit_4/1st_part_Half_wave_Rectifier.pdf",
             "description": "",
+            "size": 6494182,
             "courseCode": "101"
           }
         ]

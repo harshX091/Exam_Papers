@@ -11,14 +11,16 @@
         "materials": [
           {
             "title": "thermodynamics sem 3",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301_-_Unit_1_Thermodynamics/thermodynamics_sem_3.pdf",
             "description": "",
+            "size": 18151867,
             "courseCode": "301"
           },
           {
             "title": "Thermodynamics Unit1 Revision",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301_-_Unit_1_Thermodynamics/Thermodynamics_Unit1_Revision.pdf",
             "description": "",
+            "size": 2379,
             "courseCode": "301"
           }
         ]
@@ -32,20 +34,23 @@
         "materials": [
           {
             "title": "Modern Physics",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_2_Modern_Physics/Modern_Physics.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301_-_Unit_2_Modern_Physics/Modern_Physics.pdf",
             "description": "",
+            "size": 11595572,
             "courseCode": "301"
           },
           {
             "title": "Modern Physics 1D schrodinger equation",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_2_Modern_Physics/Modern_Physics_1D_schrodinger_equation.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301_-_Unit_2_Modern_Physics/Modern_Physics_1D_schrodinger_equation.pdf",
             "description": "",
+            "size": 3865222,
             "courseCode": "301"
           },
           {
             "title": "Modern Physics Franck-Herts-Experiment",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_2_Modern_Physics/Modern_Physics_Franck-Herts-Experiment.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301_-_Unit_2_Modern_Physics/Modern_Physics_Franck-Herts-Experiment.pdf",
             "description": "",
+            "size": 2501382,
             "courseCode": "301"
           }
         ]
@@ -59,20 +64,23 @@
         "materials": [
           {
             "title": "Crystal Structure - SRS",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_4_Solid_State_Physics/Crystal_Structure_-_SRS.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301_-_Unit_4_Solid_State_Physics/Crystal_Structure_-_SRS.pdf",
             "description": "",
+            "size": 3165797,
             "courseCode": "301"
           },
           {
             "title": "Crystal Structure 2",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_4_Solid_State_Physics/Crystal_Structure_2.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301_-_Unit_4_Solid_State_Physics/Crystal_Structure_2.pdf",
             "description": "",
+            "size": 3522478,
             "courseCode": "301"
           },
           {
             "title": "Crystal Structure-JJP",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_1_-_Unit_4_Solid_State_Physics/Crystal_Structure-JJP.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301_-_Unit_4_Solid_State_Physics/Crystal_Structure-JJP.pdf",
             "description": "",
+            "size": 718479,
             "courseCode": "301"
           }
         ]
@@ -86,14 +94,16 @@
         "materials": [
           {
             "title": "Dielectric",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_1_Electrostatics_Magnetostatics/Dielectric.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301A_-_Unit_1_Electrostatics_Magnetostatics/Dielectric.pdf",
             "description": "",
+            "size": 2096556,
             "courseCode": "301A"
           },
           {
             "title": "Magnetostatics",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_1_Electrostatics_Magnetostatics/Magnetostatics.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301A_-_Unit_1_Electrostatics_Magnetostatics/Magnetostatics.pdf",
             "description": "",
+            "size": 3615913,
             "courseCode": "301A"
           }
         ]
@@ -107,8 +117,9 @@
         "materials": [
           {
             "title": "optics-huma",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_2_Optics_Fraunhoffer_Diffraction/optics-huma.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301A_-_Unit_2_Optics_Fraunhoffer_Diffraction/optics-huma.pdf",
             "description": "",
+            "size": 7014394,
             "courseCode": "301A"
           }
         ]
@@ -122,8 +133,9 @@
         "materials": [
           {
             "title": "Sem3 Major Physics 301A Unit3 Fermat Polarization",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_3_Farmat_Principle/Sem3_Major_Physics_301A_Unit3_Fermat_Polarization.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301A_-_Unit_3_Farmat_Principle/Sem3_Major_Physics_301A_Unit3_Fermat_Polarization.pdf",
             "description": "",
+            "size": 5367510,
             "courseCode": "301A"
           }
         ]
@@ -137,14 +149,16 @@
         "materials": [
           {
             "title": "part 1 electronics",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/part_1_electronics.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301A_-_Unit_4_Electronics/part_1_electronics.pdf",
             "description": "",
+            "size": 3216041,
             "courseCode": "301A"
           },
           {
             "title": "Transistor Biasing and Stabilization",
-            "file": "pdfs/Sem_3/Physics/Major/Notes/Major_2_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
+            "file": "pdfs/Sem_3/Physics/Major/Notes/301A_-_Unit_4_Electronics/Transistor_Biasing_and_Stabilization.pdf",
             "description": "",
+            "size": 10382695,
             "courseCode": "301A"
           }
         ]

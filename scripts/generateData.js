@@ -294,7 +294,8 @@ function generateSyllabus() {
     const entry = {
       title: baseTitle,
       file: rel.replace(/^\/+/, ''), // relative path
-      description: (side && side.description) || ''
+      description: (side && side.description) || '',
+      size: fs.statSync(full).size
     };
     if (parsedGroup.courseCode) entry.courseCode = parsedGroup.courseCode;
 
@@ -486,7 +487,8 @@ function generatePapers() {
       unitType: unitType,
       year: (side && side.year) || year,
       file: rel.replace(/^\/+/, ''),
-      description: description
+      description: description,
+      size: fs.statSync(full).size
     };
     addToGlobalIndex(entry, 'Papers', semKey, subject);
 
@@ -546,7 +548,8 @@ function processLegacyPaper(full, rel, semKey, subject, grouped) {
       title: (side && side.title) || titleGuess || filename,
       year: (side && side.year) || year,
       file: rel.replace(/^\/+/, ''),
-      description: (side && side.description) || ''
+      description: (side && side.description) || '',
+      size: fs.statSync(full).size
     };
     addToGlobalIndex(entry, 'Papers', semKey, subject);
 

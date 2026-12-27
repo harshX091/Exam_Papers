@@ -757,6 +757,7 @@ Merging this PR will automatically publish the document and regenerate the site 
         const ctParam = (urlParams.get('coursetype') || '').replace(/_/g, ' ').trim();
         const codeParam = (urlParams.get('coursecode') || '').trim().toUpperCase();
         const catParam = (urlParams.get('category') || '').trim();
+        const unitParam = (urlParams.get('unit') || '').trim();
 
         if (semParam && Array.from(semesterSelect.options).some(o => o.value === semParam)) {
             semesterSelect.value = semParam;
@@ -794,6 +795,15 @@ Merging this PR will automatically publish the document and regenerate the site 
             if (catMatch) {
                 categorySelect.value = catMatch.value;
                 categorySelect.dispatchEvent(new Event('change'));
+            }
+        }
+
+        if (unitParam && categorySelect.value === 'Notes') {
+            const normalizedUnit = unitParam === '99' ? 'General' : unitParam;
+            const unitMatch = Array.from(unitNameInput.options).find(o => o.value.toLowerCase() === normalizedUnit.toLowerCase());
+            if (unitMatch) {
+                unitNameInput.value = unitMatch.value;
+                updatePreview();
             }
         }
     })();

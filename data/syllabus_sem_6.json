@@ -13,6 +13,7 @@
             "title": "Physics 601 Syllabus",
             "file": "pdfs/Sem_6/Physics/Major/Syllabus/Physics_601_Syllabus.pdf",
             "description": "",
+            "size": 1115006,
             "courseCode": "601"
           }
         ]
@@ -28,12 +29,14 @@
             "title": "BSc6 Major601 U1 Mathematical Physics",
             "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/BSc6 Major601 U1 Mathematical Physics.pdf",
             "description": "",
+            "size": 13031991,
             "courseCode": "601"
           },
           {
             "title": "Mathematical physics-Unit1-referencebook",
-            "file": "pdfs/Sem_6/Physics/Major/Notes/Major_1_-_Unit_1/Mathematical physics-Unit1-referencebook.pdf",
+            "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/Mathematical physics-Unit1-referencebook.pdf",
             "description": "",
+            "size": 3960109,
             "courseCode": "601"
           }
         ]
@@ -49,6 +52,7 @@
             "title": "Molecular spectroscopy unit-4 601",
             "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_4/Molecular spectroscopy unit-4 601.pdf",
             "description": "",
+            "size": 11038074,
             "courseCode": "601"
           }
         ]
@@ -62,8 +66,9 @@
         "materials": [
           {
             "title": "Document from Aesha Pandya-1",
-            "file": "pdfs/Sem_6/Physics/Major/Notes/Major_2_-_Unit_3/Document from Aesha Pandya-1.PDF",
+            "file": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_3/Document from Aesha Pandya-1.PDF",
             "description": "",
+            "size": 6125334,
             "courseCode": "601A"
           }
         ]
@@ -79,12 +84,14 @@
             "title": "Feedback Amplifier",
             "file": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Feedback Amplifier.pdf",
             "description": "",
+            "size": 1444523,
             "courseCode": "601A"
           },
           {
             "title": "Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir",
             "file": "pdfs/Sem_6/Physics/Major/Notes/601A_-_Unit_4/Transistor Oscillator Sinusoidal TY-PHY by Jatin Sir.pdf",
             "description": "",
+            "size": 7087924,
             "courseCode": "601A"
           }
         ]

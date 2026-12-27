@@ -7,7 +7,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_2/Physics/Major/Papers/External/Physics_201_External_2026.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 485094
   },
   {
     "subject": "English Aec",
@@ -17,7 +18,8 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_2/English_Aec/General/Papers/External/English_AEC_204_External_2025.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 626687
   },
   {
     "subject": "English Aec",
@@ -27,7 +29,8 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_2/English_Aec/General/Papers/Internal/English_AEC_204_Internal_2025.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 375371
   },
   {
     "subject": "Physics",
@@ -37,7 +40,8 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_2/Physics/Major/Papers/External/Physics_201_External_2025.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 416223
   },
   {
     "subject": "Physics",
@@ -47,7 +51,8 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_2/Physics/Major/Papers/Internal/Physics_201_Internal_2025.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 514349
   },
   {
     "subject": "Chemistry",
@@ -57,7 +62,8 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_2/Chemistry/Minor/Papers/External/Chemistry_202_External_2025.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 332118
   },
   {
     "subject": "Chemistry",
@@ -67,7 +73,8 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_2/Chemistry/Minor/Papers/Internal/Chemistry_202_Internal_2025.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 387023
   },
   {
     "subject": "Zoology",
@@ -77,7 +84,8 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_2/Zoology/Multi/Papers/External/Zoology_203_External_2025.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 416744
   },
   {
     "subject": "Zoology",
@@ -87,7 +95,8 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_2/Zoology/Multi/Papers/Internal/Zoology_203_Internal_2025.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 416748
   },
   {
     "subject": "Iks",
@@ -97,7 +106,8 @@
     "unitType": "IKS",
     "year": 2025,
     "file": "pdfs/Sem_2/Iks/Physics/Papers/Internal/IKS_Physics_205_Internal_2025.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 165948
   },
   {
     "subject": "Sec",
@@ -107,7 +117,8 @@
     "unitType": "SEC",
     "year": 2025,
     "file": "pdfs/Sem_2/Sec/Physics/Papers/External/SEC_Physics_206_External_2025.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 390829
   },
   {
     "subject": "Sec",
@@ -117,7 +128,8 @@
     "unitType": "SEC",
     "year": 2025,
     "file": "pdfs/Sem_2/Sec/Physics/Papers/Internal/SEC_Physics_206_Internal_2025.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 357442
   },
   {
     "subject": "Vac",
@@ -127,6 +139,7 @@
     "unitType": "VAC",
     "year": 2025,
     "file": "pdfs/Sem_2/Vac/Physics/Papers/Internal/VAC_Physics_205_Internal_2025.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 215706
   }
 ]

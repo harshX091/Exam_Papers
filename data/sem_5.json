@@ -7,7 +7,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501_External_2026.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 479884
   },
   {
     "subject": "Physics",
@@ -17,7 +18,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_5/Physics/Major/Papers/Internal/Physics_501_Internal_2026.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 516000
   },
   {
     "subject": "Physics",
@@ -27,7 +29,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501A_External_2026.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 443323
   },
   {
     "subject": "Physics",
@@ -37,7 +40,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_5/Physics/Major/Papers/Internal/Physics_501A_Internal_2026.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 625121
   },
   {
     "subject": "Chemistry",
@@ -47,7 +51,8 @@
     "unitType": null,
     "year": 2026,
     "file": "pdfs/Sem_5/Chemistry/Minor/Papers/Internal/Chemistry_502_Internal_2026.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 362464
   },
   {
     "subject": "Sec",
@@ -57,7 +62,8 @@
     "unitType": "SEC",
     "year": 2026,
     "file": "pdfs/Sem_5/Sec/Physics/Papers/External/SEC_Physics_506_External_2026.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 578173
   },
   {
     "subject": "Sec",
@@ -67,7 +73,8 @@
     "unitType": "SEC",
     "year": 2026,
     "file": "pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2026.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 295389
   },
   {
     "subject": "Physics",
@@ -77,7 +84,8 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501_External_2025.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 73886
   },
   {
     "subject": "Chemistry",
@@ -87,7 +95,8 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_5/Chemistry/Minor/Papers/External/Chemistry_502_External_2025.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 90683
   },
   {
     "subject": "Chemistry",
@@ -97,7 +106,8 @@
     "unitType": null,
     "year": 2025,
     "file": "pdfs/Sem_5/Chemistry/Minor/Papers/Internal/Chemistry_502_Internal_2025.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 90166
   },
   {
     "subject": "Sec",
@@ -107,7 +117,8 @@
     "unitType": "SEC",
     "year": 2025,
     "file": "pdfs/Sem_5/Sec/Physics/Papers/Internal/SEC_Physics_506_Internal_2025.pdf",
-    "description": "Internal"
+    "description": "Internal",
+    "size": 58774
   },
   {
     "subject": "Physics",
@@ -117,6 +128,7 @@
     "unitType": null,
     "year": null,
     "file": "pdfs/Sem_5/Physics/Major/Papers/External/Physics_501_External.pdf",
-    "description": "External"
+    "description": "External",
+    "size": 479884
   }
 ]
