@@ -19,6 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const yearGroup = document.getElementById('yearGroup');
     const examTypeGroup = document.getElementById('examTypeGroup');
     const unitGroup = document.getElementById('unitGroup');
+    const customTitleGroup = document.getElementById('customTitleGroup');
+    const customTitleInput = document.getElementById('customTitle');
     const yearInput = document.getElementById('year');
     const unitNameInput = document.getElementById('unitName');
     const unitHint = document.getElementById('unitHint');
@@ -49,6 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
             yearInput.setAttribute('required', 'required');
             examTypeGroup.style.display = 'flex';
             unitGroup.style.display = 'none';
+            if (customTitleGroup) customTitleGroup.style.display = 'none';
             unitNameInput.removeAttribute('required');
             unitNameInput.value = '';
         } else if (val === 'Syllabus') {
@@ -56,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
             yearInput.removeAttribute('required');
             examTypeGroup.style.display = 'none';
             unitGroup.style.display = 'none';
+            if (customTitleGroup) customTitleGroup.style.display = 'none';
             unitNameInput.removeAttribute('required');
             yearInput.value = '';
             unitNameInput.value = '';
@@ -64,6 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
             yearInput.removeAttribute('required');
             examTypeGroup.style.display = 'none';
             unitGroup.style.display = 'flex';
+            if (customTitleGroup) customTitleGroup.style.display = 'flex';
             unitNameInput.setAttribute('required', 'required');
             yearInput.value = '';
             populateUnitOptions();
@@ -451,6 +456,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!subject || !courseCode) return '';
 
         if (category === 'Notes') {
+            const customTitle = customTitleInput ? customTitleInput.value.trim() : '';
+            if (customTitle) {
+                const cleaned = customTitle
+                    .replace(/\.pdf$/i, '')
+                    .replace(/[^a-zA-Z0-9.\-_ ]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                if (cleaned) return `${cleaned}.pdf`;
+            }
             const fileInput = document.getElementById('pdfFile');
             if (fileInput && fileInput.files.length > 0) {
                 const preserved = fileInput.files[0].name
@@ -563,8 +577,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
     pdfFileInput.addEventListener('change', checkFileSize);
 
+    // Drag-and-drop support on the PDF input
+    pdfFileInput.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        pdfFileInput.classList.add('drag-over');
+    });
+    pdfFileInput.addEventListener('dragleave', () => {
+        pdfFileInput.classList.remove('drag-over');
+    });
+    pdfFileInput.addEventListener('drop', (e) => {
+        e.preventDefault();
+        pdfFileInput.classList.remove('drag-over');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            pdfFileInput.files = e.dataTransfer.files;
+            pdfFileInput.dispatchEvent(new Event('change'));
+        }
+    });
+
     // Attach listeners to update live preview
-    const previewInputs = [categorySelect, subjectSelect, courseTypeSelect, courseCodeSelect, customCourseCodeInput, document.getElementById('examType'), document.getElementById('year'), document.getElementById('unitName'), pdfFileInput];
+    const previewInputs = [categorySelect, subjectSelect, courseTypeSelect, courseCodeSelect, customCourseCodeInput, customTitleInput, document.getElementById('examType'), document.getElementById('year'), document.getElementById('unitName'), pdfFileInput];
     if (coreSubjectSelect) previewInputs.push(coreSubjectSelect);
 
     previewInputs.forEach(el => {

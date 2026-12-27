@@ -10,6 +10,8 @@
     <link rel="icon" href="images/icon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#2563eb">
     <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }</script>
+    <script src="scripts/theme.js"></script>
+    <script src="scripts/bookmarks.js"></script>
     <meta name="description" content="Access curated exam papers, syllabus, and study materials for every semester. Simplify your studies with our free portal.">
     <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:type" content="website">
@@ -96,6 +98,8 @@
                 <p>View subjects for eighth semester</p>
             </a>
         </main>
+
+        <div id="quickAccessContainer"></div>
 
         <footer>
             <p>&copy; 2026 Semester Notes. All rights reserved.</p>
@@ -190,6 +194,58 @@
                 searchResults.style.display = 'none';
             }
         });
+
+        (function renderQuickAccess() {
+            const host = document.getElementById('quickAccessContainer');
+            if (!host || typeof SNBookmarks === 'undefined') return;
+            const bookmarks = SNBookmarks.getBookmarks();
+            const recent = SNBookmarks.getRecent();
+            if (!bookmarks.length && !recent.length) return;
+
+            function buildSection(title, items) {
+                if (!items.length) return null;
+                const sec = document.createElement('section');
+                sec.className = 'home-quick-section';
+                const h2 = document.createElement('h2');
+                h2.textContent = title;
+                sec.appendChild(h2);
+
+                const grid = document.createElement('div');
+                grid.className = 'quick-list';
+                items.forEach(item => {
+                    const filePath = encodeURI(String(item.file || '').replace(/^\/+/, ''));
+                    const p = new URLSearchParams({
+                        file: filePath,
+                        title: item.title || '',
+                        subject: item.subject || '',
+                        coursetype: item.courseType || '',
+                        sem: item.sem || ''
+                    });
+                    const a = document.createElement('a');
+                    a.className = 'quick-item';
+                    a.href = `viewer.html?${p.toString()}`;
+
+                    const t = document.createElement('div');
+                    t.className = 'quick-item-title';
+                    t.textContent = item.title || filePath.split('/').pop();
+
+                    const m = document.createElement('div');
+                    m.className = 'quick-item-meta';
+                    m.textContent = [item.subject, item.sem ? `Sem ${item.sem}` : '', item.courseType].filter(Boolean).join(' • ') || 'PDF Document';
+
+                    a.appendChild(t);
+                    a.appendChild(m);
+                    grid.appendChild(a);
+                });
+                sec.appendChild(grid);
+                return sec;
+            }
+
+            const bmSec = buildSection('⭐ Saved Bookmarks', bookmarks);
+            const recSec = buildSection('🕒 Recently Viewed', recent);
+            if (bmSec) host.appendChild(bmSec);
+            if (recSec) host.appendChild(recSec);
+        })();
     </script>
 
 </body>

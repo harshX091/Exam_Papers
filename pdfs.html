@@ -10,6 +10,8 @@
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#2563eb">
   <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }</script>
+  <script src="scripts/theme.js"></script>
+  <script src="scripts/bookmarks.js"></script>
   <style>
     .filter-chips {
       display: flex;
@@ -524,6 +526,22 @@
         });
 
       targetCodes.forEach(code => {
+        const hasSyll = list.some(u =>
+          (u.courseCode || '').toUpperCase() === code &&
+          (Number(u.unit) === 0 || (u.title || '').toLowerCase().includes('syllabus'))
+        );
+        if (!hasSyll) {
+          list.push({
+            unit: 0,
+            category: '',
+            title: `${formatCourseCodeHeading(code, courseTypeRaw, semNum)} — Syllabus`,
+            courseType: courseTypeRaw || '',
+            courseCode: code,
+            materials: [],
+            isEmptyPlaceholder: true
+          });
+        }
+
         const unitOpts = getUnitOptionsForSelection(semNum, subjectRaw, courseTypeRaw, code);
         unitOpts.forEach(opt => {
           if (opt.value === 'General') return;
@@ -583,11 +601,11 @@
       return `upload.html?${p.toString()}`;
     }
 
-    function createUploadCta(category) {
+    function createUploadCta(category, labelOverride) {
       const cta = document.createElement('a');
       cta.className = 'empty-cta';
       cta.href = buildUploadUrl(category);
-      cta.textContent = `＋ Upload ${category === 'Papers' ? 'Exam Paper' : 'Notes / Syllabus'}`;
+      cta.textContent = labelOverride || `＋ Upload ${category === 'Papers' ? 'Exam Paper' : 'Notes / Syllabus'}`;
       return cta;
     }
 
@@ -604,7 +622,18 @@
     function renderUploadBar(area, category) {
       const bar = document.createElement('div');
       bar.className = 'list-upload-bar';
-      bar.appendChild(createUploadCta(category));
+      bar.style.gap = '10px';
+      bar.style.flexWrap = 'wrap';
+      if (category === 'Papers') {
+        bar.appendChild(createUploadCta('Papers', '＋ Upload Exam Paper'));
+      } else {
+        bar.appendChild(createUploadCta('Notes', '＋ Upload Notes'));
+        const syllBtn = createUploadCta('Syllabus', '＋ Upload Syllabus');
+        syllBtn.style.background = 'transparent';
+        syllBtn.style.color = 'var(--primary, #2563eb)';
+        syllBtn.style.border = '1.5px solid var(--primary, #2563eb)';
+        bar.appendChild(syllBtn);
+      }
       area.appendChild(bar);
     }
 
@@ -692,6 +721,30 @@
       viewA.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> View`;
       actions.appendChild(viewA);
 
+      if (typeof SNBookmarks !== 'undefined') {
+        const bmBtn = document.createElement('button');
+        bmBtn.type = 'button';
+        const active = SNBookmarks.isBookmarked(filePath);
+        bmBtn.className = 'bookmark-btn' + (active ? ' active' : '');
+        bmBtn.textContent = active ? '★' : '☆';
+        bmBtn.title = active ? 'Remove bookmark' : 'Save bookmark';
+        bmBtn.setAttribute('aria-label', bmBtn.title);
+        bmBtn.addEventListener('click', () => {
+          const nowActive = SNBookmarks.toggleBookmark({
+            file: filePath,
+            title,
+            subject,
+            sem: semNum,
+            courseType: courseTypeRaw,
+            subtitle
+          });
+          bmBtn.classList.toggle('active', nowActive);
+          bmBtn.textContent = nowActive ? '★' : '☆';
+          bmBtn.title = nowActive ? 'Remove bookmark' : 'Save bookmark';
+        });
+        actions.appendChild(bmBtn);
+      }
+
       const dlA = document.createElement('a');
       dlA.className = 'dl-btn';
       dlA.href = filePath;
@@ -734,6 +787,18 @@
         return;
       }
 
+      const playlist = items.map(p => {
+        const filePath = encodeURI(String(p.file || '').replace(/^\/+/, ''));
+        return {
+          file: filePath,
+          title: p.title,
+          subject: p.subject || subject,
+          courseType: p.courseType || '',
+          sem: semNum
+        };
+      });
+      try { sessionStorage.setItem('sn_viewer_playlist', JSON.stringify(playlist)); } catch {}
+
       items.forEach(p => {
         const filePath = encodeURI(String(p.file || '').replace(/^\/+/, ''));
         const viewerLink = `viewer.html?file=${encodeURIComponent(filePath)}&title=${encodeURIComponent(p.title)}&subject=${encodeURIComponent(p.subject)}&coursetype=${encodeURIComponent(p.courseType || '')}&sem=${encodeURIComponent(semNum)}`;
@@ -758,6 +823,20 @@
         return;
       }
 
+      const playlist = [];
+      units.forEach(u => {
+        (u.materials || []).forEach(m => {
+          playlist.push({
+            file: encodeURI(String(m.file || '').replace(/^\/+/, '')),
+            title: m.title,
+            subject,
+            courseType: u.courseType || '',
+            sem: semNum
+          });
+        });
+      });
+      try { sessionStorage.setItem('sn_viewer_playlist', JSON.stringify(playlist)); } catch {}
+
       units.forEach(u => {
         if (u.isEmptyPlaceholder || !u.materials || u.materials.length === 0) {
           const row = document.createElement('div');
@@ -772,7 +851,9 @@
 
           const metaSpan = document.createElement('span');
           metaSpan.className = 'empty-unit-meta';
-          metaSpan.textContent = 'No notes yet';
+          metaSpan.textContent = (u.unit === 0 || (u.title || '').toLowerCase().includes('syllabus'))
+            ? 'No syllabus yet'
+            : 'No notes yet';
 
           left.appendChild(titleSpan);
           left.appendChild(metaSpan);

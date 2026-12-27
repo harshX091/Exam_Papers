@@ -1,4 +1,4 @@
-const CACHE_NAME = 'semester-notes-v2';
+const CACHE_NAME = 'semester-notes-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,6 +10,8 @@ const APP_SHELL = [
   './report.html',
   './style.css',
   './scripts/subjects.js',
+  './scripts/theme.js',
+  './scripts/bookmarks.js',
   './manifest.json',
   './images/icon.svg'
 ];

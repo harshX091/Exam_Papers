@@ -10,6 +10,7 @@
     <link rel="icon" href="images/icon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#2563eb">
     <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }</script>
+    <script src="scripts/theme.js"></script>
     <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Semester Notes | Exam Papers & Study Materials">
@@ -78,9 +79,11 @@
             font-weight: 500;
             transition: background 0.2s, border-color 0.2s;
         }
-        .form-group input[type="file"]:hover {
+        .form-group input[type="file"]:hover,
+        .form-group input[type="file"].drag-over {
             background: #dbeafe;
             border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
         }
 
         /* ── Submit button ────────────────────────────────────────────── */
@@ -596,10 +599,16 @@
                 <div class="help-text" id="unitHint">Required for Unit Notes to organize files uniformly under their Course Code.</div>
             </div>
 
+            <div class="form-group" id="customTitleGroup" style="display:none;">
+                <label for="customTitle">Document Title (Optional)</label>
+                <input type="text" id="customTitle" name="customTitle" placeholder="e.g. Quantum Mechanics Wave Function (or leave blank to keep filename)">
+                <div class="help-text">Give your notes a clear title if the original file name is generic (e.g. "Document 1.pdf").</div>
+            </div>
+
             <div class="form-group">
                 <label for="pdfFile">Upload PDF</label>
                 <input type="file" id="pdfFile" name="pdfFile" accept="application/pdf" required>
-                <div class="help-text">Max file size: 50 MB. Only PDF files are accepted. Compress large files at <a href="https://ilovepdf.com/compress_pdf" target="_blank" rel="noopener">ilovepdf.com</a> (free).</div>
+                <div class="help-text">Drag &amp; drop a PDF here or click to browse. Max size: 50 MB. Compress large files at <a href="https://ilovepdf.com/compress_pdf" target="_blank" rel="noopener">ilovepdf.com</a> (free).</div>
                 <div id="fileSizeMsg"></div>
             </div>
 
@@ -635,7 +644,7 @@
     </div>
 
     <script src="scripts/subjects.js?v=3"></script>
-    <script src="scripts/upload.js?v=7"></script>
+    <script src="scripts/upload.js?v=8"></script>
     <script>
         // ── Scan guide collapsible toggle ─────────────────────────────────
         (function () {

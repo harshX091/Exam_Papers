@@ -10,6 +10,7 @@
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#2563eb">
   <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }</script>
+  <script src="scripts/theme.js"></script>
   <!-- Open Graph / Social Media Meta Tags -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Semester Notes | Exam Papers & Study Materials">
@@ -72,30 +73,72 @@
     document.getElementById('title').innerText = semDisplay;
     document.getElementById('subtitle').innerText = "Choose a subject for " + semDisplay;
 
+    const semNum = (sem.match(/\d+/) || ['1'])[0];
+    const subjectCounts = {};
+
     const grid = document.getElementById('subjectGrid');
     function render(filter = '') {
       grid.innerHTML = '';
       subjects.filter(s => s.toLowerCase().includes(filter.toLowerCase())).forEach(s => {
         const a = document.createElement('a');
         a.className = 'card';
+        const displayName = s.replace(/_/g, ' ');
+        const count = subjectCounts[displayName.toLowerCase()];
+        const badgeHtml = count !== undefined
+          ? `<span class="coverage-badge${count === 0 ? ' empty' : ''}">${count === 0 ? 'No PDFs yet' : `${count} PDF${count === 1 ? '' : 's'}`}</span>`
+          : '';
         
         if (typeof GENERAL_SUBJECTS !== 'undefined' && GENERAL_SUBJECTS.includes(s)) {
             // skip coursetype for general subjects, show all sub-subjects together
             a.href = `pdfs.html?sem=${encodeURIComponent(sem)}&subject=${encodeURIComponent(s)}`;
-            a.innerHTML = `<strong>${s.replace(/_/g, ' ')}</strong><div class="meta">View materials for ${s.replace(/_/g, ' ')}</div>`;
+            a.innerHTML = `<strong>${displayName}</strong><div class="meta">View materials for ${displayName}</div>${badgeHtml}`;
         } else {
             // link to coursetype page with semester & subject
             a.href = `coursetype.html?sem=${encodeURIComponent(sem)}&subject=${encodeURIComponent(s)}`;
-            a.innerHTML = `<strong>${s.replace(/_/g, ' ')}</strong><div class="meta">Select course type for ${s.replace(/_/g, ' ')}</div>`;
+            a.innerHTML = `<strong>${displayName}</strong><div class="meta">Select course type for ${displayName}</div>${badgeHtml}`;
         }
         
         grid.appendChild(a);
       });
     }
 
+    async function loadCounts() {
+      try {
+        const [syllRes, papRes] = await Promise.all([
+          fetch(`data/syllabus_sem_${semNum}.json`, { cache: 'no-cache' }).catch(() => null),
+          fetch(`data/sem_${semNum}.json`, { cache: 'no-cache' }).catch(() => null)
+        ]);
+        const counts = {};
+        subjects.forEach(s => { counts[s.replace(/_/g, ' ').toLowerCase()] = 0; });
+
+        if (syllRes && syllRes.ok) {
+          const syll = await syllRes.json();
+          if (Array.isArray(syll)) {
+            syll.forEach(subj => {
+              const key = String(subj.subject || '').toLowerCase();
+              const total = (subj.units || []).reduce((sum, u) => sum + ((u.materials || []).length), 0);
+              counts[key] = (counts[key] || 0) + total;
+            });
+          }
+        }
+        if (papRes && papRes.ok) {
+          const papers = await papRes.json();
+          if (Array.isArray(papers)) {
+            papers.forEach(p => {
+              const key = String(p.subject || '').toLowerCase();
+              counts[key] = (counts[key] || 0) + 1;
+            });
+          }
+        }
+        Object.assign(subjectCounts, counts);
+        render(document.getElementById('search').value);
+      } catch (e) {}
+    }
+
     document.getElementById('search').addEventListener('input', e => render(e.target.value));
 
     render();
+    loadCounts();
   </script>
 </body>
 
