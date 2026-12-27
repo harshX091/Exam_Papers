@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Course Type</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#2563eb">
@@ -73,22 +73,68 @@
     // Set dynamic back link
     document.getElementById('backLink').href = `subjects.html?sem=${encodeURIComponent(sem)}`;
 
+    const semNum = (sem.match(/\d+/) || ['1'])[0];
+    const ctCounts = {};
+
     const grid = document.getElementById('courseTypeGrid');
     function render(filter = '') {
       grid.innerHTML = '';
       courseTypes.filter(ct => ct.toLowerCase().includes(filter.toLowerCase())).forEach(ct => {
         const a = document.createElement('a');
         a.className = 'card';
+        const displayCt = ct.replace(/_/g, ' ');
+        const count = ctCounts[ct.toLowerCase()];
+        const badgeHtml = count !== undefined
+          ? `<span class="coverage-badge${count === 0 ? ' empty' : ''}">${count === 0 ? 'No PDFs yet' : `${count} PDF${count === 1 ? '' : 's'}`}</span>`
+          : '';
         // link to pdfs page with semester, subject, and course type
         a.href = `pdfs.html?sem=${encodeURIComponent(sem)}&subject=${encodeURIComponent(subject)}&coursetype=${encodeURIComponent(ct)}`;
-        a.innerHTML = `<strong>${ct.replace(/_/g, ' ')}</strong><div class="meta">View ${ct.replace(/_/g, ' ')} materials</div>`;
+        a.innerHTML = `<div class="card-head"><strong>${displayCt}</strong>${badgeHtml}</div><div class="meta">View ${displayCt} materials</div>`;
         grid.appendChild(a);
       });
+    }
+
+    async function loadCounts() {
+      try {
+        const [syllRes, papRes] = await Promise.all([
+          fetch(`data/syllabus_sem_${semNum}.json`, { cache: 'no-cache' }).catch(() => null),
+          fetch(`data/sem_${semNum}.json`, { cache: 'no-cache' }).catch(() => null)
+        ]);
+        const counts = {};
+        courseTypes.forEach(ct => { counts[ct.toLowerCase()] = 0; });
+        const subjLower = subject.replace(/_/g, ' ').trim().toLowerCase();
+
+        if (syllRes && syllRes.ok) {
+          const syll = await syllRes.json();
+          if (Array.isArray(syll)) {
+            const subjObj = syll.find(s => String(s.subject || '').toLowerCase() === subjLower);
+            if (subjObj && Array.isArray(subjObj.units)) {
+              subjObj.units.forEach(u => {
+                const ctKey = String(u.courseType || '').toLowerCase();
+                if (ctKey) counts[ctKey] = (counts[ctKey] || 0) + ((u.materials || []).length);
+              });
+            }
+          }
+        }
+        if (papRes && papRes.ok) {
+          const papers = await papRes.json();
+          if (Array.isArray(papers)) {
+            papers.forEach(p => {
+              if (String(p.subject || '').toLowerCase() !== subjLower) return;
+              const ctKey = String(p.courseType || '').toLowerCase();
+              if (ctKey) counts[ctKey] = (counts[ctKey] || 0) + 1;
+            });
+          }
+        }
+        Object.assign(ctCounts, counts);
+        render(document.getElementById('search').value);
+      } catch (e) {}
     }
 
     document.getElementById('search').addEventListener('input', e => render(e.target.value));
 
     render();
+    loadCounts();
   </script>
 </body>
 
