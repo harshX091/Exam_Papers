@@ -304,13 +304,13 @@ function generateSyllabus() {
     if (!syllabusData[semKey]) syllabusData[semKey] = {};
     if (!syllabusData[semKey][subject]) syllabusData[semKey][subject] = {};
 
-    // Create a unique key for grouping (separates different Course Codes & Units cleanly)
+    // Create a unique key for grouping (separates different Course Codes & Units cleanly,
+    // while merging legacy e.g. "Major 1 - Unit 1" and coded e.g. "601 - Unit 1" folders)
     const catStr = category || '';
     const ctStr = courseType || '';
     const utStr = unitType || 'REGULAR';
     const ccStr = parsedGroup.courseCode || 'ALL';
-    const unStr = unitName || 'GENERAL';
-    const unitKey = `${ctStr}:::${utStr}:::${ccStr}:::${catStr}:::${parsedGroup.displayTitle}:::${unStr}`;
+    const unitKey = `${ctStr}:::${utStr}:::${ccStr}:::${catStr}:::${parsedGroup.displayTitle}`;
 
     if (!syllabusData[semKey][subject][unitKey]) {
       syllabusData[semKey][subject][unitKey] = {

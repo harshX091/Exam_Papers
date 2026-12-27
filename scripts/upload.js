@@ -749,12 +749,13 @@ Merging this PR will automatically publish the document and regenerate the site 
         statusMessage.style.display = 'block';
     }
 
-    // Pre-fill form from URL query params (e.g. ?sem=5&subject=Physics&coursetype=Major&category=Papers)
+    // Pre-fill form from URL query params (e.g. ?sem=5&subject=Physics&coursetype=Major&coursecode=501&category=Papers)
     (function applyUrlPrefill() {
         const urlParams = new URLSearchParams(window.location.search);
         const semParam = (urlParams.get('sem') || '').replace(/[^0-9]/g, '');
         const subParam = (urlParams.get('subject') || '').replace(/_/g, ' ').trim();
         const ctParam = (urlParams.get('coursetype') || '').replace(/_/g, ' ').trim();
+        const codeParam = (urlParams.get('coursecode') || '').trim().toUpperCase();
         const catParam = (urlParams.get('category') || '').trim();
 
         if (semParam && Array.from(semesterSelect.options).some(o => o.value === semParam)) {
@@ -772,6 +773,16 @@ Merging this PR will automatically publish the document and regenerate the site 
                         if (ctMatch) {
                             courseTypeSelect.value = ctMatch.value;
                             populateCourseCodes();
+
+                            if (codeParam && !courseCodeSelect.disabled) {
+                                const codeMatch = Array.from(courseCodeSelect.options).find(o => o.value.toUpperCase() === codeParam);
+                                if (codeMatch) {
+                                    courseCodeSelect.value = codeMatch.value;
+                                    syncCustomCourseCodeVisibility();
+                                    populateUnitOptions();
+                                    updatePreview();
+                                }
+                            }
                         }
                     }
                 }

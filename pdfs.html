@@ -63,6 +63,18 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 0.9rem;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .empty-cta:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    .list-upload-bar {
+      display: flex;
+      justify-content: center;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed rgba(148, 163, 184, 0.35);
     }
   </style>
   <meta name="description" content="Access curated exam papers, syllabus, and study materials for every semester. Simplify your studies with our free portal.">
@@ -426,8 +438,17 @@
       if (semNum) p.set('sem', semNum);
       if (subjectRaw) p.set('subject', subjectRaw);
       if (courseTypeRaw) p.set('coursetype', courseTypeRaw);
+      if (activeCodeChip && activeCodeChip !== 'ALL') p.set('coursecode', activeCodeChip);
       if (category) p.set('category', category);
       return `upload.html?${p.toString()}`;
+    }
+
+    function createUploadCta(category) {
+      const cta = document.createElement('a');
+      cta.className = 'empty-cta';
+      cta.href = buildUploadUrl(category);
+      cta.textContent = `＋ Upload ${category === 'Papers' ? 'Exam Paper' : 'Notes / Syllabus'}`;
+      return cta;
     }
 
     function renderEmptyState(area, message, category) {
@@ -435,13 +456,16 @@
       wrap.className = 'empty-state';
       const msg = document.createElement('p');
       msg.textContent = message;
-      const cta = document.createElement('a');
-      cta.className = 'empty-cta';
-      cta.href = buildUploadUrl(category);
-      cta.textContent = `＋ Upload ${category === 'Papers' ? 'Exam Paper' : 'Notes / Syllabus'}`;
       wrap.appendChild(msg);
-      wrap.appendChild(cta);
+      wrap.appendChild(createUploadCta(category));
       area.appendChild(wrap);
+    }
+
+    function renderUploadBar(area, category) {
+      const bar = document.createElement('div');
+      bar.className = 'list-upload-bar';
+      bar.appendChild(createUploadCta(category));
+      area.appendChild(bar);
     }
 
     function renderFilterChips() {
@@ -582,6 +606,8 @@
           isSyllabus: false
         }));
       });
+
+      renderUploadBar(area, 'Papers');
     }
 
     function renderSyllabus(units) {
@@ -630,6 +656,8 @@
 
         area.appendChild(uDiv);
       });
+
+      renderUploadBar(area, 'Notes');
     }
 
     function applyFilter(val) {
