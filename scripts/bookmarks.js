@@ -4,11 +4,24 @@
   const MAX_RECENT = 8;
   const MAX_BOOKMARKS = 40;
 
+  function normalizeFile(file) {
+    let s = String(file || '').replace(/^\/+/, '');
+    try {
+      while (/%[0-9A-Fa-f]{2}/.test(s)) {
+        const decoded = decodeURIComponent(s);
+        if (decoded === s) break;
+        s = decoded;
+      }
+    } catch {}
+    return s;
+  }
+
   function readList(key) {
     try {
       const raw = localStorage.getItem(key);
       const parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+      return parsed.map(item => item ? { ...item, file: normalizeFile(item.file) } : item);
     } catch {
       return [];
     }
@@ -18,10 +31,6 @@
     try {
       localStorage.setItem(key, JSON.stringify(list));
     } catch {}
-  }
-
-  function normalizeFile(file) {
-    return String(file || '').replace(/^\/+/, '');
   }
 
   window.SNBookmarks = {

@@ -605,24 +605,42 @@ footer,
   transform: scale(1.06);
 }
 
+.paper-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.paper-title-row .paper-title {
+  margin-bottom: 0;
+}
+
 .bookmark-btn {
   appearance: none;
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  background: transparent;
+  border: none;
+  background: rgba(148, 163, 184, 0.14);
   color: #64748b;
-  padding: 6px 10px;
-  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
   cursor: pointer;
   font-size: 0.92rem;
+  line-height: 1;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
   transition: all 0.15s ease;
+}
+.bookmark-btn:hover {
+  background: rgba(251, 191, 36, 0.2);
+  color: #d97706;
+  transform: scale(1.06);
 }
 .bookmark-btn.active {
   color: #d97706;
-  border-color: rgba(217, 119, 6, 0.45);
-  background: rgba(251, 191, 36, 0.14);
+  background: rgba(251, 191, 36, 0.22);
 }
 
 .home-quick-section {
@@ -794,12 +812,15 @@ footer,
 }
 [data-theme="dark"] .bookmark-btn {
   color: #94a3b8;
-  border-color: rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.16);
+}
+[data-theme="dark"] .bookmark-btn:hover {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.2);
 }
 [data-theme="dark"] .bookmark-btn.active {
   color: #fbbf24;
-  border-color: rgba(251, 191, 36, 0.45);
-  background: rgba(251, 191, 36, 0.15);
+  background: rgba(251, 191, 36, 0.22);
 }
 [data-theme="dark"] .empty-unit-meta {
   color: #94a3b8;

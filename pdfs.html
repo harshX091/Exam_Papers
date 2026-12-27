@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Papers</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="images/icon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#2563eb">
@@ -703,23 +703,13 @@
 
       const info = document.createElement('div');
       info.className = 'paper-info';
+      const titleRow = document.createElement('div');
+      titleRow.className = 'paper-title-row';
+
       const titleEl = document.createElement('div');
       titleEl.className = 'paper-title';
       titleEl.textContent = title;
-      const subEl = document.createElement('div');
-      subEl.className = 'paper-sub';
-      subEl.textContent = subtitle;
-      info.appendChild(titleEl);
-      info.appendChild(subEl);
-
-      const actions = document.createElement('div');
-      actions.className = 'actions';
-
-      const viewA = document.createElement('a');
-      viewA.className = 'view-btn';
-      viewA.href = viewerLink;
-      viewA.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> View`;
-      actions.appendChild(viewA);
+      titleRow.appendChild(titleEl);
 
       if (typeof SNBookmarks !== 'undefined') {
         const bmBtn = document.createElement('button');
@@ -742,8 +732,23 @@
           bmBtn.textContent = nowActive ? '★' : '☆';
           bmBtn.title = nowActive ? 'Remove bookmark' : 'Save bookmark';
         });
-        actions.appendChild(bmBtn);
+        titleRow.appendChild(bmBtn);
       }
+
+      const subEl = document.createElement('div');
+      subEl.className = 'paper-sub';
+      subEl.textContent = subtitle;
+      info.appendChild(titleRow);
+      info.appendChild(subEl);
+
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+
+      const viewA = document.createElement('a');
+      viewA.className = 'view-btn';
+      viewA.href = viewerLink;
+      viewA.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> View`;
+      actions.appendChild(viewA);
 
       const dlA = document.createElement('a');
       dlA.className = 'dl-btn';
