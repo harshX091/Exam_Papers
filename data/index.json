@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T17:38:39.058Z",
+  "generatedAt": "2026-12-31T03:57:52.946Z",
   "siteBase": "https://harshx091.github.io/Exam_Papers",
   "dataFiles": [
     {
@@ -1179,6 +1179,17 @@
     {
       "sem": "6",
       "subject": "Physics",
+      "unit": 2,
+      "unitTitle": "601 (Major 1) — Unit 2",
+      "courseType": "Major",
+      "materialTitle": "Variational Principle Lagranges and Hemiltons Equations",
+      "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_2/Variational Principle Lagranges and Hemiltons Equations.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_2/Variational%20Principle%20Lagranges%20and%20Hemiltons%20Equations.pdf",
+      "description": null
+    },
+    {
+      "sem": "6",
+      "subject": "Physics",
       "unit": 4,
       "unitTitle": "601 (Major 1) — Unit 4",
       "courseType": "Major",
@@ -2342,6 +2353,17 @@
       "unitType": null,
       "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/Mathematical physics-Unit1-referencebook.pdf",
       "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/Mathematical%20physics-Unit1-referencebook.pdf",
+      "description": null
+    },
+    {
+      "sem": null,
+      "subject": "Physics",
+      "year": null,
+      "title": "601 (Major 1) — Unit 2 — Variational Principle Lagranges and Hemiltons Equations",
+      "courseType": null,
+      "unitType": null,
+      "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_2/Variational Principle Lagranges and Hemiltons Equations.pdf",
+      "fileUrl": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_2/Variational%20Principle%20Lagranges%20and%20Hemiltons%20Equations.pdf",
       "description": null
     },
     {
@@ -4473,6 +4495,10 @@
     {
       "path": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/Mathematical physics-Unit1-referencebook.pdf",
       "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_1/Mathematical%20physics-Unit1-referencebook.pdf"
+    },
+    {
+      "path": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_2/Variational Principle Lagranges and Hemiltons Equations.pdf",
+      "url": "https://harshx091.github.io/Exam_Papers/pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_2/Variational%20Principle%20Lagranges%20and%20Hemiltons%20Equations.pdf"
     },
     {
       "path": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_4/Molecular spectroscopy unit-4 601.pdf",

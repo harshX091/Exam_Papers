@@ -42,6 +42,22 @@
         ]
       },
       {
+        "unit": 2,
+        "category": "",
+        "title": "601 (Major 1) — Unit 2",
+        "courseType": "Major",
+        "courseCode": "601",
+        "materials": [
+          {
+            "title": "Variational Principle Lagranges and Hemiltons Equations",
+            "file": "pdfs/Sem_6/Physics/Major/Notes/601_-_Unit_2/Variational Principle Lagranges and Hemiltons Equations.pdf",
+            "description": "",
+            "size": 10935399,
+            "courseCode": "601"
+          }
+        ]
+      },
+      {
         "unit": 4,
         "category": "",
         "title": "601 (Major 1) — Unit 4",
