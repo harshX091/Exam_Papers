@@ -1,5 +1,26 @@
 [
   {
+    "subject": "Chemistry",
+    "units": [
+      {
+        "unit": 0,
+        "category": "",
+        "title": "602 (Minor) — Syllabus",
+        "courseType": "Minor",
+        "courseCode": "602",
+        "materials": [
+          {
+            "title": "Chemistry 602 Syllabus",
+            "file": "pdfs/Sem_6/Chemistry/Minor/Syllabus/Chemistry_602_Syllabus.pdf",
+            "description": "",
+            "size": 158876,
+            "courseCode": "602"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "subject": "Physics",
     "units": [
       {
