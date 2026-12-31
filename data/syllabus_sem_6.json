@@ -17,6 +17,22 @@
             "courseCode": "602"
           }
         ]
+      },
+      {
+        "unit": 1,
+        "category": "",
+        "title": "602 (Minor) — Unit 1",
+        "courseType": "Minor",
+        "courseCode": "602",
+        "materials": [
+          {
+            "title": "UNIT-1 BIOINORGANIC CHEMISTRY",
+            "file": "pdfs/Sem_6/Chemistry/Minor/Notes/602_-_Unit_1/UNIT-1 BIOINORGANIC CHEMISTRY.pdf",
+            "description": "",
+            "size": 23671379,
+            "courseCode": "602"
+          }
+        ]
       }
     ]
   },
